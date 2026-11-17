@@ -2,21 +2,24 @@
    Screen-specific tokens live in app-tokens.css. */
 :root {
   /* colour */
-  /* ===== Official EncoreMed palette =====
-     The colour codes are the reference (FND-1); they derive from the official EncoreMed brand guideline. */
-  --em-navy-core: #023c6e;   /* brand core: navy */
-  --em-green-core: #16ad85;  /* brand core: green */
-  --em-blue: #16537a;        /* brand secondary: blue */
-  --em-green-soft: #4faa91;  /* brand secondary: mint-green */
-  --em-grey-dark: #3a3a3c;   /* brand secondary: dark grey */
-  --em-navy: #0e4473;        /* colour-blind safe: navy */
-  --em-slate: #4c6173;       /* colour-blind safe: slate */
-  --em-green: #4ba67b;       /* colour-blind safe: green */
-  --em-mint: #9cd9bc;        /* colour-blind safe: mint */
-  --em-grey-light: #f2f2f2;  /* colour-blind safe: light grey */
+  /* ===== Official EncoreMed palette: navy blue and green (FND-1, version 4 of UI-2) =====
+     The colour codes are the reference. Version 3 had replaced them with an indigo palette; version 4 restores the EncoreMed
+     navy blue and green, keeping the token names, so products, client themes and make_theme.py need no change. */
+  --em-navy-core: #023c6e;   /* primary: navy blue (buttons, links, selected states) */
+  --em-green-core: #16ad85;  /* brand green: the teal end of the aurora, navigation edge and toggle, logo tile */
+  --em-blue: #16537a;        /* secondary: blue (active navigation item, bars, gradient highlights) */
+  --em-green-soft: #4faa91;  /* brand accent: mint-green */
+  --em-grey-dark: #3a3a3c;   /* body text: dark grey */
+  --em-navy: #0e4473;        /* headings: navy */
+  --em-slate: #4c6173;       /* secondary text and labels */
+  --em-green: #4ba67b;       /* brand "on" states */
+  --em-mint: #9cd9bc;        /* light accent on the dark navigation */
+  --em-grey-light: #f2f2f2;  /* page background: the solid colour under the aurora gradient */
 
   /* ===== Semantic tokens (built from the palette above) ===== */
   --white: #ffffff;
+  --surface: var(--white);      /* what cards, fields, menus and bars sit on; a dark theme changes this, never --white (FND-15) */
+  --on-solid: var(--white);     /* text and icons on a filled brand or status colour (primary button, checked box); deep navy in the dark theme */
   --bg: var(--em-grey-light);
   --surface-subtle: #f8f8f8;
   --surface-muted: #edeef0;
@@ -28,6 +31,7 @@
   --ink-600: var(--em-slate);
   --ink-700: var(--em-grey-dark);
   --ink-900: var(--em-navy);
+  /* the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5) */
   --brand-50: #eef4fb;
   --brand-100: #d6e5f5;
   --brand-300: #7fa9d3;
@@ -54,29 +58,29 @@
   --warning-600: #854d0e;     /* icons and borders: the same dark brown, because a darker amber drifts towards red for red-green colour-blind readers */
   --warning-400: #f59e0b;     /* the warning colour itself: fills, the warning triangle, dots (FND-2; IEC 60601-1-8 and ISO 3864 use amber-yellow for caution) */
   --warning-50: #fef6e0;
-  --info-100: #d7e7f7;       /* soft blue tint (also used for avatar tints) */
   /* Status: positive / success / live. The classic status green, separate from the brand green (accent-*). */
   --success-50: #f0fdf4;
   --success-500: #16a34a;     /* fills only (3.3:1 on white) */
   --success-600: #15803d;     /* dots and icons; text on white (5.0:1) */
   --success-700: #166534;     /* text on the success tint */
-  /* Status: information. The brand guideline's secondary blue, fixed so a client theme does not move it. */
-  --info-50: #e3eaef;
-  --info-600: #16537a;
+  /* Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it. */
+  --info-50: #c3ebfe;
+  --info-100: #b4e7fe;       /* information tint (FND-2): a sky-blue tint, 9.4 from brand-100 (CIEDE2000); only on a surface (FND-3) */
+  --info-600: #0061c2;       /* a fixed value (FND-2): 6.0:1 on white, at least 8.9 (CIEDE2000) from each brand blue */
   /* Borders that identify a control (fields, dropdown triggers): at least 3:1 on white and on the page background */
   --border-control: #808c98;
-  /* Data visualisation (FND-17): the DEFAULT categorical series colours; a project may replace them. Used in this order, on a white surface. Chosen by measurement, starting
-     from the brand navy: each reaches 3:1 on white and on the page background, and they stay apart from each other and from the
+  /* Data visualisation (FND-17): the DEFAULT categorical series colours; a project may replace them. Used in this order, on a white surface. A data palette, kept apart
+     from the brand so its measurements hold when the brand changes. Chosen by measurement: each reaches 3:1 on white and on the page background, and they stay apart from each other and from the
      status colours, including for colour-blind readers (CIEDE2000 under simulated protan, deutan and tritan vision). */
   /* Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker. */
-  --avatar-tint-1: var(--info-100);
+  --avatar-tint-1: var(--brand-100);
   --avatar-tint-2: #e7ddf4;
   --avatar-tint-3: #f8e1d8;
   --avatar-tint-4: #dcebe4;
   --avatar-tint-5: #f1e5d5;
   --avatar-tint-6: #e1e7f4;
-  --chart-surface: var(--white);   /* what is BEHIND the charts: the card, or the page background when charts are transparent. Contrast is checked against it */
-  --chart-1: var(--em-navy-core);
+  --chart-surface: var(--surface);   /* what is BEHIND the charts: the card, or the page background when charts are transparent. Contrast is checked against it */
+  --chart-1: #023c6e;          /* dark navy: a fixed data colour, not the brand primary */
   --chart-2: #1d1dcd;          /* royal blue (replaces coral, which read as the danger red) */
   --chart-3: #256d73;          /* dark teal */
   --chart-4: #a6678c;          /* plum */
@@ -84,6 +88,17 @@
   --chart-6: #5b92a7;          /* teal, darkened to 3.4:1 */
   --chart-7: #8567cc;          /* violet (4.4:1); mint cannot reach 3:1 without becoming another green */
   --chart-other: #737373;      /* neutral grey for "Other", totals and reference lines (slate looks like chart-3 to colour-blind readers) */
+  /* Aurora background and glass surfaces (FND-20). The page shows --bg-gradient over the solid --bg; cards and panels may show
+     --surface-glass with a blur over it. --surface stays the solid surface: fields, menus and dialogs use it, it is the fallback
+     where blur is unsupported or the user asks for less transparency, and contrast is measured on it AND on the glass
+     composited over each gradient stop (the guard does both). */
+  --bg-aurora-1: #d6e5f5;   /* pale navy blue */
+  --bg-aurora-2: #d5ebf3;   /* pale aqua */
+  --bg-aurora-3: #d8f3ec;   /* pale mint */
+  --bg-gradient: linear-gradient(135deg, var(--bg-aurora-1) 0%, var(--bg-aurora-2) 55%, var(--bg-aurora-3) 100%);
+  --surface-glass: rgb(255 255 255 / 76%);
+  --glass-border: rgb(255 255 255 / 70%);
+  --glass-blur: 18px;
   /* white overlays (sidebar, login panel) */
   --white-10: rgb(255 255 255 / 10%);
   --white-15: rgb(255 255 255 / 15%);
@@ -92,6 +107,7 @@
   --white-80: rgb(255 255 255 / 80%);
   /* type */
   --font-sans: "Public Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;   /* FND-5 default: open licence; the files are downloaded into fonts/ (see components.css) */
+  --font-display: "Manrope", "Public Sans", Arial, sans-serif;   /* headings (18 and larger) and large numerals ONLY (FND-5): Manrope's capital I and lower-case l are almost identical, so it never sets body text, labels, controls, data or identifiers */
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* codes and identifiers only (FND-5) */
   --text-xs: 13px;
   --text-sm: 14px;
@@ -104,6 +120,7 @@
   --weight-medium: 400;
   --weight-semibold: 700;
   --weight-bold: 700;
+  --weight-display: 600;      /* the display face only (FND-5) */
   /* spacing (4px grid) */
   --space-2xs: 2px;
   --space-xs: 4px;
@@ -162,7 +179,7 @@
   --field-h: var(--control-h-2xl);
   --field-h-compact: var(--control-h-xl);
   --field-padding-x: var(--space-lg);
-  --field-bg: var(--white);
+  --field-bg: var(--surface);
   --field-fg: var(--ink-700);
   --field-border: var(--border-control);
   --field-border-hover: var(--ink-500);
@@ -177,19 +194,19 @@
   /* ----- button: primary (solid navy) ----- */
   --btn-primary-h: var(--control-h-2xl);
   --btn-primary-padding-x: var(--space-xl);
-  --btn-primary-bg: var(--brand-600);
-  --btn-primary-fg: var(--white);
-  --btn-primary-bg-hover: var(--brand-700);
+  --btn-primary-bg: var(--action-navy);
+  --btn-primary-fg: var(--on-solid);
+  --btn-primary-bg-hover: var(--action-navy-hover);
   --btn-primary-bg-disabled: var(--ink-300);
   --btn-primary-shadow: var(--shadow-brand);
-  --btn-primary-bg-pressed: var(--brand-700);
+  --btn-primary-bg-pressed: var(--action-navy-hover);
   --btn-primary-ring-pressed: var(--pressed-ring);
   --btn-primary-lift: -1px;
 
   /* ----- button: secondary (white, tinted border) ----- */
   --btn-secondary-h: var(--control-h-lg);
   --btn-secondary-padding-x: var(--space-lg);
-  --btn-secondary-bg: var(--white);
+  --btn-secondary-bg: var(--surface);
   --btn-secondary-fg: var(--ink-600);
   --btn-secondary-border: var(--brand-100);
   --btn-secondary-border-hover: var(--ink-300);
@@ -217,7 +234,7 @@
   --btn-danger-h: var(--control-h-xl);
   --btn-danger-padding-x: var(--space-lg);
   --btn-danger-bg: var(--danger-600);
-  --btn-danger-fg: var(--white);
+  --btn-danger-fg: var(--on-solid);
   --btn-danger-bg-hover: var(--danger-700);
   --btn-danger-bg-pressed: var(--danger-700);   /* a destructive button darkens when pressed; it never turns mint, which would read as success */
   --btn-danger-bg-disabled: var(--surface-muted);
@@ -242,10 +259,10 @@
   --btn-tint-size: var(--control-h-md);
   --btn-tint-bg: var(--brand-50);
   --btn-tint-fg: var(--brand-600);
-  --btn-tint-bg-hover: var(--brand-600);
-  --btn-tint-fg-hover: var(--white);
+  --btn-tint-bg-hover: var(--action-navy);
+  --btn-tint-fg-hover: var(--on-solid);
 
-  /* ----- button: inverse (white, on a navy card) ----- */
+  /* ----- button: inverse (white, on a dark brand card) ----- */
   --btn-inverse-size: var(--control-h-xl);
   --btn-inverse-bg: var(--white);
   --btn-inverse-fg: var(--brand-700);
@@ -274,14 +291,14 @@
   --pager-btn-padding-x: var(--space-sm);
   --pager-icon-size: 16px;
   --pager-gap: var(--space-xs);
-  --pager-bg: var(--white);
+  --pager-bg: var(--surface);
   --pager-fg: var(--ink-600);
   --pager-border: var(--border);
   --pager-bg-hover: var(--brand-50);
   --pager-border-hover: var(--ink-300);
   --pager-fg-hover: var(--brand-600);
-  --pager-current-bg: var(--brand-600);
-  --pager-current-fg: var(--white);
+  --pager-current-bg: var(--action-navy);
+  --pager-current-fg: var(--on-solid);
   --pager-disabled-opacity: .45;
   --pager-bg-pressed: var(--pressed-bg);
   --pager-border-pressed: var(--pressed-border);
@@ -295,13 +312,17 @@
 
   /* ----- dropdown (single select) and multi-select ----- */
   --dd-trigger-h-sm: var(--control-h-sm);
-  --dd-trigger-bg: var(--white);
+  --dd-trigger-bg: var(--surface);
   --dd-trigger-fg: var(--ink-700);
   --dd-trigger-border: var(--border-control);
   --dd-trigger-border-hover: var(--ink-500);
   --dd-trigger-border-open: var(--brand-400);
   --dd-chevron-fg: var(--ink-400);
-  --dd-panel-bg: var(--white);
+  --crumb-fg: var(--btn-link-fg);                 /* breadcrumb links (CMP-35) */
+  --crumb-fg-current: var(--ink-600);             /* the current page */
+  --crumb-sep-fg: var(--ink-400);
+  --crumb-gap: var(--space-xs);
+  --dd-panel-bg: var(--surface);
   --dd-panel-border: var(--border);
   --dd-panel-radius: var(--radius-md);
   --dd-panel-shadow: var(--shadow-md);
@@ -337,10 +358,10 @@
   --dd-option-icon-size: 14px;
   --dd-sm-min-w: 68px;
   --dd-sm-padding-left: var(--space-md);
-  --dd-sm-padding-right: var(--space-2xl);
+  --dd-sm-padding-right: var(--space-3xl);
   --dd-sm-font-size: var(--text-xs);
   --dd-sm-font-weight: var(--weight-semibold);
-  --dd-sm-chevron-right: 10px;
+  --dd-sm-chevron-right: 12px;
 
   /* ----- dropdown: field variant (sits in the filter bar, same height and look as a text field) ----- */
   --dd-field-h: var(--field-h-compact);
@@ -369,9 +390,9 @@
   /* ----- checkbox (multi-select option, "remember this device") ----- */
   --checkbox-size: 18px;
   --checkbox-border: var(--ink-400);
-  --checkbox-bg: var(--white);
-  --checkbox-bg-checked: var(--brand-600);
-  --checkbox-fg-checked: var(--white);
+  --checkbox-bg: var(--surface);
+  --checkbox-bg-checked: var(--action-navy);
+  --checkbox-fg-checked: var(--on-solid);
   --checkbox-radius: var(--radius-sm);
 
   /* ----- toggle switch ----- */
@@ -386,12 +407,23 @@
   --toggle-ring-pressed: var(--pressed-ring);
 
   /* ----- sidebar navigation item ----- */
-  --nav-bg: var(--brand-800);   /* navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4) */
+  --nav-bg: var(--brand-800);   /* navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4); the solid fallback of the glass navigation below */
+  /* glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge */
+  --nav-glass-from: var(--brand-800);   /* light theme: the dark navy at the top, the darkest navy at the bottom; the dark theme sets the primary navy and the dark navy (tokens-dark.css) */
+  --nav-glass-to: var(--brand-950);
+  --nav-glass-alpha: 92%;
+  --nav-glass-bg: linear-gradient(180deg, color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), transparent), color-mix(in srgb, var(--nav-glass-to) var(--nav-glass-alpha), transparent));
+  --nav-glass-border: var(--white-15);
+  /* the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css) */
+  --action-navy: color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), var(--bg-aurora-1));
+  --action-navy-hover: color-mix(in srgb, var(--action-navy) 78%, var(--brand-950));
   --nav-item-h: var(--control-h-xl);
   --nav-fg: var(--white-80);
   --nav-fg-hover: var(--white);
   --nav-bg-hover: var(--white-10);
-  --nav-bg-active: var(--brand-500);
+  --nav-bg-active: color-mix(in srgb, var(--brand-400) 70%, var(--brand-500));   /* light theme: a blue lighter than the navigation, so the selected item stands out from the glass; the dark theme keeps the brand blue (tokens-dark.css) */
+  --nav-focus-ring: 0 0 0 2px var(--white), 0 0 0 4px var(--brand-300);   /* the navigation is dark in both themes, so its focus ring is the same in both: white, then a mid blue (ACC-5) */
+  --nav-ring-active: var(--white-15);   /* a thin light edge round the selected item, in both themes and in every state (default, hover, focus, pressed) */
   --nav-edge-active: var(--accent-500);
   --nav-edge-width: 3px;
   --nav-shadow-active: var(--shadow-md);
@@ -411,7 +443,7 @@
   --nav-tab-avatar-size: 28px;   /* phones: the account tab's avatar; initials stay at the 13px minimum (FND-7) */
   --nav-icon-size: 20px;                  /* every sidebar icon uses this slot, so icons stay pinned when collapsing */
   --nav-rail-inset: 14px;                 /* collapsed rail 72 - 2 x 14 = 44: buttons are squares, and the same width rule animates to expanded */
-  --nav-icon-inset: 12px;
+  --nav-icon-inset: calc((var(--nav-item-h) - var(--nav-icon-size)) / 2);   /* centres the icon in the item's square (44 - 20) / 2 = 12, whatever the sizes (CMP-11) */
   --nav-logo-inset: 16px;
   --nav-profile-inset: 5px;
   --nav-logo-h: 48px;                 /* the logo row is always this tall, collapsed or expanded, so nothing below it moves */
@@ -432,12 +464,13 @@
   --nav-badge-ring: 2px;
   --nav-toggle-icon-size: 20px;
   --nav-toggle-h: var(--nav-item-h);
-  --nav-toggle-bg: var(--accent-500);
-  --nav-toggle-fg: var(--brand-800);
-  --nav-toggle-bg-hover: var(--accent-100);
-  --nav-toggle-fg-hover: var(--brand-800);
-  --nav-toggle-bg-pressed: var(--pressed-bg);
-  --nav-toggle-fg-pressed: var(--pressed-fg);
+  --nav-toggle-bg: var(--white-15);                 /* a glass button on the glass navigation: a light tint, a light edge and the blur */
+  --nav-toggle-border: var(--nav-glass-border);
+  --nav-toggle-fg: var(--white);
+  --nav-toggle-bg-hover: color-mix(in srgb, var(--white) 26%, transparent);
+  --nav-toggle-fg-hover: var(--white);
+  --nav-toggle-bg-pressed: var(--white-10);
+  --nav-toggle-fg-pressed: var(--white);
 
   /* ----- interactive surfaces: list rows, cards, menu items ----- */
   --card-border-hover: var(--border-strong);
@@ -473,14 +506,14 @@
 
   /* App top bar (CMP-22): the page title, the current context and the account, across the top of the main area */
   --top-bar-min-h: 86px;
-  --top-bar-bg: var(--white);
+  --top-bar-bg: var(--surface);
   --top-bar-border: var(--border);
   --context-chip-h: var(--control-h-md);
   --context-chip-bg: var(--surface-subtle);
   --context-chip-border: var(--border);
   --context-chip-fg: var(--ink-600);
   --account-avatar-size: var(--control-h-md);
-  --account-avatar-bg: var(--info-100);
+  --account-avatar-bg: var(--brand-100);
   --account-avatar-fg: var(--brand-600);
 
   /* List-detail layout (CMP-23) */
@@ -495,8 +528,8 @@
   --ld-item-fg-selected: var(--brand-600);
   --ld-avatar-bg: var(--brand-50);
   --ld-avatar-fg: var(--brand-600);
-  --ld-avatar-bg-selected: var(--brand-600);
-  --ld-avatar-fg-selected: var(--white);
+  --ld-avatar-bg-selected: var(--action-navy);
+  --ld-avatar-fg-selected: var(--on-solid);
 
   /* Tabs (CMP-24) */
   --tab-h: var(--control-h-2xl);
@@ -529,4 +562,32 @@
 
   /* Check grid: a set of checkboxes laid out in columns (CMP-5) */
   --check-grid-min-w: 180px;
+
+  /* ----- command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share ----- */
+  --command-side-w: 360px;
+  --command-max-w: 1400px;
+  --panel-padding: var(--space-xl);
+  --step-n-size: 28px;
+  --bar-label-w: 96px;
+  --bar-h: var(--space-sm);
+  /* wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen */
+  --wall-w: 1280px;
+  --wall-h: 720px;
+  --wall-zoom: 1.5;                 /* 1280 x 720 at 1.5 fills a 1920 x 1080 screen; a product sets it from the screen it runs on */
+  --wall-cols: 8;                   /* tiles in a row; a product sets it on the grid */
+  --wall-row-label-w: 56px;
+  /* wall display pages (CMP-47): an area larger than one screen shows its groups in pages */
+  --wall-rows: 4;                   /* rows of tiles on a page; every page keeps this many, so tiles keep their size */
+  --wall-page-interval: 15000ms;    /* how long a page stays; one cycle of all pages should take no more than about 45 s */
+  --place-card-min-w: 196px;       /* place card (CMP-42): the narrowest a card gets before the grid drops a column */
+  --place-card-min-w-touch: 210px; /* wider on touch screens, where its three controls are 44 tall */
+  --icon-xs: 14px;            /* icons inside tags, notes and small labels */
+  --icon-sm: 16px;            /* icons inside chips and compact buttons */
+  --icon-md: 18px;
+  --now-fg: var(--danger-700);     /* the now card's colour; its variants set it (warning, info, done) */
+  --now-tint: var(--danger-50);
+  --data-cols: repeat(auto-fit, minmax(0, 1fr));   /* the columns of a data row; a product sets it on the list */
+  --mix-1: color-mix(in srgb, var(--brand-600) 30%, var(--surface-muted));   /* an ordered scale in one hue (FND-17): low */
+  --mix-2: color-mix(in srgb, var(--brand-600) 62%, var(--surface-muted));   /* middle */
+  --mix-3: var(--brand-600);                                                 /* high; never a status colour */
 }

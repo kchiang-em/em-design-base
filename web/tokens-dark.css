@@ -1,0 +1,90 @@
+/* ===== Dark theme (FND-15) =====
+   Optional. Load it after tokens.css (and before app-tokens.css). It applies only when the root element carries
+   data-theme="dark"; without that attribute a product looks exactly as before.
+
+   It redefines semantic tokens only, by role: surfaces go dark, text goes light, and the brand and status colours
+   move to lighter shades of the SAME hues so they work both as text on a dark surface and as a fill under dark text
+   (--on-solid). Status colours keep their meaning and shape (FND-3). The navigation keeps its deep navy (brand-800
+   to 950 are not changed). Every pair the guard checks in light is checked here too (ACC-6), on the solid surface and
+   on the glass over each gradient stop (FND-20).
+   The values are the dark design of 15 Nov 2026 with the EncoreMed navy blue and green restored (UI-2 version 4, 16 Nov
+   2026): the indigo hue became the navy hue, the lightness steps are the same. Colour-blind distinctness of the dark
+   chart set has not been measured yet (FND-17 open item). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* surfaces and lines */
+  --bg-aurora-1: #020f1a;
+  --bg-aurora-2: #0e3049;
+  --bg-aurora-3: #123c48;
+  --surface-glass: rgb(1 28 52 / 50%);
+  --glass-border: rgb(255 255 255 / 20%);
+  --surface: #0f2a44;
+  --bg: #0a1d30;
+  --surface-subtle: #17385a;
+  --surface-muted: #204670;
+  --border: #2b5280;
+  --border-strong: #3b6797;
+  --border-control: #7fa0c4;
+  /* text */
+  --ink-300: #62819f;
+  --ink-400: #a4b8cc;
+  --ink-500: #b3c3d4;
+  --ink-600: #ccd8e5;
+  --ink-700: #e6ecf5;
+  --ink-900: #ffffff;
+  /* brand: lighter shades of the navy blue; fills carry dark text */
+  --on-solid: #011c34;
+  --brand-50: #10375c;
+  --brand-100: #174870;
+  --brand-400: #6ea6dc;
+  --brand-600: #9fc8f0;
+  --brand-700: #c9e1f8;
+  /* accent: the pressed state (ACC-3) */
+  --accent-50: #0f3a2e;
+  --accent-100: #14493a;
+  --accent-700: #9cd9bc;
+  /* status: same hues, lighter text shades and deep tints */
+  --danger-50: #3b1618;
+  --danger-300: #7f1d1d;
+  --danger-600: #f87171;
+  --danger-700: #fca5a5;
+  --warning-50: #3a2a0c;
+  --warning-600: #fbbf24;
+  --warning-700: #fbbf24;
+  --success-50: #0f2e1c;
+  --success-500: #22c55e;
+  --success-600: #4ade80;
+  --success-700: #86efac;
+  --info-50: #012c3c;
+  --info-100: #043a4a;
+  --info-600: #16ace6;
+  /* avatar tints: deep versions, initials stay light */
+  --avatar-tint-2: #33284a;
+  --avatar-tint-3: #4a2c20;
+  --avatar-tint-4: #1f3a2e;
+  --avatar-tint-5: #40321c;
+  --avatar-tint-6: #27304a;
+  /* charts: lighter versions of the default set, each at least 3:1 on the dark surface */
+  --chart-1: #7fb2e5;
+  --chart-2: #9aa0ff;
+  --chart-3: #5cc2c9;
+  --chart-4: #d69abf;
+  --chart-5: #b48be0;
+  --chart-6: #8fc3d6;
+  --chart-7: #c0a8f0;
+  --chart-other: #a3a3a3;
+  /* elevation: black shadows read on dark surfaces; the shapes are unchanged (FND-11) */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 20px 48px rgb(0 0 0 / 60%);
+  --shadow-brand: 0 5px 14px rgb(0 0 0 / 40%);
+  /* the navigation keeps its deep navy and brand blue in the dark theme: the light theme's lighter values do not apply (values only: every ring, edge and border exists in both themes, FND-15) */
+  --nav-glass-from: var(--em-navy-core);
+  --nav-glass-to: var(--brand-800);
+  --nav-glass-alpha: 84%;
+  --nav-bg-active: var(--brand-500);
+  --action-navy: #6fb5f6;   /* filled controls: a saturated light blue under dark text (the pale brand-600 read grey on dark surfaces) */
+  --action-navy-hover: #8cc4f8;
+  /* component tokens that sit on a fixed light or dark brand surface keep fixed colours */
+  --btn-inverse-fg: #01305a;
+}

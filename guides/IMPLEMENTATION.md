@@ -9,19 +9,25 @@ This guide explains **how** to implement the UI policies in `../policy/` on web 
 | `../policy/` | the rules (UI-1 to UI-7), with clause IDs. Read them first. |
 | `../tokens/` | `design-tokens.json`, the portable source of every value; `DESIGN-TOKENS.md`, the same as a readable list |
 | `../tools/` | `guard.py` (the conformance checker) and `make_theme.py` (client brand colours). See `../tools/README.md`. |
-| `../web/` | the web reference implementation: `tokens.css`, `components.css` and `app.js` (component behaviour) |
+| `../web/` | the shared web styles. **Core, for every product:** `tokens.css` and `components.css`. **Optional:** `tokens-dark.css` (the dark theme) and the pattern files `patterns-command-page.css`, `patterns-place-board.css` and `patterns-wall-display.css`, which a product copies only if it uses them. There are no scripts; the markup is in section 7 and the behaviour in section 8 |
+| `../examples/` | five static example pages built only from `../web/`: the command page (CMP-41) for a hospital and for a clinic, a ward board of place cards (CMP-42 to CMP-45), the same ward on a wall display (CMP-46), and a larger ward on a wall display in pages (CMP-47). They show a pattern, not a product screen: do not copy their data or layout as a template (SCP-8) |
 | `THEMING.md` | the step-by-step procedure for re-colouring a product for a client (implements UI-5) |
+| `CONFORMANCE.md` | the template for the product's conformance record, and the clauses that usually apply to each kind of element (SCP-14) |
 
 ## 2. Setting up a project
 
-**Web.** Copy `web/tokens.css` and `web/components.css` into the project, and download the default font into a `fonts/` folder next to `components.css` (section 4). Every page loads the stylesheets in this order:
+**Web.** Copy `web/tokens.css` and `web/components.css` into the project, and download the default fonts into a `fonts/` folder next to `components.css` (section 4). Every page loads the stylesheets in this order:
 
 1. `tokens.css` (the shared design tokens)
-2. `app-tokens.css` (the product's own tokens, optional: its new tokens and its overrides, including a client's brand colours, THM-1)
-3. `components.css` (the shared components)
-4. `app.css` (the product's own rules)
+2. `tokens-dark.css` (optional: the dark theme, FND-15; copy it from `web/` when the product offers dark mode)
+3. `app-tokens.css` (the product's own tokens, optional: its new tokens and its overrides, including a client's brand colours, THM-1)
+4. `components.css` (the shared components)
+5. the pattern files the product uses, in this order (optional): `patterns-command-page.css` (the command page and its parts, CMP-30 and CMP-38 to CMP-41), `patterns-place-board.css` (place cards, CMP-42 to CMP-45), `patterns-wall-display.css` (a wall display and its pages, CMP-46 and CMP-47). Each needs `components.css`; none needs another. A page that uses a class from a pattern file must load that file: the guard checks it
+6. `app.css` (the product's own rules)
 
-You may extend or modify the two shared files; add new tokens and classes rather than renaming or deleting existing ones (SCP-4). Use the markup in section 7.
+**Dark theme (FND-15).** With `tokens-dark.css` loaded, set `data-theme="dark"` on the `<html>` element to switch; remove it (or set `light`) to switch back. Nothing else changes: the components read the same tokens. In the product's own rules, use `--surface` for anything that sits where a card or field would and `--on-solid` for text on a filled brand or status colour; use `--white` only for text on the dark navigation. Give the product's own colours (chart colours, a client's brand colours) dark values in `app-tokens.css` under `:root[data-theme="dark"]`. Remember the user's choice, and do the browser check and the visual review (SCP-12, SCP-15) in both themes. Native apps take the dark values from the `dark` section of `tokens/design-tokens.json`.
+
+You may extend or modify the shared files; add new tokens and classes rather than renaming or deleting existing ones (SCP-4). **Keeping the baseline a template:** a rule that only one kind of product needs belongs in a pattern file or in the product's own `app.css`, not in `components.css`; a new pattern file is named `patterns-<what it is>.css`, depends only on the core, and is added to the guard's list. Use the markup in section 7.
 
 **Native or other.** Generate the platform's constants (colours, spacing, radii, type sizes, durations) from `tokens/design-tokens.json`, with the product's own `app-tokens.json` (format `{"colors": {"name": "#hex"}}`) on top, keeping the token names (SCP-3). Then build screens from the component clauses in `../policy/UI-4-components.md`, using section 5 for the platform mapping.
 
@@ -31,7 +37,7 @@ Tokens come in three tiers, each built from the one before:
 
 | Tier | Examples | Meaning |
 |---|---|---|
-| Palette | `em-navy-core`, `em-green-core` | the official colours (FND-1) |
+| Palette | `em-navy-core`, `em-green-core` | the official colours (FND-1). `em-navy-core` is the navy primary, `em-blue` the blue secondary, `em-navy` the heading colour, `em-grey-dark` the body text, `em-slate` the label colour, `em-grey-light` the page colour |
 | Semantic | `brand-600`, `ink-700`, `accent-500`, `space-lg`, `radius-md`, `text-sm`, `shadow-md` | roles: text, brand, status, spacing, radius, type, elevation |
 | Component | `btn-primary-bg-hover`, `field-h`, `dd-option-bg-hover`, `nav-w-expanded` | the values of one control (UI-4) |
 
@@ -39,7 +45,7 @@ Tokens come in three tiers, each built from the one before:
 - **`design-tokens.json`** lists every token with its type (`color`, `dimension`, `shadow`, `fontFamily`, `fontWeight`, `number`, `duration`, `other`), its alias (`{brand-600}`) and its resolved value. Generate constants from it, or copy values from `DESIGN-TOKENS.md`.
 - **Raw colours** appear only where tokens are defined (SCP-3): the palette and semantic tiers of `tokens.css`, the project's own `app-tokens.css` (project colours such as its chart colours), and a client theme (THM-1). Component tokens and stylesheet rules use tokens.
 - **Project colours** go in `app-tokens.css`, not in the shared `tokens.css`, so the shared file stays identical to the baseline. Override a baseline token there (for example `--chart-2`) or add a new one with a project prefix.
-- **Computed values:** a few values are written as a colour plus an opacity: white overlays on the navy sidebar (white at 10, 15, 50, 70 and 80%) and the pressed ring (soft brand green `#4FAA91` at 55%, 3px, ACC-3).
+- **Computed values:** a few values are written as a colour plus an opacity: white overlays on the dark sidebar (white at 10, 15, 50, 70 and 80%) and the pressed ring (soft brand green `#4FAA91` at 55%, 3px, ACC-3).
 - **Focus ring (ACC-5):** `focus-ring` is two box shadows, `0 0 0 2px var(--white), 0 0 0 4px var(--brand-600)`. On native platforms draw the same two strokes outside the control. Because it refers to `brand-600`, a client theme recolours it without a separate entry. If a component sets its own `box-shadow` (as the active navigation item does), give it a `:focus-visible` rule that adds the ring, or the ring disappears.
 
 **Where each rule's values live:**
@@ -47,6 +53,9 @@ Tokens come in three tiers, each built from the one before:
 | Clause | Tokens |
 |---|---|
 | FND-1 palette | `em-*` |
+| FND-4 filled navy controls | `action-navy`, `action-navy-hover` (the navigation's tone, derived from `nav-glass-*`; the dark theme sets a saturated light blue, `#6FB5F6`, under dark text); used by `btn-primary-bg*`, `pager-current-bg`, `checkbox-bg-checked`, `ld-avatar-bg-selected` and the selected chip, current step and checked choice |
+| FND-12, CMP-11 navigation icons | `nav-icon-size` (20) and `nav-icon-inset` (derived: (item height - icon size) / 2, so the icon is centred in the 44 square). `.nav-item > svg` sizes every navigation icon, so the `width` and `height` in the markup do not matter |
+| ACC-5, CMP-11 navigation focus and selected item | `nav-focus-ring` (white, then a mid blue; the same in both themes), `nav-bg-active` (a lighter blue than the glass navigation in the light theme) and `nav-ring-active` (a thin light edge, kept in every state and both themes) |
 | FND-1 brand greens | `em-green-core`, `em-green-soft`, `em-green`, `em-mint` and `accent-*` (brand uses only: navigation edge and toggle, logo tile, switch on, decorative marks) |
 | FND-2, FND-3 status colours | `danger-*` (red; text `danger-700`), `warning-*` (amber; fills and the triangle `warning-400`, text and outlines `warning-700`), `success-*` (status green; dots and icons `success-600`, text on tint `success-700`), `info-*` (information blue; `info-600` on `info-50`) |
 | ACC-3 pressed | `pressed-*` (from `accent-50`, `accent-700`, `accent-400`) |
@@ -77,18 +86,22 @@ Tokens come in three tiers, each built from the one before:
     curl -sL -o fonts/LICENSE.md https://raw.githubusercontent.com/uswds/public-sans/develop/LICENSE.md
     ```
   - **Native:** bundle the Regular and Bold files from the same repository (`fonts/otf/` or `fonts/ttf/`) in the app, with the licence. Fall back to the system font (SF Pro, Roboto, Segoe UI).
-- **Another face:** set `--font-sans` in the product's `app-tokens.css` (web), or the font family in its platform constants (native), with the system font as the fallback. Check the face against FND-5: Regular and Bold, distinct I / l / 1 and O / 0, tabular figures, a licence that covers the use. Acumin is allowed where the company holds a suitable licence (FND-6).
-- **Tabular figures:** on web, `font-variant-numeric: tabular-nums` (already set on tables, pagination and readings in the reference); on native, the platform's monospaced-digits option.
-- Only Regular (400) and Bold (700) are used, and every size comes from the `text-*` tokens, so layouts hold with the fallback.
+- **Display face: Manrope** (SIL Open Font License), SemiBold (600) only, for headings of 18 and larger and large numerals (FND-5). `--font-display` lists it first, with the interface face as the fallback. Never use it for body text, labels, controls, data or identifiers: its capital I and lower-case l are almost identical.
+  - **Web:** take `files/manrope-latin-600-normal.woff2` and `LICENSE` from the `@fontsource/manrope` npm package (version 5.3.0 was used for the examples) and save them as `fonts/manrope-600.woff2` and `fonts/Manrope-LICENSE` next to `components.css`. The guard warns if the file is missing.
+  - **Native:** bundle Manrope SemiBold from its official release with the licence, and use it for the same headings and numerals; fall back to the interface face.
+- **Another face:** set `--font-sans` in the product's `app-tokens.css` (web), or the font family in its platform constants (native), with the system font as the fallback. Check the face against FND-5: Regular and Bold, distinct I / l / 1 and O / 0, tabular figures, a licence that covers the use. A commercially licensed face is allowed where the company holds a suitable licence (FND-6).
+- **Tabular figures:** on web, `font-variant-numeric: tabular-nums` (already set on tables and pagination in `components.css`); on native, the platform's monospaced-digits option.
+- Only Regular (400) and Bold (700) of the interface face and SemiBold (600) of the display face are used, and every size comes from the `text-*` tokens, so layouts hold with the fallback.
 
 ## 4b. Icons (FND-12)
 
-Use Lucide from an official release. Never draw, type or approximate an icon from memory: install or download it, pinned to one version, and pick icons by their name on https://lucide.dev/icons.
-- **Web with a build step:** add Lucide's package for the framework (`lucide-react`, `lucide-vue-next`, `lucide-svelte`, `lucide-angular`, or `lucide` for plain JavaScript) with an exact version, and set its stroke width to 1.8 and size to 20 (24 grid), with the colour from `currentColor`.
-- **Web without a build step:** download the SVG files you need from the same published release (the `lucide-static` package, `icons/<name>.svg`) into the project's `icons/` folder, keep Lucide's licence with them, and set `stroke-width="1.8"` on each.
-- **Native:** use Lucide's package for the platform where one exists (for example `lucide-react-native`), or import the SVG files from the same release into the platform's asset catalogue as vector assets. Standard system actions may use the platform's own symbols (FND-12).
-- Record the Lucide version the project uses (in its dependency file, or a note beside the `icons/` folder), so a later update is deliberate.
-- If Lucide has no suitable icon under any name, follow FND-12: draw one in the same style, keep it in the project's `icons/` folder, and tell the user.
+Use PrimeIcons from an official release. Never draw, type or approximate an icon from memory: install or download it, pinned to one version (7.0.0 is the baseline), and pick icons by their name on https://primevue.org/icons.
+- **Web with PrimeVue or a build step:** add the `primeicons` package with an exact version and import `primeicons/primeicons.css`; use `<i class="pi pi-check"></i>` (PrimeVue components take the same names, for example `icon="pi pi-check"`). Set the size to 20px (`font-size: 20px`); the colour comes from the surrounding text.
+- **Web without a build step:** take the SVG files you need from the same release (`primeicons` package, `raw-svg/<name>.svg`), save them inline, and set `fill="currentColor"` and the size on the `<svg>`. Some files in the release (about 60, for example `objects-column`, `calendar-clock`, `wave-pulse`) carry their own `fill="black"` on the path: remove that attribute, or the icon stays black instead of taking the text colour. Some also carry an editor's `id="_Path_" data-name="&lt;Path&gt;"` on a group: remove those too, or a page that inlines two such icons repeats an id. The `examples/` pages do this.
+- **Native:** import the SVG files from the same release into the platform's asset catalogue as vector assets. Standard system actions may use the platform's own symbols (FND-12).
+- Keep each icon set's licence notice with the icons: PrimeIcons is MIT and Lucide is ISC, and both require their notice in every copy. The baseline's notices are in `THIRD-PARTY-NOTICES.md`; a project that inlines icons copies them into its own notices.
+- Record the PrimeIcons version the project uses (in its dependency file, or a note beside the `icons/` folder), so a later update is deliberate.
+- If PrimeIcons has no suitable icon under any name, follow FND-12: draw one on a 24 grid with a 1.5px stroke (PrimeIcons' own line weight, so it does not look heavier), keep it in the project's `icons/` folder, and tell the user. The examples keep 14 such icons, taken from Lucide 0.460.0 (ISC licence): bed, bell-ring, biohazard, bandage, clock-alert, door-open, footprints, radio, siren, spray-can, stethoscope, unplug, user-check and utensils-crossed. Where PrimeIcons has a near name, the example uses it (octagon-alert is `exclamation-circle`, user-x is `user-minus`, shield-alert is `shield`, sun-moon is `moon`, clipboard-check is `check-square`); a status that depends on its shape (ACC-4) keeps three different shapes: triangle, circle with an exclamation mark, circle with a tick.
 
 ## 5. Translating to a platform
 
@@ -102,13 +115,13 @@ Use Lucide from an official release. Never draw, type or approximate an icon fro
 | Motion (FND-13) | 200ms for sidebar and panels, 150ms for state changes | same durations | same durations | same |
 | Navigation (CMP-11) | sidebar rail and panel | tab bar or sidebar | navigation rail or drawer | sidebar |
 
-Native apps prefer platform controls restyled with the tokens (SCP-6) and keep touch targets at 44×44 or more (ACC-9).
+Native apps prefer platform controls restyled with the tokens (SCP-6) and keep touch targets at the platform size or more (ACC-9: 44×44 pt on iOS, 48×48 dp on Android). On the web, enlarge tappable areas under `@media (any-pointer: coarse)`, not under a width breakpoint, so touch tablets at desktop width get them too.
 
 ## 6. Component implementation (UI-4)
 
-The anatomy, sizes and behaviour of each component are set by its clause in `../policy/UI-4-components.md`. The web reference implements them as follows; native products implement the same clause with platform controls.
+The anatomy, sizes and behaviour of each component are set by its clause in `../policy/UI-4-components.md`. On the web, the classes below give the look; the product's own code supplies the behaviour, as listed here and in section 8. Native products implement the same clause with platform controls.
 
-| Clause | Web classes (`web/components.css`) | Behaviour (`web/app.js`) |
+| Clause | Web classes (`web/components.css`) | Behaviour the product implements |
 |---|---|---|
 | CMP-1 Buttons | `.primary-btn`, `.secondary-btn`, `.danger-btn`, `.icon-button`, `.link-btn`, `.back-btn` | none |
 | CMP-2, CMP-3 Text and password field | `.field`, `.filter-field`, `.pw-wrap`, `.pw-toggle` | show/hide password |
@@ -117,30 +130,51 @@ The anatomy, sizes and behaviour of each component are set by its clause in `../
 | CMP-7 Dropdown | `.dd`, `.dd--field`, `.dd--sm`, `.dd--up` | open, close, focus, arrow keys, Escape |
 | CMP-8 Multi-select | `.ms` | search, multiple picks, clear |
 | CMP-9, CMP-10 Table and pagination | `.table-card`, `.table-head`, `.table-foot`, `.pager` | sliding window of five pages |
-| CMP-11 Navigation | `.app-shell` (`.nav-expanded`; `.nav-auto` for the mouse overlay), `.sidebar`, `.nav-item`, `.profile`, `.profile-menu` | device detection with `(hover: hover) and (pointer: fine)` and `(any-pointer: coarse)`; hover and focus open the overlay after `--nav-hover-open-delay`, close after `--nav-hover-close-delay`; Escape closes; the toggle (touch) is remembered; staff menu |
+| CMP-11 Navigation | `.app-shell` (`.nav-expanded`; `.nav-auto` for the mouse overlay), `.sidebar` (glass: its light edge is a `::after`, not a border, so it takes no width from the rail), `.nav-item` (its icon is `.nav-item > svg`), `.profile`, `.profile-menu` | device detection with `(hover: hover) and (pointer: fine)` and `(any-pointer: coarse)`; hover and focus open the overlay after `--nav-hover-open-delay`, close after `--nav-hover-close-delay`; Escape closes; the toggle (touch) is remembered; staff menu |
 | CMP-12 Page header | `.page-header`, `.section-head` | none |
 | CMP-13 to CMP-15 Status pill, banner, card | `.status-pill`, `.banner`, `.card` | none |
 | CMP-16 Dialog | `.modal-backdrop`, `.modal-card`, `.modal-card--wide` | focus trap; Escape clicks the dialog's `*-cancel` action; initial focus from `data-autofocus` |
 | CMP-21 Destructive confirmation | `.modal-card--wide` with `.modal-icon--danger`, `.danger-btn` | opens before the action; focus starts on Cancel; returns to the opening control |
 | CMP-17 Toast | `.toast` | removed after `--toast-duration` (6 seconds); the timer pauses while the pointer is over it |
-| CMP-18 States | `.state`, `.state--error`, `.spinner`, `.empty-note` | none |
+| CMP-18 States | `.state`, `.state--error`, `.state--not-connected` (with `.state__what-works` for what still works), `.spinner`, `.empty-note` | none; a not-connected state never renders a count or a zero |
 | CMP-20 Logo tile | `.logo`, `.logo__mark` | none |
-| CMP-22 App top bar | `.top-bar`, `.top-bar__title`, `.top-bar__tools`, `.context-chip`, `.top-bar__account`, `.account-btn` (add `.has-top-bar` to `.app-shell`) | the account menu; in the reference, `?shell=topbar` switches it on |
-| CMP-23 List-detail | `.ld` (`.ld--single` for one pane), `.ld__pane`, `.ld__head`, `.count-badge`, `.ld__search`, `.ld__items`, `.ld-item` (`.selected`), `.ld-item__main`, `.ld-item__delete`, `.ld__detail`, `.ld-detail__head`, `.switch-row` | the list filters in place; on phones one pane at a time (`rolesScreen()` in `web/app.js`) |
+| CMP-22 App top bar | `.top-bar`, `.top-bar__title`, `.top-bar__tools`, `.context-chip`, `.top-bar__account`, `.account-btn` (add `.has-top-bar` to `.app-shell`) | the account menu (as the staff menu, section 8) |
+| CMP-23 List-detail | `.ld` (`.ld--single` for one pane), `.ld__pane`, `.ld__head`, `.count-badge`, `.ld__search`, `.ld__items`, `.ld-item` (`.selected`), `.ld-item__main`, `.ld-item__delete`, `.ld__detail`, `.ld-detail__head`, `.switch-row` | the list filters in place (ACC-12); on phones and narrow content, one pane at a time, with Back to the list |
 | CMP-24 Tabs | `.tabs` (`role="tablist"`), `.tab` (`role="tab"`), `.tab__count`, `.tab-panel` | arrow keys, Home and End; the selected tab kept in view on phones |
 | CMP-25 Chips, code labels | `.chip-groups`, `.chip-group`, `.chip-group__label`, `.chips`, `.chip`, `.chip__meta`, `.code-chip` | none |
-| CMP-26 Stat card | `.stat-cards`, `.stat-card`, `.stat-card__icon` (`--success`, `--warning`), `.stat-card__value`, `.stat-card__total`, `.stat-card__label` | none |
-| CMP-27 to CMP-34 List toolbar, segmented control, data freshness, attention list, masking, defined terms, dashboard panel, long forms | not in the web reference: these are design intents, not fixed layouts. Build them from the clause with the existing tokens and classes (`.filters`, `.search-wrap`, `.card`, `.status-pill`, `.banner`, `.stat-card`, `.code-chip`, `.state`) and tell the user what you added (SCP-4) | each clause's *Must* lines: keyboard use of the segmented control (CMP-28), definitions on hover, focus and tap (CMP-32), the exact update time (CMP-29) |
-| FND-16 Phones (narrower than 768px) | one `@media (max-width: 767px)` block at the end of `components.css` (and of `app.css` for screens): the sidebar becomes the tab bar, `.profile__tab-label` and `.profile-menu-item--phone` appear, `.modal-card` becomes a bottom sheet; `.load-more`, `.choice`, `.choice-group`, `.sheet-actions` | `isPhone()` (`matchMedia("(max-width: 767px)")`): no hover or toggle sidebar modes; lists render "Load more" instead of the pager; the Filters sheet |
+| CMP-26 Stat card | `.stat-cards`, `.stat-card`, `.stat-card__icon` (`--success`, `--warning`), `.stat-card__value`, `.stat-card__total`, `.stat-card__label`, `.stat-card__basis` (the basis line under the label, CMP-26) | none |
+| CMP-29 Estimated label | `.estimate-tag` (the word "Estimated" before the value) | the record replaces the estimate in place, with no second copy |
+| CMP-33 Scope line | `.scope-line` (under the shared filters: filters in force, dates, record count) | updates with the filters (ACC-12) |
+| CMP-33 Dashboard panel and shared filters | `.panel`, `.panel__head`, `.panel__note`; `.filter-bar`, `.filter-bar__field` (a native `<select>` inside it gets a drawn chevron 12 from the edge and shows an ellipsis when its value cannot fit), `.filter-bar__live` with the `.scope-line` inside it | the filters scope every panel below them; the scope line updates with them |
+| CMP-26 Compact stat strip | `.figures`, `.figure` (`.figure--alert`), `.figure__label`, `.figure__value`, `.figure__basis`; `.summary-chip` (`--danger`, `--warning`, `--ok`), `.summary-note` (`--warning`) | a count that names items opens them (UX-5) |
+| CMP-28 Segmented control | `.seg`, `.seg__btn` with `aria-pressed` inside a labelled `role="group"` | arrow keys or Tab between options; the pressed option is announced |
+| CMP-29 Live line | `.filter-bar__live` with the exact update time and an `.icon-button` to refresh | refresh keeps the content on screen (CMP-18); says so when updates stop |
+| CMP-30 Attention list | in `patterns-command-page.css`: `.steps`, `.step` (`--danger`, `--warning`, `--info`; `.is-current`, `.is-done`), `.step__n`, `.step__text`, `.step__title`, `.step__meta`, `.step__now`; `.progress` | most severe and oldest first; one action per item; an empty list says nothing needs attention |
+| CMP-38 Now card | in `patterns-command-page.css`: `.now-card` (`--warning`, `--info`, `--done`), `.now-card__strip`, `.now-card__body`, `.now-card__what`, `.now-card__icon`, `.now-card__text`, `.now-card__clock`, `.now-card__actions`, `.now-card__more` | shows the first open item of the attention list; taking it moves to the next; the clock is read out with its meaning |
+| CMP-39 Unit rows | in `patterns-command-page.css`: `.data-rows` with `--data-cols` set to the columns; `.data-row` (`--head`, `--action`, `--review`, `--ok`, `--nodata`), `.data-row__key`, `.data-row__n`, `.data-row__status`, `.data-row__num`, `.data-row__bar`, `.data-row__go`; `.is-alert`, `.is-missing`; `data-label` on each cell for the phone card; `.status-tag` (`--action`, `--review`, `--ok`); `.filter-chips`, `.filter-chip` | worst first; the row opens the unit; missing data counts as needing review in every total |
+| CMP-40 Measure bars | in `patterns-command-page.css`: `.mix-bar` with `.mix-bar__seg--1` to `--3` and `--rest`; `.limit-bars` (`li.is-met`, `__top`, `__track`, `__fill`, `__mark`, `__rule`); `.gap-bars` (`__track`, `__on`, `__gap`, `__missing`, `__val`); `.legend`, `.legend__swatch` | widths come from the data; the figure is always in text beside the bar |
+| CMP-41 Command page | in `patterns-command-page.css`: `.command-page`, `.summary-cards`, `.command-grid`, `.command-side`, `.command-main`, `.command-pair`, `.jump-btn`; see `../examples/` | the jump button scrolls to its panel and focuses it, without animation when the user asks for reduced motion |
+| CMP-42 Place card | in `patterns-place-board.css`: `.place-grid`; `.place-card` (`--ok`, `--review`, `--action`, `--pop`), `.place-card__top`, `.place-card__place`, `.place-card__meta`, `.place-card__alerts` (`--warn`, `--crit`), `.place-card__id`, `.place-card__name`, `.place-card__reveal`, `.place-card__scores`, `.place-card__due`, `.place-card__marks`, `.mark`, `.place-card__none`, `.place-card__foot`, `.place-card__tasks` (`.is-late`), `.place-card__fault`, `.place-card__people`, `.who` (`--dr`, `--team`, `--none`); `.legend__item` for the key | the name link opens the occupant; the task count opens the tasks; the reveal button shows one occupant and hides it again; the full name is fetched when it is revealed, not held in the page, and the reveal is recorded (CMP-31) |
+| CMP-31 Mask switch | in `patterns-place-board.css`: `.mask-switch` (a `.secondary-btn` with `aria-pressed` and both eye icons) | shows or hides every occupant on the board; its label says which |
+| CMP-43 Turnover card | in `patterns-place-board.css`: `.place-card--turn`, `.place-card__state`, `.stage-track` (`li.is-done`, `li.is-now`), `.place-card__need`, `.place-card__oos`, `.estimate-tag`, `.mark--strong` | the steps and their limits come from the product |
+| CMP-44 Level chip | in `patterns-place-board.css`: `.level-chip` (`--prov`), `.level-chip__pips` (`i.on`), `.level-chip__meter` | pips for up to five steps, the meter above five |
+| CMP-45 Pop-out alert | in `patterns-place-board.css`: `.place-card__pop` (`--crit`, `--warn`) inside a `.place-card--pop` | a button that opens the card's alerts; the pulse stops under reduced motion |
+| CMP-46 Wall display | in `patterns-wall-display.css`: `.wall-page` on `<body>`; `.wall` with `--wall-w`, `--wall-h` and `--wall-zoom`; `.wall-head`, `.wall-head__title`, `.wall-stats`, `.wall-stat` (`--alert`), `.wall-clock` (`.is-stale`); `.wall-now`, `.wall-now__label`, `.wall-now__item` (`--warning`), `.wall-now__place`, `.wall-now__more`; `.wall-grid` with `--wall-cols`, `.wall-row` (`--head`), `.wall-row__name`; `.wall-tile` (`--review`, `--action`, `--empty`), `.wall-tile__top`, `.wall-tile__place`, `.wall-tile__state`, `.wall-tile__who` (kept for compatibility; since UI-4 v5 a wall display shows no person, so it is not used), `.wall-tile__marks`, `.wall-tile__none`, `.wall-tile__foot`, `.wall-tile__due`; `.wall-foot`, `.wall-foot__key` | set `--wall-zoom` from the screen: the smaller of screen width over `--wall-w` and screen height over `--wall-h`; refresh the data and the clock; show the stale state when updates stop; no controls. A tile carries the place, one status word, the approved icons and only what is late or missing; a tile with no icon is blank there, never "none" |
+| CMP-47 Wall display pages | in `patterns-wall-display.css`: one `.wall-grid.wall-grid--paged` per page, with `--wall-rows` rows on every page; `.wall-row__name--cont` for a group continued from the page before; `.wall-pager` in the head, `.wall-pager__item` (`.is-current`) per page with `.wall-pager__count` (`--review`) for the places on it that need action or review; `[hidden]` hides the pages out of view and any state the product switches | show the next page every `--wall-page-interval`, at once, with no animation; update the page in view in place without restarting the cycle; keep the head, the attention items and the foot on every page; a product setting may change the interval within the recommended range |
+| FND-20 Aurora and glass | `--bg-gradient`, `--surface-glass`, `--glass-border`, `--glass-blur`; the gradient is applied to `.app-shell` (so it runs behind the navigation too) and the glass to `.card`, `.stat-card`, `.table-card`, `.page-header`, `.top-bar`, `.panel`, `.now-card`, `.filter-bar`; the glass navigation uses `--nav-glass-from`, `--nav-glass-to`, `--nav-glass-alpha`, `--nav-glass-bg`, `--nav-glass-border` on `.sidebar`, with `--nav-bg` as its solid fallback | none: the solid fallback is in `components.css` |
+| CMP-37 Work-item row | `.table-card` with the seven columns of the clause in order: priority; person or thing and reference; current work; assigned to; due or elapsed; status (`.status-pill`); the one action | "Pending my actions" is a `.chip` quick filter (CMP-25) |
+| CMP-35 Breadcrumb | `.breadcrumb` (an `<ol>` in a `<nav aria-label="Breadcrumb">`), with `.breadcrumb__sep` for the decorative separator; tokens `--crumb-*`. Used above the page title in the examples | every part but the last is a link; the last is `aria-current="page"` and not a link; the separator has `aria-hidden`; it never wraps, and below 640 px it keeps the parent and the current page |
+| CMP-27, CMP-31, CMP-32, CMP-34, CMP-36, CMP-37 List toolbar, masking, defined terms, long forms, notifications, work queue by stage | not in the web reference: these are design intents, not fixed layouts. Build them from the clause with the existing tokens and classes (`.filters`, `.search-wrap`, `.card`, `.status-pill`, `.banner`, `.stat-card`, `.code-chip`, `.state`) and tell the user what you added (SCP-4) | each clause's *Must* lines: keyboard use of the segmented control (CMP-28), definitions open on click, tap, Enter or Space in the EE-55 pattern (CMP-32), the exact update time (CMP-29), a notification opens the object it is about and is then marked read; a critical event shown as a banner or dialog is also listed in the panel (CMP-36, UX-10), a work-queue item moves to the next stage in place without rebuilding the list (CMP-37, ACC-12) |
+| FND-16 Phones (narrower than 768px) | one `@media (max-width: 767px)` block at the end of `components.css` (and of `app.css` for screens): the sidebar becomes the tab bar, `.profile__tab-label` and `.profile-menu-item--phone` appear, `.modal-card` becomes a bottom sheet; `.load-more`, `.choice`, `.choice-group`, `.sheet-actions` | at phone width (`matchMedia("(max-width: 767px)")`): no hover or toggle sidebar modes; lists show "Load more" instead of the pager; filters open in a Filters sheet |
 
 ## 6b. Two rules that are easy to break (ACC-12, FND-18)
 
 **Update in place; never rebuild the field the user is typing in.** A search box that re-renders the whole page on every keystroke destroys and re-creates the field, so the focus ring flashes and the caret can jump.
-- Apps that render with `innerHTML`: on input, update only the regions that change (the result list, the count, a clear button) and leave the field alone. The reference does this in `refreshResidents()` and `refreshWardList()` in `web/app.js`; open sheets are updated with `refreshSheet()`, which replaces the sheet's contents, not the sheet.
+- Apps that render with `innerHTML`: on input, update only the regions that change (the result list, the count, a clear button) and leave the field alone. An open sheet or dialog is updated by replacing its contents, not the sheet itself.
 - React, Vue and similar: keep the field mounted. Do not give it, or a container around it, a `key` that changes with the search text; do not render the field inside the component that is re-created for each result set.
-- When a full redraw is unavoidable (paging, for example), give focus back with the ring already shown, not animated in (`focusQuiet()` in `web/app.js`).
+- When a full redraw is unavoidable (paging, for example), give focus back to the same control with the ring already shown, not animated in (turn the ring's transition off for that one focus call).
 
-**Make columns fit.** Add up the minimum column widths, the gaps between them and the row padding: at the narrowest width that shows the table, the total must not exceed the table's width. If it would, hide lower-priority columns at that width (the reference hides the avatar at 900px and below) or switch to the phone card layout. A row that runs past its table is an FND-18 error; check every table at all three widths (SCP-12).
+**Make columns fit.** Add up the minimum column widths, the gaps between them and the row padding: at the narrowest width that shows the table, the total must not exceed the table's width. If it would, hide lower-priority columns at that width (an avatar column, for example) or switch to the phone card layout. A row that runs past its table is an FND-18 error; check every table at all three widths (SCP-12).
 
 **Break on the content width, not the screen width.** On a touch tablet the navigation pinned open with its toggle takes 248 of an 820 screen, leaving about 570 for the content (FND-18, CMP-11), and a screen-width `@media` query never notices. Make the content column a size container and switch layouts on its width: the reference sets `container: content / inline-size` on `.main` and uses `@container content (max-width: 720px)` (the `--content-compact-breakpoint` token) to stack the list-detail panes and wrap the top bar. Grids with a minimum column width use `minmax(min(<min>, 100%), 1fr)` so one column can never be wider than its container. Check every screen with the navigation collapsed and expanded (SCP-12).
 
@@ -159,10 +193,10 @@ The reference markup for **web** products, using the classes in `web/components.
       </div>
     </div>
     <nav class="sidebar__nav" aria-label="Main">
-      <button class="nav-item active" title="Residents" aria-label="Residents" aria-current="page">
-        <svg>…</svg><span class="nav-label">Residents</span>
+      <button class="nav-item active" title="Patients" aria-label="Patients" aria-current="page">
+        <svg>…</svg><span class="nav-label">Patients</span>
       </button>
-      <button class="nav-item" title="Devices" aria-label="Devices"><svg>…</svg><span class="nav-label">Devices</span><span class="nav-badge">4</span></button>
+      <button class="nav-item" title="Tasks" aria-label="Tasks"><svg>…</svg><span class="nav-label">Tasks</span><span class="nav-badge">4</span></button>
     </nav>
     <div class="sidebar__toggle-row">
       <button class="nav-item sidebar__toggle" aria-expanded="true" aria-label="Collapse navigation" title="Collapse navigation">
@@ -190,12 +224,12 @@ Add `class="open"` to `.profile` while its menu is open.
 
 ### Buttons
 ```html
-<button class="primary-btn">Save</button>                         <!-- solid navy; add disabled -->
+<button class="primary-btn">Save</button>                         <!-- solid primary colour; add disabled -->
 <button class="secondary-btn"><svg>…</svg>Cancel</button>        <!-- white, tinted border -->
 <button class="icon-button" aria-label="…"><svg>…</svg></button> <!-- square, outlined -->
-<button class="danger-btn">Delete device</button>                 <!-- solid red: only the confirming button of a destructive action -->
+<button class="danger-btn">Delete template</button>                 <!-- solid red: only the confirming button of a destructive action -->
 <button class="link-btn">Need help?</button>                      <!-- text link -->
-<button class="back-btn"><svg>…</svg>Back to residents</button>   <!-- compact outline button with a back chevron (CMP-1) -->
+<button class="back-btn"><svg>…</svg>Back to all patients</button>   <!-- compact outline button with a back chevron (CMP-1) -->
 ```
 Modifiers: `.min-160` / `.min-150` set a minimum width.
 
@@ -215,7 +249,7 @@ Modifiers: `.min-160` / `.min-150` set a minimum width.
 
 ### Checkbox row and switch
 ```html
-<button type="button" class="remember on" role="checkbox" aria-checked="true"><span class="remember__box"><svg>…</svg></span>Remember this device</button>
+<button type="button" class="remember on" role="checkbox" aria-checked="true"><span class="remember__box"><svg>…</svg></span>Keep me signed in</button>
 <button class="toggle on" role="switch" aria-checked="true" aria-label="…"><span></span></button>
 ```
 
@@ -230,15 +264,15 @@ Modifiers: `.min-160` / `.min-150` set a minimum width.
 ### Dropdown (single select)
 Variants: `dd--field` (looks like a text field, with an optional `.dd__prefix`), `dd--sm` (compact, for rows per page), `dd--up` (opens upward). Add `open` while open. Opening is state you manage (re-render or toggle the class).
 ```html
-<div class="dd dd--field open" data-dd="zone">
-  <button type="button" class="dd__trigger" aria-haspopup="listbox" aria-expanded="true" aria-label="Zone: North Wing">
-    <span class="dd__label"><span class="dd__prefix">Zone:</span> North Wing</span>
+<div class="dd dd--field open" data-dd="site">
+  <button type="button" class="dd__trigger" aria-haspopup="listbox" aria-expanded="true" aria-label="Site: North clinic">
+    <span class="dd__label"><span class="dd__prefix">Site:</span> North clinic</span>
   </button>
   <svg class="dd__chevron">…</svg>
   <div class="dd__panel">
-    <div class="dd__list" role="listbox" aria-label="Zone">
-      <button type="button" class="dd__option selected" role="option" aria-selected="true"><span>North Wing</span><svg>…check…</svg></button>
-      <button type="button" class="dd__option" role="option" aria-selected="false"><span>East Wing</span></button>
+    <div class="dd__list" role="listbox" aria-label="Site">
+      <button type="button" class="dd__option selected" role="option" aria-selected="true"><span>North clinic</span><svg>…check…</svg></button>
+      <button type="button" class="dd__option" role="option" aria-selected="false"><span>East clinic</span></button>
     </div>
     <div class="dd__footer">Optional footer note.</div>
   </div>
@@ -286,6 +320,16 @@ Use `ms__label placeholder` for the "All …" placeholder text. The panel stays 
 ```
 Show at most **5 page numbers** in a sliding window (`First` and `Last` jump to the ends). Table column grids are screen-specific: define your own grid class in `app.css`.
 
+### Breadcrumb
+```html
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+  <li><a href="/site">Example hospital</a><svg class="breadcrumb__sep" aria-hidden="true">…chevron…</svg></li>
+  <li><a href="/ops">Operations</a><svg class="breadcrumb__sep" aria-hidden="true">…</svg></li>
+  <li><span aria-current="page">Command centre</span></li>
+</ol></nav>
+```
+Put it at the top left, above the page title (or in the top bar). The `command-centre`, `clinic-command-centre` and `ward-board` examples show it. Multi-select with search is used for the Ward, Room or doctor and Bay filters in the same examples, with a small inline script (open, search, pick, clear, Escape, outside click). The same three examples carry the navigation script (CMP-11): the rail opens over the page on hover (about 150 ms) or keyboard focus and closes 300 ms after leaving or on Escape; on a touch screen `.sidebar__toggle` pins it open and the page moves. The toggle (a glass button: light tint, light edge, blur, white text) is shown only for `(any-pointer: coarse)` at 768 px and wider; on phones the navigation is the bottom bar and the script leaves it alone. The page layers (an open dropdown) sit in `.main`, which is isolated, so they stay under the navigation.
+
 ### Phones: Load more, Filters sheet (FND-16)
 ```html
 <!-- below a list, instead of the pager -->
@@ -295,13 +339,13 @@ Show at most **5 page numbers** in a sliding window (`First` and `Last` jump to 
 <!-- Filters sheet: a .modal-card (a bottom sheet on phones) with plain choice lists -->
 <div class="modal-backdrop"><div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="fs">
   <h2 id="fs">Filters</h2>
-  <fieldset class="choice-group" role="radiogroup" aria-label="Zone"><legend>Zone</legend>
-    <button type="button" class="choice" role="radio" aria-checked="true"><span class="choice__mark" aria-hidden="true"></span>North Wing</button>
+  <fieldset class="choice-group" role="radiogroup" aria-label="Site"><legend>Site</legend>
+    <button type="button" class="choice" role="radio" aria-checked="true"><span class="choice__mark" aria-hidden="true"></span>North clinic</button>
   </fieldset>
-  <fieldset class="choice-group"><legend>Care area</legend>
+  <fieldset class="choice-group"><legend>Department</legend>
     <button type="button" class="choice" role="checkbox" aria-checked="false"><span class="choice__mark" aria-hidden="true"></span>Memory Care</button>
   </fieldset>
-  <div class="sheet-actions"><button type="button" class="secondary-btn">Clear all</button><button type="button" class="primary-btn">Show 10 residents</button></div>
+  <div class="sheet-actions"><button type="button" class="secondary-btn">Clear all</button><button type="button" class="primary-btn">Show 10 results</button></div>
 </div></div>
 ```
 **Safe area:** pages that may run full screen on a phone (added to the home screen, or inside a native app's web view) need `viewport-fit=cover` in the viewport tag: `<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">`. The phone rules in `components.css` then pad the page header, content, tab bar, sheets and toasts with `env(safe-area-inset-*)`, so nothing sits under the status bar, notch or home indicator. Native apps use the platform's safe-area layout (SwiftUI safe areas, Android window insets).
@@ -314,8 +358,8 @@ The tab bar needs no extra markup: on phones the sidebar markup in "Page shell a
 <header class="top-bar">
   <div class="top-bar__title"><h1>Staff roles</h1><p>One-line subtitle</p></div>
   <div class="top-bar__tools">
-    <span class="status-pill"><span></span> Gateway connected</span>
-    <span class="context-chip"><svg>…</svg><span>Gateway <strong>RSM-GW-1408</strong></span></span>
+    <span class="status-pill"><span></span> Connected</span>
+    <span class="context-chip"><svg>…</svg><span>Site <strong>North clinic</strong></span></span>
     <div class="top-bar__account">   <!-- the .profile-menu goes in here while open -->
       <button type="button" class="account-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Staff menu: Name, Role">
         <span class="account-btn__avatar">AM</span><span class="account-btn__who"><strong>Name</strong><small>Role</small></span><svg>…</svg>
@@ -346,17 +390,17 @@ The tab bar needs no extra markup: on phones the sidebar markup in "Page shell a
       <div class="stat-cards">
         <div class="stat-card"><div class="stat-card__icon"><svg>…</svg></div><div><div class="stat-card__value">5<span class="stat-card__total"> / 8</span></div><span class="stat-card__label">Pages in the menu</span></div></div>
       </div>
-      <div class="chip-groups"><div class="chip-group"><div class="chip-group__label">Devices</div>
-        <div class="chips"><span class="chip">Devices<span class="chip__meta">View · Pair · Unpair</span></span></div></div></div>
+      <div class="chip-groups"><div class="chip-group"><div class="chip-group__label">Patients</div>
+        <div class="chips"><span class="chip">Patient records<span class="chip__meta">View · Edit</span></span></div></div></div>
     </div>
   </section>
 </div>
 ```
-A checkbox set in columns is `.check-grid` holding `.remember` checkbox rows. Success and warning banners add `.banner--success` or `.banner--warning`. The reference screen is `#/roles` (`rolesScreen()` in `web/app.js`); `?show=role-delete` opens its delete confirmation.
+A checkbox set in columns is `.check-grid` holding `.remember` checkbox rows. Success and warning banners add `.banner--success` or `.banner--warning`.
 
 ### Status, banner, cards, modal, toast, loading
 ```html
-<span class="status-pill"><span></span> Gateway connected</span>
+<span class="status-pill"><span></span> Connected</span>
 <div class="banner"><div class="banner__icon"><svg>…</svg></div><div><strong>Title</strong><small>One short line.</small></div></div>
 <div class="card"> … </div>
 
@@ -374,27 +418,76 @@ A checkbox set in columns is `.check-grid` holding `.remember` checkbox rows. Su
 
 <!-- destructive confirmation (CMP-21): alertdialog, red icon, Cancel first and focused, red button repeats the verb -->
 <div class="modal-backdrop"><div class="modal-card modal-card--wide" role="alertdialog" aria-modal="true" aria-labelledby="m3" aria-describedby="m3d">
-  <div class="modal-icon modal-icon--danger"><svg>…trash…</svg></div><h2 id="m3">Delete Scale 07?</h2>
+  <div class="modal-icon modal-icon--danger"><svg>…trash…</svg></div><h2 id="m3">Delete template?</h2>
   <p id="m3d">What is lost, what is kept, and how to get it back.</p>
-  <div class="modal-actions modal-actions--end"><button class="secondary-btn" data-autofocus>Cancel</button><button class="danger-btn">Delete device</button></div>
+  <div class="modal-actions modal-actions--end"><button class="secondary-btn" data-autofocus>Cancel</button><button class="danger-btn">Delete template</button></div>
 </div></div>
 
 <!-- section heading inside page content; add section-head--tight for a smaller subtitle -->
 <div class="section-head"><div><h2>Section title</h2><p>Section subtitle.</p></div><!-- optional right-hand content --></div>
 
-<div class="toast" role="status"><span class="toast__check"><svg>…</svg></span>Scan complete</div>   <!-- remove after --toast-duration (6 s); pause while hovered -->
+<div class="toast" role="status"><span class="toast__check"><svg>…</svg></span>Changes saved</div>   <!-- remove after --toast-duration (6 s); pause while hovered -->
 
 <div class="state" role="status" aria-live="polite"><div class="spinner" aria-hidden="true"></div>Loading…</div>
 <div class="state state--error" role="alert"><strong>Couldn't load data.</strong> … <button class="secondary-btn">Retry</button></div>
 <div class="empty-note">No results match these filters.</div>
 ```
-Utilities: `.truncate` (single-line ellipsis), `.sr-only` (visually hidden text for screen readers).
+Utilities: `.truncate` (single-line ellipsis), `.sr-only` (visually hidden text for screen readers), `.tabular` (tabular figures for numbers that are compared, FND-5), `.phone-only` (shown only on phones, FND-16). In a multi-select (CMP-8), `.ms__label.placeholder` is the label while nothing is selected ("All …").
 
-## 8. Web behaviour (`web/app.js`)
+## 8. Web behaviour
 
-The markup in section 7 is CSS only. Opening, closing and focus behaviour for the dropdowns, multi-select, sidebar toggle and staff menu live in `web/app.js`: event delegation on `data-action`, one state object, and a `render()` function that rebuilds the page and restores focus. Copy the patterns, not the demo content (SCP-8): the Rossmax Connect product name, the residents, devices, zones and readings, and the staff names are all fictional demo data.
+The markup in section 7 is CSS only; the package ships no script. Implement the behaviour below in the product's own framework. Each item restates no rule: it says how the clause in brackets is usually met on the web. Check it in the browser (SCP-12).
+
+**Navigation (CMP-11).**
+- Decide the mode by the input: with a mouse (`(hover: hover) and (pointer: fine)`), the sidebar rests as an icon rail and opens over the page when the pointer or keyboard focus enters it, after `--nav-hover-open-delay`; it closes after `--nav-hover-close-delay` once both have left, and on Escape. The content does not move.
+- On a touch screen (`(any-pointer: coarse)`), a toggle button opens and closes the sidebar, which pushes the content over. Remember the choice (for example in `localStorage`); layouts then follow the narrower content width (FND-18).
+- At phone width the sidebar becomes the bottom tab bar (FND-16), with no hover or toggle mode.
+- The active item has `aria-current="page"`, and keeps its thin light edge when focused or pressed.
+- The navigation may be glass (FND-20): put the aurora on `.app-shell` (as `components.css` does) so it shows through; there is no markup to add. Its icons are all `--nav-icon-size`; do not draw a border on `.sidebar`, because a border takes width from the rail and moves the icons off-centre.
+
+**Menus: staff or account menu, dropdown, multi-select (ACC-10, CMP-7, CMP-8).**
+- The trigger is a `<button>` with `aria-expanded` and `aria-haspopup`. It opens on click, tap, Enter, Space or the down arrow.
+- When it opens, focus moves to the selected option, or the first one. Up and down arrows move between options, Home and End jump, and Enter or Space chooses.
+- A single-select closes when an option is chosen. A multi-select stays open and its search field filters the options in place (ACC-12).
+- Escape, an outside click or tap, and Tab close the panel. Escape returns focus to the trigger.
+- Near the bottom of the screen the panel opens upwards (`.dd--up`).
+
+**Dialogs and sheets (CMP-16, CMP-21).**
+- Focus moves into the dialog, to the element marked `data-autofocus` or else the first control. For a destructive confirmation that is Cancel.
+- Tab stays inside the dialog. Escape acts as Cancel. On closing, focus returns to the control that opened it.
+- Content behind it is inert (`inert`, or `aria-hidden` and no focus).
+
+**Fields (CMP-2 to CMP-6).**
+- The password eye toggles the input's `type`, and its accessible name says what it will do ("Show password", "Hide password").
+- The search clear button appears only while there is text, clears the field and returns focus to it.
+- Checkboxes and switches update `aria-checked` (or the native checked state), and their label is part of the target.
+- Validate when the field is left or the form is submitted, never on each keystroke (CMP-2).
+
+**Lists and pagination (CMP-9, CMP-10, CMP-23).**
+- The pager shows a sliding window of up to five page numbers. After a page change, focus returns to the pressed button, or to the list heading if that button is gone (section 6b).
+- Searching and filtering update the results and counts in place; the field is never rebuilt (ACC-12).
+
+**Tabs (CMP-24).**
+- Use `role="tablist"`, `role="tab"` and `aria-selected`, with `role="tabpanel"` for the panel.
+- Left and right arrows move between tabs and Home and End jump; only the selected tab is in the Tab order.
+- The selected tab is scrolled into view on narrow widths.
+
+**Defined terms (CMP-32, EE-55).**
+- The label is a `<button>` with a dotted underline, `aria-expanded` and `aria-controls`. Click, tap, Enter or Space opens one popover under it with a caret, the term as its title, the definition and a close button; opening another closes the first.
+- Focus moves to the close button on open and back to the label on close; Escape closes it. Nothing opens on hover alone.
+
+**Toasts and live updates (CMP-17, ACC-11).**
+- A toast uses `role="status"`, so it is announced without taking focus. It is removed after `--toast-duration`, and the timer pauses while the pointer or focus is on it.
+- Loading and error states use `aria-live="polite"` and `role="alert"` as shown in section 7.
+
+**Example content.** Section 7 uses invented sample text (patients, sites, roles, templates). Do not copy it into a product (SCP-8).
 
 ## 9. Known limits
 
-- There is no dark mode (FND-15).
+- Glass (FND-20) needs a browser that supports `backdrop-filter`; elsewhere, and when the user asks for less transparency, containers are solid. A client theme's gradient and glass are not derived by `make_theme.py`.
+- The component tokens of the optional pattern files stay in `tokens.css`, so a product that does not load a pattern file still carries its few tokens (they cost nothing on screen).
+- The wall display is scaled with the CSS `zoom` property, which current browsers support; check it on the browser of the display device.
+- Wall display pages (CMP-47) change by themselves and the display has no control to stop them (WCAG 2.2.2). The station screen shows the same board without pages, which is the conforming version staff use to stop on a place.
+- The example pages in `../examples/` are static: their filters and actions are not wired (the ward board's masking and theme switch are), and they need the font files of section 4 to show the intended faces.
+- The dark theme (FND-15) covers the baseline's own tokens. A client theme's dark brand shades are not derived by `make_theme.py` yet, and the dark chart colours are not yet measured for colour-blind distinctness.
 - The checker (`../tools/guard.py`) checks colours on every platform and CSS on web. It cannot judge layout, markup or behaviour, so checking the work against the policies (SCP-9) and the browser check (SCP-12) still apply.

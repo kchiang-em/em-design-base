@@ -1,6 +1,6 @@
 # Design tokens
 
-> Generated from `tokens.css`. Do not edit by hand: the package maintainers regenerate it whenever `tokens.css` changes.
+> Generated from `web/tokens.css` by `tools/export_tokens.py`. Do not edit by hand: change `tokens.css` and regenerate.
 > Machine-readable copy: `design-tokens.json` (aliases written as `{token-name}`, for generating platform constants or importing into design tools).
 
 ## How the tokens are layered
@@ -10,13 +10,13 @@
 | **Palette** | The official EncoreMed colours (`--em-*`), as colour codes (FND-1). | Only the semantic tier. |
 | **Semantic** | Roles built from the palette: neutrals, text, brand, accent, status, type, spacing, radius, shadow. | Component tokens, and layout rules. |
 | **Component** | Sizes, colours and states for each control: buttons, fields, dropdowns, pagination, checkbox, toggle, sidebar nav. | Component rules (`components.css`). New components should start here. |
-| **App** | Screen-specific values (login panel, residents table columns, filter bar, list rows), in `app-tokens.css`. Not part of the reusable design system. | `app.css` only. |
+| **App** (not listed here) | A product's own tokens and overrides, including a client's colours, in its `app-tokens.css` or `app-tokens.json` (THM-1). | That product only. |
 
 ## Rules for new components
 
-1. **No raw colours or pixel heights in a rule.** Use a component token; if none fits, add one to the component tier in `tokens.css` first.
+1. **No raw colours or pixel heights in a rule.** Use a component token; if none fits, add one to the component tier first.
 2. **Heights come from the control size scale** (`--control-h-sm` 32, `-md` 36, `-lg` 40, `-xl` 44, `-2xl` 48 px). Do not invent other heights.
-3. **Every control has the same states:** default, hover, pressed (amber, `--pressed-*`), disabled, and keyboard focus (`--focus-ring`).
+3. **Every control has the same states:** default, hover, pressed (mint-teal, `--pressed-*`, ACC-3), disabled, and keyboard focus (`--focus-ring`).
 4. **Text colour contrast:** body and secondary text must stay at 4.5:1 or better on their background. The green and mint palette colours are for fills, dots and icons, not text.
 5. **Name tokens** `--{component}-{variant?}-{property}-{state?}` (for example `--btn-primary-bg-hover`).
 
@@ -26,16 +26,16 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--em-navy-core` | `#023c6e` <br><sub>brand core: navy</sub> |  |
-| `--em-green-core` | `#16ad85` <br><sub>brand core: green</sub> |  |
-| `--em-blue` | `#16537a` <br><sub>brand secondary: blue</sub> |  |
-| `--em-green-soft` | `#4faa91` <br><sub>brand secondary: mint-green</sub> |  |
-| `--em-grey-dark` | `#3a3a3c` <br><sub>brand secondary: dark grey</sub> |  |
-| `--em-navy` | `#0e4473` <br><sub>colour-blind safe: navy</sub> |  |
-| `--em-slate` | `#4c6173` <br><sub>colour-blind safe: slate</sub> |  |
-| `--em-green` | `#4ba67b` <br><sub>colour-blind safe: green</sub> |  |
-| `--em-mint` | `#9cd9bc` <br><sub>colour-blind safe: mint</sub> |  |
-| `--em-grey-light` | `#f2f2f2` <br><sub>colour-blind safe: light grey</sub> |  |
+| `--em-navy-core` | `#023c6e` <br><sub>primary: navy blue (buttons, links, selected states)</sub> |  |
+| `--em-green-core` | `#16ad85` <br><sub>brand green: the teal end of the aurora, navigation edge and toggle, logo tile</sub> |  |
+| `--em-blue` | `#16537a` <br><sub>secondary: blue (active navigation item, bars, gradient highlights)</sub> |  |
+| `--em-green-soft` | `#4faa91` <br><sub>brand accent: mint-green</sub> |  |
+| `--em-grey-dark` | `#3a3a3c` <br><sub>body text: dark grey</sub> |  |
+| `--em-navy` | `#0e4473` <br><sub>headings: navy</sub> |  |
+| `--em-slate` | `#4c6173` <br><sub>secondary text and labels</sub> |  |
+| `--em-green` | `#4ba67b` <br><sub>brand "on" states</sub> |  |
+| `--em-mint` | `#9cd9bc` <br><sub>light accent on the dark navigation</sub> |  |
+| `--em-grey-light` | `#f2f2f2` <br><sub>page background: the solid colour under the aurora gradient</sub> |  |
 
 ## Semantic tokens
 
@@ -44,6 +44,8 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--white` | `#ffffff` |  |
+| `--surface` | `var(--white)` <br><sub>what cards, fields, menus and bars sit on; a dark theme changes this, never --white (FND-15)</sub> | `#ffffff` |
+| `--on-solid` | `var(--white)` <br><sub>text and icons on a filled brand or status colour (primary button, checked box); deep navy in the dark theme</sub> | `#ffffff` |
 | `--bg` | `var(--em-grey-light)` | `#f2f2f2` |
 | `--surface-subtle` | `#f8f8f8` |  |
 | `--surface-muted` | `#edeef0` |  |
@@ -55,6 +57,11 @@
 | `--ink-600` | `var(--em-slate)` | `#4c6173` |
 | `--ink-700` | `var(--em-grey-dark)` | `#3a3a3c` |
 | `--ink-900` | `var(--em-navy)` | `#0e4473` |
+
+### the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)
+
+| Token | Value | Resolves to |
+|---|---|---|
 | `--brand-50` | `#eef4fb` |  |
 | `--brand-100` | `#d6e5f5` |  |
 | `--brand-300` | `#7fa9d3` |  |
@@ -85,7 +92,6 @@
 | `--warning-600` | `#854d0e` <br><sub>icons and borders: the same dark brown, because a darker amber drifts towards red for red-green colour-blind readers</sub> |  |
 | `--warning-400` | `#f59e0b` <br><sub>the warning colour itself: fills, the warning triangle, dots (FND-2; IEC 60601-1-8 and ISO 3864 use amber-yellow for caution)</sub> |  |
 | `--warning-50` | `#fef6e0` |  |
-| `--info-100` | `#d7e7f7` <br><sub>soft blue tint (also used for avatar tints)</sub> |  |
 
 ### Status: positive / success / live. The classic status green, separate from the brand green (accent-*).
 
@@ -96,12 +102,13 @@
 | `--success-600` | `#15803d` <br><sub>dots and icons; text on white (5.0:1)</sub> |  |
 | `--success-700` | `#166534` <br><sub>text on the success tint</sub> |  |
 
-### Status: information. The brand guideline's secondary blue, fixed so a client theme does not move it.
+### Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it.
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--info-50` | `#e3eaef` |  |
-| `--info-600` | `#16537a` |  |
+| `--info-50` | `#c3ebfe` |  |
+| `--info-100` | `#b4e7fe` <br><sub>information tint (FND-2): a sky-blue tint, 9.4 from brand-100 (CIEDE2000); only on a surface (FND-3)</sub> |  |
+| `--info-600` | `#0061c2` <br><sub>a fixed value (FND-2): 6.0:1 on white, at least 8.9 (CIEDE2000) from each brand blue</sub> |  |
 
 ### Borders that identify a control (fields, dropdown triggers): at least 3:1 on white and on the page background
 
@@ -113,14 +120,14 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--avatar-tint-1` | `var(--info-100)` | `#d7e7f7` |
+| `--avatar-tint-1` | `var(--brand-100)` | `#d6e5f5` |
 | `--avatar-tint-2` | `#e7ddf4` |  |
 | `--avatar-tint-3` | `#f8e1d8` |  |
 | `--avatar-tint-4` | `#dcebe4` |  |
 | `--avatar-tint-5` | `#f1e5d5` |  |
 | `--avatar-tint-6` | `#e1e7f4` |  |
-| `--chart-surface` | `var(--white)` <br><sub>what is BEHIND the charts: the card, or the page background when charts are transparent. Contrast is checked against it</sub> | `#ffffff` |
-| `--chart-1` | `var(--em-navy-core)` | `#023c6e` |
+| `--chart-surface` | `var(--surface)` <br><sub>what is BEHIND the charts: the card, or the page background when charts are transparent. Contrast is checked against it</sub> | `#ffffff` |
+| `--chart-1` | `#023c6e` <br><sub>dark navy: a fixed data colour, not the brand primary</sub> |  |
 | `--chart-2` | `#1d1dcd` <br><sub>royal blue (replaces coral, which read as the danger red)</sub> |  |
 | `--chart-3` | `#256d73` <br><sub>dark teal</sub> |  |
 | `--chart-4` | `#a6678c` <br><sub>plum</sub> |  |
@@ -128,6 +135,13 @@
 | `--chart-6` | `#5b92a7` <br><sub>teal, darkened to 3.4:1</sub> |  |
 | `--chart-7` | `#8567cc` <br><sub>violet (4.4:1); mint cannot reach 3:1 without becoming another green</sub> |  |
 | `--chart-other` | `#737373` <br><sub>neutral grey for "Other", totals and reference lines (slate looks like chart-3 to colour-blind readers)</sub> |  |
+| `--bg-aurora-1` | `#d6e5f5` <br><sub>pale navy blue</sub> |  |
+| `--bg-aurora-2` | `#d5ebf3` <br><sub>pale aqua</sub> |  |
+| `--bg-aurora-3` | `#d8f3ec` <br><sub>pale mint</sub> |  |
+| `--bg-gradient` | `linear-gradient(135deg, var(--bg-aurora-1) 0%, var(--bg-aurora-2) 55%, var(--bg-aurora-3) 100%)` | `linear-gradient(135deg, #d6e5f5 0%, #d5ebf3 55%, #d8f3ec 100%)` |
+| `--surface-glass` | `rgb(255 255 255 / 76%)` |  |
+| `--glass-border` | `rgb(255 255 255 / 70%)` |  |
+| `--glass-blur` | `18px` |  |
 
 ### White overlays (sidebar, login panel)
 
@@ -144,6 +158,7 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--font-sans` | `"Public Sans", Arial, "Helvetica Neue", Helvetica, sans-serif` <br><sub>FND-5 default: open licence; the files are downloaded into fonts/ (see components.css)</sub> |  |
+| `--font-display` | `"Manrope", "Public Sans", Arial, sans-serif` <br><sub>headings (18 and larger) and large numerals ONLY (FND-5): Manrope's capital I and lower-case l are almost identical, so it never sets body text, labels, controls, data or identifiers</sub> |  |
 | `--font-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` <br><sub>codes and identifiers only (FND-5)</sub> |  |
 | `--text-xs` | `13px` |  |
 | `--text-sm` | `14px` |  |
@@ -156,6 +171,7 @@
 | `--weight-medium` | `400` |  |
 | `--weight-semibold` | `700` |  |
 | `--weight-bold` | `700` |  |
+| `--weight-display` | `600` <br><sub>the display face only (FND-5)</sub> |  |
 
 ### Spacing (4px grid)
 
@@ -232,7 +248,7 @@
 | `--field-h` | `var(--control-h-2xl)` | `48px` |
 | `--field-h-compact` | `var(--control-h-xl)` | `44px` |
 | `--field-padding-x` | `var(--space-lg)` | `16px` |
-| `--field-bg` | `var(--white)` | `#ffffff` |
+| `--field-bg` | `var(--surface)` | `#ffffff` |
 | `--field-fg` | `var(--ink-700)` | `#3a3a3c` |
 | `--field-border` | `var(--border-control)` | `#808c98` |
 | `--field-border-hover` | `var(--ink-500)` | `#5a6c7d` |
@@ -250,12 +266,12 @@
 |---|---|---|
 | `--btn-primary-h` | `var(--control-h-2xl)` | `48px` |
 | `--btn-primary-padding-x` | `var(--space-xl)` | `20px` |
-| `--btn-primary-bg` | `var(--brand-600)` | `#023c6e` |
-| `--btn-primary-fg` | `var(--white)` | `#ffffff` |
-| `--btn-primary-bg-hover` | `var(--brand-700)` | `#01305a` |
+| `--btn-primary-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--btn-primary-fg` | `var(--on-solid)` | `#ffffff` |
+| `--btn-primary-bg-hover` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
 | `--btn-primary-bg-disabled` | `var(--ink-300)` | `#b4bdc6` |
 | `--btn-primary-shadow` | `var(--shadow-brand)` | `0 5px 14px rgb(2 60 110 / 22%)` |
-| `--btn-primary-bg-pressed` | `var(--brand-700)` | `#01305a` |
+| `--btn-primary-bg-pressed` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
 | `--btn-primary-ring-pressed` | `var(--pressed-ring)` | `0 0 0 3px color-mix(in srgb, #4faa91 55%, transparent)` |
 | `--btn-primary-lift` | `-1px` |  |
 
@@ -265,7 +281,7 @@
 |---|---|---|
 | `--btn-secondary-h` | `var(--control-h-lg)` | `40px` |
 | `--btn-secondary-padding-x` | `var(--space-lg)` | `16px` |
-| `--btn-secondary-bg` | `var(--white)` | `#ffffff` |
+| `--btn-secondary-bg` | `var(--surface)` | `#ffffff` |
 | `--btn-secondary-fg` | `var(--ink-600)` | `#4c6173` |
 | `--btn-secondary-border` | `var(--brand-100)` | `#d6e5f5` |
 | `--btn-secondary-border-hover` | `var(--ink-300)` | `#b4bdc6` |
@@ -302,7 +318,7 @@
 | `--btn-danger-h` | `var(--control-h-xl)` | `44px` |
 | `--btn-danger-padding-x` | `var(--space-lg)` | `16px` |
 | `--btn-danger-bg` | `var(--danger-600)` | `#dc2626` |
-| `--btn-danger-fg` | `var(--white)` | `#ffffff` |
+| `--btn-danger-fg` | `var(--on-solid)` | `#ffffff` |
 | `--btn-danger-bg-hover` | `var(--danger-700)` | `#b91c1c` |
 | `--btn-danger-bg-pressed` | `var(--danger-700)` <br><sub>a destructive button darkens when pressed; it never turns mint, which would read as success</sub> | `#b91c1c` |
 | `--btn-danger-bg-disabled` | `var(--surface-muted)` | `#edeef0` |
@@ -333,10 +349,10 @@
 | `--btn-tint-size` | `var(--control-h-md)` | `36px` |
 | `--btn-tint-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--btn-tint-fg` | `var(--brand-600)` | `#023c6e` |
-| `--btn-tint-bg-hover` | `var(--brand-600)` | `#023c6e` |
-| `--btn-tint-fg-hover` | `var(--white)` | `#ffffff` |
+| `--btn-tint-bg-hover` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--btn-tint-fg-hover` | `var(--on-solid)` | `#ffffff` |
 
-### Button: inverse (white, on a navy card)
+### Button: inverse (white, on a dark brand card)
 
 | Token | Value | Resolves to |
 |---|---|---|
@@ -377,14 +393,14 @@
 | `--pager-btn-padding-x` | `var(--space-sm)` | `8px` |
 | `--pager-icon-size` | `16px` |  |
 | `--pager-gap` | `var(--space-xs)` | `4px` |
-| `--pager-bg` | `var(--white)` | `#ffffff` |
+| `--pager-bg` | `var(--surface)` | `#ffffff` |
 | `--pager-fg` | `var(--ink-600)` | `#4c6173` |
 | `--pager-border` | `var(--border)` | `#dcdfe3` |
 | `--pager-bg-hover` | `var(--brand-50)` | `#eef4fb` |
 | `--pager-border-hover` | `var(--ink-300)` | `#b4bdc6` |
 | `--pager-fg-hover` | `var(--brand-600)` | `#023c6e` |
-| `--pager-current-bg` | `var(--brand-600)` | `#023c6e` |
-| `--pager-current-fg` | `var(--white)` | `#ffffff` |
+| `--pager-current-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--pager-current-fg` | `var(--on-solid)` | `#ffffff` |
 | `--pager-disabled-opacity` | `.45` |  |
 | `--pager-bg-pressed` | `var(--pressed-bg)` | `#e8f7f2` |
 | `--pager-border-pressed` | `var(--pressed-border)` | `#0b7258` |
@@ -404,13 +420,17 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--dd-trigger-h-sm` | `var(--control-h-sm)` | `32px` |
-| `--dd-trigger-bg` | `var(--white)` | `#ffffff` |
+| `--dd-trigger-bg` | `var(--surface)` | `#ffffff` |
 | `--dd-trigger-fg` | `var(--ink-700)` | `#3a3a3c` |
 | `--dd-trigger-border` | `var(--border-control)` | `#808c98` |
 | `--dd-trigger-border-hover` | `var(--ink-500)` | `#5a6c7d` |
 | `--dd-trigger-border-open` | `var(--brand-400)` | `#3f7ab5` |
 | `--dd-chevron-fg` | `var(--ink-400)` | `#616f7b` |
-| `--dd-panel-bg` | `var(--white)` | `#ffffff` |
+| `--crumb-fg` | `var(--btn-link-fg)` <br><sub>breadcrumb links (CMP-35)</sub> | `#023c6e` |
+| `--crumb-fg-current` | `var(--ink-600)` <br><sub>the current page</sub> | `#4c6173` |
+| `--crumb-sep-fg` | `var(--ink-400)` | `#616f7b` |
+| `--crumb-gap` | `var(--space-xs)` | `4px` |
+| `--dd-panel-bg` | `var(--surface)` | `#ffffff` |
 | `--dd-panel-border` | `var(--border)` | `#dcdfe3` |
 | `--dd-panel-radius` | `var(--radius-md)` | `8px` |
 | `--dd-panel-shadow` | `var(--shadow-md)` | `0 8px 24px rgb(2 60 110 / 14%)` |
@@ -449,10 +469,10 @@
 | `--dd-option-icon-size` | `14px` |  |
 | `--dd-sm-min-w` | `68px` |  |
 | `--dd-sm-padding-left` | `var(--space-md)` | `12px` |
-| `--dd-sm-padding-right` | `var(--space-2xl)` | `24px` |
+| `--dd-sm-padding-right` | `var(--space-3xl)` | `32px` |
 | `--dd-sm-font-size` | `var(--text-xs)` | `13px` |
 | `--dd-sm-font-weight` | `var(--weight-semibold)` | `700` |
-| `--dd-sm-chevron-right` | `10px` |  |
+| `--dd-sm-chevron-right` | `12px` |  |
 
 ### Dropdown: field variant (sits in the filter bar, same height and look as a text field)
 
@@ -487,9 +507,9 @@
 |---|---|---|
 | `--checkbox-size` | `18px` |  |
 | `--checkbox-border` | `var(--ink-400)` | `#616f7b` |
-| `--checkbox-bg` | `var(--white)` | `#ffffff` |
-| `--checkbox-bg-checked` | `var(--brand-600)` | `#023c6e` |
-| `--checkbox-fg-checked` | `var(--white)` | `#ffffff` |
+| `--checkbox-bg` | `var(--surface)` | `#ffffff` |
+| `--checkbox-bg-checked` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--checkbox-fg-checked` | `var(--on-solid)` | `#ffffff` |
 | `--checkbox-radius` | `var(--radius-sm)` | `4px` |
 
 ### Toggle switch
@@ -510,12 +530,31 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--nav-bg` | `var(--brand-800)` <br><sub>navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4)</sub> | `#012646` |
+| `--nav-bg` | `var(--brand-800)` <br><sub>navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4); the solid fallback of the glass navigation below</sub> | `#012646` |
+
+### glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--nav-glass-from` | `var(--brand-800)` <br><sub>light theme: the dark navy at the top, the darkest navy at the bottom; the dark theme sets the primary navy and the dark navy (tokens-dark.css)</sub> | `#012646` |
+| `--nav-glass-to` | `var(--brand-950)` | `#01121f` |
+| `--nav-glass-alpha` | `92%` |  |
+| `--nav-glass-bg` | `linear-gradient(180deg, color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), transparent), color-mix(in srgb, var(--nav-glass-to) var(--nav-glass-alpha), transparent))` | `linear-gradient(180deg, color-mix(in srgb, #012646 92%, transparent), color-mix(in srgb, #01121f 92%, transparent))` |
+| `--nav-glass-border` | `var(--white-15)` | `rgb(255 255 255 / 15%)` |
+
+### The navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--action-navy` | `color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), var(--bg-aurora-1))` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--action-navy-hover` | `color-mix(in srgb, var(--action-navy) 78%, var(--brand-950))` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
 | `--nav-item-h` | `var(--control-h-xl)` | `44px` |
 | `--nav-fg` | `var(--white-80)` | `rgb(255 255 255 / 80%)` |
 | `--nav-fg-hover` | `var(--white)` | `#ffffff` |
 | `--nav-bg-hover` | `var(--white-10)` | `rgb(255 255 255 / 10%)` |
-| `--nav-bg-active` | `var(--brand-500)` | `#16537a` |
+| `--nav-bg-active` | `color-mix(in srgb, var(--brand-400) 70%, var(--brand-500))` <br><sub>light theme: a blue lighter than the navigation, so the selected item stands out from the glass; the dark theme keeps the brand blue (tokens-dark.css)</sub> | `color-mix(in srgb, #3f7ab5 70%, #16537a)` |
+| `--nav-focus-ring` | `0 0 0 2px var(--white), 0 0 0 4px var(--brand-300)` <br><sub>the navigation is dark in both themes, so its focus ring is the same in both: white, then a mid blue (ACC-5)</sub> | `0 0 0 2px #ffffff, 0 0 0 4px #7fa9d3` |
+| `--nav-ring-active` | `var(--white-15)` <br><sub>a thin light edge round the selected item, in both themes and in every state (default, hover, focus, pressed)</sub> | `rgb(255 255 255 / 15%)` |
 | `--nav-edge-active` | `var(--accent-500)` | `#16ad85` |
 | `--nav-edge-width` | `3px` |  |
 | `--nav-shadow-active` | `var(--shadow-md)` | `0 8px 24px rgb(2 60 110 / 14%)` |
@@ -538,7 +577,7 @@
 | `--nav-tab-avatar-size` | `28px` <br><sub>phones: the account tab's avatar; initials stay at the 13px minimum (FND-7)</sub> |  |
 | `--nav-icon-size` | `20px` <br><sub>every sidebar icon uses this slot, so icons stay pinned when collapsing</sub> |  |
 | `--nav-rail-inset` | `14px` <br><sub>collapsed rail 72 - 2 x 14 = 44: buttons are squares, and the same width rule animates to expanded</sub> |  |
-| `--nav-icon-inset` | `12px` |  |
+| `--nav-icon-inset` | `calc((var(--nav-item-h) - var(--nav-icon-size)) / 2)` <br><sub>centres the icon in the item's square (44 - 20) / 2 = 12, whatever the sizes (CMP-11)</sub> | `calc((44px - 20px) / 2)` |
 | `--nav-logo-inset` | `16px` |  |
 | `--nav-profile-inset` | `5px` |  |
 | `--nav-logo-h` | `48px` <br><sub>the logo row is always this tall, collapsed or expanded, so nothing below it moves</sub> |  |
@@ -559,12 +598,13 @@
 | `--nav-badge-ring` | `2px` |  |
 | `--nav-toggle-icon-size` | `20px` |  |
 | `--nav-toggle-h` | `var(--nav-item-h)` | `44px` |
-| `--nav-toggle-bg` | `var(--accent-500)` | `#16ad85` |
-| `--nav-toggle-fg` | `var(--brand-800)` | `#012646` |
-| `--nav-toggle-bg-hover` | `var(--accent-100)` | `#c9eee1` |
-| `--nav-toggle-fg-hover` | `var(--brand-800)` | `#012646` |
-| `--nav-toggle-bg-pressed` | `var(--pressed-bg)` | `#e8f7f2` |
-| `--nav-toggle-fg-pressed` | `var(--pressed-fg)` | `#0b7258` |
+| `--nav-toggle-bg` | `var(--white-15)` <br><sub>a glass button on the glass navigation: a light tint, a light edge and the blur</sub> | `rgb(255 255 255 / 15%)` |
+| `--nav-toggle-border` | `var(--nav-glass-border)` | `rgb(255 255 255 / 15%)` |
+| `--nav-toggle-fg` | `var(--white)` | `#ffffff` |
+| `--nav-toggle-bg-hover` | `color-mix(in srgb, var(--white) 26%, transparent)` | `color-mix(in srgb, #ffffff 26%, transparent)` |
+| `--nav-toggle-fg-hover` | `var(--white)` | `#ffffff` |
+| `--nav-toggle-bg-pressed` | `var(--white-10)` | `rgb(255 255 255 / 10%)` |
+| `--nav-toggle-fg-pressed` | `var(--white)` | `#ffffff` |
 
 ### Interactive surfaces: list rows, cards, menu items
 
@@ -615,14 +655,14 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--top-bar-min-h` | `86px` |  |
-| `--top-bar-bg` | `var(--white)` | `#ffffff` |
+| `--top-bar-bg` | `var(--surface)` | `#ffffff` |
 | `--top-bar-border` | `var(--border)` | `#dcdfe3` |
 | `--context-chip-h` | `var(--control-h-md)` | `36px` |
 | `--context-chip-bg` | `var(--surface-subtle)` | `#f8f8f8` |
 | `--context-chip-border` | `var(--border)` | `#dcdfe3` |
 | `--context-chip-fg` | `var(--ink-600)` | `#4c6173` |
 | `--account-avatar-size` | `var(--control-h-md)` | `36px` |
-| `--account-avatar-bg` | `var(--info-100)` | `#d7e7f7` |
+| `--account-avatar-bg` | `var(--brand-100)` | `#d6e5f5` |
 | `--account-avatar-fg` | `var(--brand-600)` | `#023c6e` |
 
 ### List-detail layout (CMP-23)
@@ -640,8 +680,8 @@
 | `--ld-item-fg-selected` | `var(--brand-600)` | `#023c6e` |
 | `--ld-avatar-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--ld-avatar-fg` | `var(--brand-600)` | `#023c6e` |
-| `--ld-avatar-bg-selected` | `var(--brand-600)` | `#023c6e` |
-| `--ld-avatar-fg-selected` | `var(--white)` | `#ffffff` |
+| `--ld-avatar-bg-selected` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--ld-avatar-fg-selected` | `var(--on-solid)` | `#ffffff` |
 
 ### Tabs (CMP-24)
 
@@ -687,4 +727,113 @@
 |---|---|---|
 | `--check-grid-min-w` | `180px` |  |
 
-## App tokens (this app's screens only)
+### command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--command-side-w` | `360px` |  |
+| `--command-max-w` | `1400px` |  |
+| `--panel-padding` | `var(--space-xl)` | `20px` |
+| `--step-n-size` | `28px` |  |
+| `--bar-label-w` | `96px` |  |
+| `--bar-h` | `var(--space-sm)` | `8px` |
+
+### wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--wall-w` | `1280px` |  |
+| `--wall-h` | `720px` |  |
+| `--wall-zoom` | `1.5` <br><sub>1280 x 720 at 1.5 fills a 1920 x 1080 screen; a product sets it from the screen it runs on</sub> |  |
+| `--wall-cols` | `8` <br><sub>tiles in a row; a product sets it on the grid</sub> |  |
+| `--wall-row-label-w` | `56px` |  |
+
+### wall display pages (CMP-47): an area larger than one screen shows its groups in pages
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--wall-rows` | `4` <br><sub>rows of tiles on a page; every page keeps this many, so tiles keep their size</sub> |  |
+| `--wall-page-interval` | `15000ms` <br><sub>how long a page stays; one cycle of all pages should take no more than about 45 s</sub> |  |
+| `--place-card-min-w` | `196px` <br><sub>place card (CMP-42): the narrowest a card gets before the grid drops a column</sub> |  |
+| `--place-card-min-w-touch` | `210px` <br><sub>wider on touch screens, where its three controls are 44 tall</sub> |  |
+| `--icon-xs` | `14px` <br><sub>icons inside tags, notes and small labels</sub> |  |
+| `--icon-sm` | `16px` <br><sub>icons inside chips and compact buttons</sub> |  |
+| `--icon-md` | `18px` |  |
+| `--now-fg` | `var(--danger-700)` <br><sub>the now card's colour; its variants set it (warning, info, done)</sub> | `#b91c1c` |
+| `--now-tint` | `var(--danger-50)` | `#fef2f2` |
+| `--data-cols` | `repeat(auto-fit, minmax(0, 1fr))` <br><sub>the columns of a data row; a product sets it on the list</sub> |  |
+| `--mix-1` | `color-mix(in srgb, var(--brand-600) 30%, var(--surface-muted))` <br><sub>an ordered scale in one hue (FND-17): low</sub> | `color-mix(in srgb, #023c6e 30%, #edeef0)` |
+| `--mix-2` | `color-mix(in srgb, var(--brand-600) 62%, var(--surface-muted))` <br><sub>middle</sub> | `color-mix(in srgb, #023c6e 62%, #edeef0)` |
+| `--mix-3` | `var(--brand-600)` <br><sub>high; never a status colour</sub> | `#023c6e` |
+
+## Dark theme overrides
+
+From `web/tokens-dark.css` (FND-15). Each replaces the token of the same name when the root element has `data-theme="dark"`; every other token keeps its value.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg-aurora-1` | `#d6e5f5` | `#020f1a` |
+| `--bg-aurora-2` | `#d5ebf3` | `#0e3049` |
+| `--bg-aurora-3` | `#d8f3ec` | `#123c48` |
+| `--surface-glass` | `rgb(255 255 255 / 76%)` | `rgb(1 28 52 / 50%)` |
+| `--glass-border` | `rgb(255 255 255 / 70%)` | `rgb(255 255 255 / 20%)` |
+| `--surface` | `#ffffff` | `#0f2a44` |
+| `--bg` | `#f2f2f2` | `#0a1d30` |
+| `--surface-subtle` | `#f8f8f8` | `#17385a` |
+| `--surface-muted` | `#edeef0` | `#204670` |
+| `--border` | `#dcdfe3` | `#2b5280` |
+| `--border-strong` | `#c7ccd2` | `#3b6797` |
+| `--border-control` | `#808c98` | `#7fa0c4` |
+| `--ink-300` | `#b4bdc6` | `#62819f` |
+| `--ink-400` | `#616f7b` | `#a4b8cc` |
+| `--ink-500` | `#5a6c7d` | `#b3c3d4` |
+| `--ink-600` | `#4c6173` | `#ccd8e5` |
+| `--ink-700` | `#3a3a3c` | `#e6ecf5` |
+| `--ink-900` | `#0e4473` | `#ffffff` |
+| `--on-solid` | `#ffffff` | `#011c34` |
+| `--brand-50` | `#eef4fb` | `#10375c` |
+| `--brand-100` | `#d6e5f5` | `#174870` |
+| `--brand-400` | `#3f7ab5` | `#6ea6dc` |
+| `--brand-600` | `#023c6e` | `#9fc8f0` |
+| `--brand-700` | `#01305a` | `#c9e1f8` |
+| `--accent-50` | `#e8f7f2` | `#0f3a2e` |
+| `--accent-100` | `#c9eee1` | `#14493a` |
+| `--accent-700` | `#0b7258` | `#9cd9bc` |
+| `--danger-50` | `#fef2f2` | `#3b1618` |
+| `--danger-300` | `#fca5a5` | `#7f1d1d` |
+| `--danger-600` | `#dc2626` | `#f87171` |
+| `--danger-700` | `#b91c1c` | `#fca5a5` |
+| `--warning-50` | `#fef6e0` | `#3a2a0c` |
+| `--warning-600` | `#854d0e` | `#fbbf24` |
+| `--warning-700` | `#854d0e` | `#fbbf24` |
+| `--success-50` | `#f0fdf4` | `#0f2e1c` |
+| `--success-500` | `#16a34a` | `#22c55e` |
+| `--success-600` | `#15803d` | `#4ade80` |
+| `--success-700` | `#166534` | `#86efac` |
+| `--info-50` | `#c3ebfe` | `#012c3c` |
+| `--info-100` | `#b4e7fe` | `#043a4a` |
+| `--info-600` | `#0061c2` | `#16ace6` |
+| `--avatar-tint-2` | `#e7ddf4` | `#33284a` |
+| `--avatar-tint-3` | `#f8e1d8` | `#4a2c20` |
+| `--avatar-tint-4` | `#dcebe4` | `#1f3a2e` |
+| `--avatar-tint-5` | `#f1e5d5` | `#40321c` |
+| `--avatar-tint-6` | `#e1e7f4` | `#27304a` |
+| `--chart-1` | `#023c6e` | `#7fb2e5` |
+| `--chart-2` | `#1d1dcd` | `#9aa0ff` |
+| `--chart-3` | `#256d73` | `#5cc2c9` |
+| `--chart-4` | `#a6678c` | `#d69abf` |
+| `--chart-5` | `#7541aa` | `#b48be0` |
+| `--chart-6` | `#5b92a7` | `#8fc3d6` |
+| `--chart-7` | `#8567cc` | `#c0a8f0` |
+| `--chart-other` | `#737373` | `#a3a3a3` |
+| `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 8%)` | `0 1px 2px rgb(0 0 0 / 40%)` |
+| `--shadow-md` | `0 8px 24px rgb(2 60 110 / 14%)` | `0 8px 24px rgb(0 0 0 / 45%)` |
+| `--shadow-lg` | `0 20px 48px rgb(1 28 52 / 26%)` | `0 20px 48px rgb(0 0 0 / 60%)` |
+| `--shadow-brand` | `0 5px 14px rgb(2 60 110 / 22%)` | `0 5px 14px rgb(0 0 0 / 40%)` |
+| `--nav-glass-from` | `#012646` | `var(--em-navy-core)` |
+| `--nav-glass-to` | `#01121f` | `var(--brand-800)` |
+| `--nav-glass-alpha` | `92%` | `84%` |
+| `--nav-bg-active` | `color-mix(in srgb, #3f7ab5 70%, #16537a)` | `var(--brand-500)` |
+| `--action-navy` | `color-mix(in srgb, #012646 92%, #d6e5f5)` | `#6fb5f6` |
+| `--action-navy-hover` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` | `#8cc4f8` |
+| `--btn-inverse-fg` | `#01305a` | `#01305a` |

@@ -1,65 +1,65 @@
 {
-  "$description": "EncoreMed design tokens, generated from tokens.css and app-tokens.css. Aliases use {token-name}.",
+  "$description": "EncoreMed design tokens, generated from design-baseline/web/tokens.css by tools/export_tokens.py. Aliases use {token-name}.",
   "palette": {
     "em-navy-core": {
       "$value": "#023c6e",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "brand core: navy"
+      "$description": "primary: navy blue (buttons, links, selected states)"
     },
     "em-green-core": {
       "$value": "#16ad85",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "brand core: green"
+      "$description": "brand green: the teal end of the aurora, navigation edge and toggle, logo tile"
     },
     "em-blue": {
       "$value": "#16537a",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "brand secondary: blue"
+      "$description": "secondary: blue (active navigation item, bars, gradient highlights)"
     },
     "em-green-soft": {
       "$value": "#4faa91",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "brand secondary: mint-green"
+      "$description": "brand accent: mint-green"
     },
     "em-grey-dark": {
       "$value": "#3a3a3c",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "brand secondary: dark grey"
+      "$description": "body text: dark grey"
     },
     "em-navy": {
       "$value": "#0e4473",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "colour-blind safe: navy"
+      "$description": "headings: navy"
     },
     "em-slate": {
       "$value": "#4c6173",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "colour-blind safe: slate"
+      "$description": "secondary text and labels"
     },
     "em-green": {
       "$value": "#4ba67b",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "colour-blind safe: green"
+      "$description": "brand \"on\" states"
     },
     "em-mint": {
       "$value": "#9cd9bc",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "colour-blind safe: mint"
+      "$description": "light accent on the dark navigation"
     },
     "em-grey-light": {
       "$value": "#f2f2f2",
       "$type": "color",
       "$group": "Official palette",
-      "$description": "colour-blind safe: light grey"
+      "$description": "page background: the solid colour under the aurora gradient"
     }
   },
   "semantic": {
@@ -67,6 +67,20 @@
       "$value": "#ffffff",
       "$type": "color",
       "$group": "Colour: neutrals, text, brand, status"
+    },
+    "surface": {
+      "$value": "{white}",
+      "$type": "color",
+      "$group": "Colour: neutrals, text, brand, status",
+      "$resolved": "#ffffff",
+      "$description": "what cards, fields, menus and bars sit on; a dark theme changes this, never --white (FND-15)"
+    },
+    "on-solid": {
+      "$value": "{white}",
+      "$type": "color",
+      "$group": "Colour: neutrals, text, brand, status",
+      "$resolved": "#ffffff",
+      "$description": "text and icons on a filled brand or status colour (primary button, checked box); deep navy in the dark theme"
     },
     "bg": {
       "$value": "{em-grey-light}",
@@ -130,54 +144,54 @@
     "brand-50": {
       "$value": "#eef4fb",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-100": {
       "$value": "#d6e5f5",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-300": {
       "$value": "#7fa9d3",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-400": {
       "$value": "#3f7ab5",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-500": {
       "$value": "{em-blue}",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status",
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)",
       "$resolved": "#16537a"
     },
     "brand-600": {
       "$value": "{em-navy-core}",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status",
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)",
       "$resolved": "#023c6e"
     },
     "brand-700": {
       "$value": "#01305a",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-800": {
       "$value": "#012646",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-900": {
       "$value": "#011c34",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "brand-950": {
       "$value": "#01121f",
       "$type": "color",
-      "$group": "Colour: neutrals, text, brand, status"
+      "$group": "the brand scale is derived from the primary by make_theme.py's standard derivation (THM-5)"
     },
     "accent-50": {
       "$value": "#e8f7f2",
@@ -260,12 +274,6 @@
       "$type": "color",
       "$group": "accent (logo green): live / positive signals"
     },
-    "info-100": {
-      "$value": "#d7e7f7",
-      "$type": "color",
-      "$group": "accent (logo green): live / positive signals",
-      "$description": "soft blue tint (also used for avatar tints)"
-    },
     "success-50": {
       "$value": "#f0fdf4",
       "$type": "color",
@@ -290,14 +298,21 @@
       "$description": "text on the success tint"
     },
     "info-50": {
-      "$value": "#e3eaef",
+      "$value": "#c3ebfe",
       "$type": "color",
-      "$group": "Status: information. The brand guideline's secondary blue, fixed so a client theme does not move it."
+      "$group": "Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it."
+    },
+    "info-100": {
+      "$value": "#b4e7fe",
+      "$type": "color",
+      "$group": "Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it.",
+      "$description": "information tint (FND-2): a sky-blue tint, 9.4 from brand-100 (CIEDE2000); only on a surface (FND-3)"
     },
     "info-600": {
-      "$value": "#16537a",
+      "$value": "#0061c2",
       "$type": "color",
-      "$group": "Status: information. The brand guideline's secondary blue, fixed so a client theme does not move it."
+      "$group": "Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it.",
+      "$description": "a fixed value (FND-2): 6.0:1 on white, at least 8.9 (CIEDE2000) from each brand blue"
     },
     "border-control": {
       "$value": "#808c98",
@@ -305,10 +320,10 @@
       "$group": "Borders that identify a control (fields, dropdown triggers): at least 3:1 on white and on the page background"
     },
     "avatar-tint-1": {
-      "$value": "{info-100}",
+      "$value": "{brand-100}",
       "$type": "color",
       "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
-      "$resolved": "#d7e7f7"
+      "$resolved": "#d6e5f5"
     },
     "avatar-tint-2": {
       "$value": "#e7ddf4",
@@ -336,17 +351,17 @@
       "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker."
     },
     "chart-surface": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
       "$resolved": "#ffffff",
       "$description": "what is BEHIND the charts: the card, or the page background when charts are transparent. Contrast is checked against it"
     },
     "chart-1": {
-      "$value": "{em-navy-core}",
+      "$value": "#023c6e",
       "$type": "color",
       "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
-      "$resolved": "#023c6e"
+      "$description": "dark navy: a fixed data colour, not the brand primary"
     },
     "chart-2": {
       "$value": "#1d1dcd",
@@ -390,6 +405,45 @@
       "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
       "$description": "neutral grey for \"Other\", totals and reference lines (slate looks like chart-3 to colour-blind readers)"
     },
+    "bg-aurora-1": {
+      "$value": "#d6e5f5",
+      "$type": "color",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
+      "$description": "pale navy blue"
+    },
+    "bg-aurora-2": {
+      "$value": "#d5ebf3",
+      "$type": "color",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
+      "$description": "pale aqua"
+    },
+    "bg-aurora-3": {
+      "$value": "#d8f3ec",
+      "$type": "color",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
+      "$description": "pale mint"
+    },
+    "bg-gradient": {
+      "$value": "linear-gradient(135deg, {bg-aurora-1} 0%, {bg-aurora-2} 55%, {bg-aurora-3} 100%)",
+      "$type": "other",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.",
+      "$resolved": "linear-gradient(135deg, #d6e5f5 0%, #d5ebf3 55%, #d8f3ec 100%)"
+    },
+    "surface-glass": {
+      "$value": "rgb(255 255 255 / 76%)",
+      "$type": "color",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker."
+    },
+    "glass-border": {
+      "$value": "rgb(255 255 255 / 70%)",
+      "$type": "color",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker."
+    },
+    "glass-blur": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$group": "Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker."
+    },
     "white-10": {
       "$value": "rgb(255 255 255 / 10%)",
       "$type": "color",
@@ -420,6 +474,12 @@
       "$type": "fontFamily",
       "$group": "type",
       "$description": "FND-5 default: open licence; the files are downloaded into fonts/ (see components.css)"
+    },
+    "font-display": {
+      "$value": "\"Manrope\", \"Public Sans\", Arial, sans-serif",
+      "$type": "fontFamily",
+      "$group": "type",
+      "$description": "headings (18 and larger) and large numerals ONLY (FND-5): Manrope's capital I and lower-case l are almost identical, so it never sets body text, labels, controls, data or identifiers"
     },
     "font-mono": {
       "$value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
@@ -481,6 +541,12 @@
       "$value": "700",
       "$type": "fontWeight",
       "$group": "type"
+    },
+    "weight-display": {
+      "$value": "600",
+      "$type": "fontWeight",
+      "$group": "type",
+      "$description": "the display face only (FND-5)"
     },
     "space-2xs": {
       "$value": "2px",
@@ -695,7 +761,7 @@
       "$resolved": "16px"
     },
     "field-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "text field",
       "$resolved": "#ffffff"
@@ -773,22 +839,22 @@
       "$resolved": "20px"
     },
     "btn-primary-bg": {
-      "$value": "{brand-600}",
+      "$value": "{action-navy}",
       "$type": "color",
       "$group": "button: primary (solid navy)",
-      "$resolved": "#023c6e"
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
     },
     "btn-primary-fg": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "button: primary (solid navy)",
       "$resolved": "#ffffff"
     },
     "btn-primary-bg-hover": {
-      "$value": "{brand-700}",
+      "$value": "{action-navy-hover}",
       "$type": "color",
       "$group": "button: primary (solid navy)",
-      "$resolved": "#01305a"
+      "$resolved": "color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)"
     },
     "btn-primary-bg-disabled": {
       "$value": "{ink-300}",
@@ -803,10 +869,10 @@
       "$resolved": "0 5px 14px rgb(2 60 110 / 22%)"
     },
     "btn-primary-bg-pressed": {
-      "$value": "{brand-700}",
+      "$value": "{action-navy-hover}",
       "$type": "color",
       "$group": "button: primary (solid navy)",
-      "$resolved": "#01305a"
+      "$resolved": "color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)"
     },
     "btn-primary-ring-pressed": {
       "$value": "{pressed-ring}",
@@ -832,7 +898,7 @@
       "$resolved": "16px"
     },
     "btn-secondary-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "button: secondary (white, tinted border)",
       "$resolved": "#ffffff"
@@ -964,7 +1030,7 @@
       "$resolved": "#dc2626"
     },
     "btn-danger-fg": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "button: danger solid (clear all filters)",
       "$resolved": "#ffffff"
@@ -1091,13 +1157,13 @@
       "$resolved": "#023c6e"
     },
     "btn-tint-bg-hover": {
-      "$value": "{brand-600}",
+      "$value": "{action-navy}",
       "$type": "color",
       "$group": "button: tinted arrow (resident row action)",
-      "$resolved": "#023c6e"
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
     },
     "btn-tint-fg-hover": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "button: tinted arrow (resident row action)",
       "$resolved": "#ffffff"
@@ -1105,43 +1171,43 @@
     "btn-inverse-size": {
       "$value": "{control-h-xl}",
       "$type": "dimension",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "44px"
     },
     "btn-inverse-bg": {
       "$value": "{white}",
       "$type": "color",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "#ffffff"
     },
     "btn-inverse-fg": {
       "$value": "{brand-700}",
       "$type": "color",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "#01305a"
     },
     "btn-inverse-bg-hover": {
       "$value": "{brand-50}",
       "$type": "color",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "#eef4fb"
     },
     "btn-inverse-shadow": {
       "$value": "{shadow-sm}",
       "$type": "shadow",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "0 1px 2px rgb(0 0 0 / 8%)"
     },
     "btn-inverse-bg-pressed": {
       "$value": "{pressed-bg}",
       "$type": "color",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "#e8f7f2"
     },
     "btn-inverse-fg-pressed": {
       "$value": "{pressed-fg}",
       "$type": "color",
-      "$group": "button: inverse (white, on a navy card)",
+      "$group": "button: inverse (white, on a dark brand card)",
       "$resolved": "#0b7258"
     },
     "btn-link-fg": {
@@ -1230,7 +1296,7 @@
       "$resolved": "4px"
     },
     "pager-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "pagination",
       "$resolved": "#ffffff"
@@ -1266,13 +1332,13 @@
       "$resolved": "#023c6e"
     },
     "pager-current-bg": {
-      "$value": "{brand-600}",
+      "$value": "{action-navy}",
       "$type": "color",
       "$group": "pagination",
-      "$resolved": "#023c6e"
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
     },
     "pager-current-fg": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "pagination",
       "$resolved": "#ffffff"
@@ -1331,7 +1397,7 @@
       "$resolved": "32px"
     },
     "dd-trigger-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "dropdown (single select) and multi-select",
       "$resolved": "#ffffff"
@@ -1366,8 +1432,34 @@
       "$group": "dropdown (single select) and multi-select",
       "$resolved": "#616f7b"
     },
+    "crumb-fg": {
+      "$value": "{btn-link-fg}",
+      "$type": "color",
+      "$group": "dropdown (single select) and multi-select",
+      "$resolved": "#023c6e",
+      "$description": "breadcrumb links (CMP-35)"
+    },
+    "crumb-fg-current": {
+      "$value": "{ink-600}",
+      "$type": "color",
+      "$group": "dropdown (single select) and multi-select",
+      "$resolved": "#4c6173",
+      "$description": "the current page"
+    },
+    "crumb-sep-fg": {
+      "$value": "{ink-400}",
+      "$type": "color",
+      "$group": "dropdown (single select) and multi-select",
+      "$resolved": "#616f7b"
+    },
+    "crumb-gap": {
+      "$value": "{space-xs}",
+      "$type": "dimension",
+      "$group": "dropdown (single select) and multi-select",
+      "$resolved": "4px"
+    },
     "dd-panel-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "dropdown (single select) and multi-select",
       "$resolved": "#ffffff"
@@ -1561,10 +1653,10 @@
       "$resolved": "12px"
     },
     "dd-sm-padding-right": {
-      "$value": "{space-2xl}",
+      "$value": "{space-3xl}",
       "$type": "dimension",
       "$group": "dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)",
-      "$resolved": "24px"
+      "$resolved": "32px"
     },
     "dd-sm-font-size": {
       "$value": "{text-xs}",
@@ -1579,7 +1671,7 @@
       "$resolved": "700"
     },
     "dd-sm-chevron-right": {
-      "$value": "10px",
+      "$value": "12px",
       "$type": "dimension",
       "$group": "dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)"
     },
@@ -1719,19 +1811,19 @@
       "$resolved": "#616f7b"
     },
     "checkbox-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "checkbox (multi-select option, \"remember this device\")",
       "$resolved": "#ffffff"
     },
     "checkbox-bg-checked": {
-      "$value": "{brand-600}",
+      "$value": "{action-navy}",
       "$type": "color",
       "$group": "checkbox (multi-select option, \"remember this device\")",
-      "$resolved": "#023c6e"
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
     },
     "checkbox-fg-checked": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "checkbox (multi-select option, \"remember this device\")",
       "$resolved": "#ffffff"
@@ -1796,65 +1888,122 @@
       "$type": "color",
       "$group": "sidebar navigation item",
       "$resolved": "#012646",
-      "$description": "navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4)"
+      "$description": "navigation background: a darker shade of the primary navy, so navy buttons and the page stand apart from it (FND-1, FND-4); the solid fallback of the glass navigation below"
+    },
+    "nav-glass-from": {
+      "$value": "{brand-800}",
+      "$type": "color",
+      "$group": "glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge",
+      "$resolved": "#012646",
+      "$description": "light theme: the dark navy at the top, the darkest navy at the bottom; the dark theme sets the primary navy and the dark navy (tokens-dark.css)"
+    },
+    "nav-glass-to": {
+      "$value": "{brand-950}",
+      "$type": "color",
+      "$group": "glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge",
+      "$resolved": "#01121f"
+    },
+    "nav-glass-alpha": {
+      "$value": "92%",
+      "$type": "dimension",
+      "$group": "glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge"
+    },
+    "nav-glass-bg": {
+      "$value": "linear-gradient(180deg, color-mix(in srgb, {nav-glass-from} {nav-glass-alpha}, transparent), color-mix(in srgb, {nav-glass-to} {nav-glass-alpha}, transparent))",
+      "$type": "other",
+      "$group": "glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge",
+      "$resolved": "linear-gradient(180deg, color-mix(in srgb, #012646 92%, transparent), color-mix(in srgb, #01121f 92%, transparent))"
+    },
+    "nav-glass-border": {
+      "$value": "{white-15}",
+      "$type": "color",
+      "$group": "glass navigation (FND-20): translucent navy over the aurora, from the primary navy at the top to the dark navy at the bottom, with the page's blur and a light edge",
+      "$resolved": "rgb(255 255 255 / 15%)"
+    },
+    "action-navy": {
+      "$value": "color-mix(in srgb, {nav-glass-from} {nav-glass-alpha}, {bg-aurora-1})",
+      "$type": "color",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
+    },
+    "action-navy-hover": {
+      "$value": "color-mix(in srgb, {action-navy} 78%, {brand-950})",
+      "$type": "color",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
+      "$resolved": "color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)"
     },
     "nav-item-h": {
       "$value": "{control-h-xl}",
       "$type": "dimension",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "44px"
     },
     "nav-fg": {
       "$value": "{white-80}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "rgb(255 255 255 / 80%)"
     },
     "nav-fg-hover": {
       "$value": "{white}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "#ffffff"
     },
     "nav-bg-hover": {
       "$value": "{white-10}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "rgb(255 255 255 / 10%)"
     },
     "nav-bg-active": {
-      "$value": "{brand-500}",
+      "$value": "color-mix(in srgb, {brand-400} 70%, {brand-500})",
       "$type": "color",
-      "$group": "sidebar navigation item",
-      "$resolved": "#16537a"
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
+      "$resolved": "color-mix(in srgb, #3f7ab5 70%, #16537a)",
+      "$description": "light theme: a blue lighter than the navigation, so the selected item stands out from the glass; the dark theme keeps the brand blue (tokens-dark.css)"
+    },
+    "nav-focus-ring": {
+      "$value": "0 0 0 2px {white}, 0 0 0 4px {brand-300}",
+      "$type": "shadow",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
+      "$resolved": "0 0 0 2px #ffffff, 0 0 0 4px #7fa9d3",
+      "$description": "the navigation is dark in both themes, so its focus ring is the same in both: white, then a mid blue (ACC-5)"
+    },
+    "nav-ring-active": {
+      "$value": "{white-15}",
+      "$type": "color",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
+      "$resolved": "rgb(255 255 255 / 15%)",
+      "$description": "a thin light edge round the selected item, in both themes and in every state (default, hover, focus, pressed)"
     },
     "nav-edge-active": {
       "$value": "{accent-500}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "#16ad85"
     },
     "nav-edge-width": {
       "$value": "3px",
       "$type": "dimension",
-      "$group": "sidebar navigation item"
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)"
     },
     "nav-shadow-active": {
       "$value": "{shadow-md}",
       "$type": "shadow",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "0 8px 24px rgb(2 60 110 / 14%)"
     },
     "nav-bg-pressed": {
       "$value": "{white-15}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "rgb(255 255 255 / 15%)"
     },
     "nav-edge-pressed": {
       "$value": "{pressed-on-dark}",
       "$type": "color",
-      "$group": "sidebar navigation item",
+      "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
       "$resolved": "#9cd9bc"
     },
     "nav-w-collapsed": {
@@ -1927,9 +2076,11 @@
       "$description": "collapsed rail 72 - 2 x 14 = 44: buttons are squares, and the same width rule animates to expanded"
     },
     "nav-icon-inset": {
-      "$value": "12px",
-      "$type": "dimension",
-      "$group": "sidebar: collapsed rail, expanded panel, toggle button"
+      "$value": "calc(({nav-item-h} - {nav-icon-size}) / 2)",
+      "$type": "other",
+      "$group": "sidebar: collapsed rail, expanded panel, toggle button",
+      "$resolved": "calc((44px - 20px) / 2)",
+      "$description": "centres the icon in the item's square (44 - 20) / 2 = 12, whatever the sizes (CMP-11)"
     },
     "nav-logo-inset": {
       "$value": "16px",
@@ -2044,40 +2195,47 @@
       "$resolved": "44px"
     },
     "nav-toggle-bg": {
-      "$value": "{accent-500}",
+      "$value": "{white-15}",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#16ad85"
+      "$resolved": "rgb(255 255 255 / 15%)",
+      "$description": "a glass button on the glass navigation: a light tint, a light edge and the blur"
+    },
+    "nav-toggle-border": {
+      "$value": "{nav-glass-border}",
+      "$type": "color",
+      "$group": "sidebar: collapsed rail, expanded panel, toggle button",
+      "$resolved": "rgb(255 255 255 / 15%)"
     },
     "nav-toggle-fg": {
-      "$value": "{brand-800}",
+      "$value": "{white}",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#012646"
+      "$resolved": "#ffffff"
     },
     "nav-toggle-bg-hover": {
-      "$value": "{accent-100}",
+      "$value": "color-mix(in srgb, {white} 26%, transparent)",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#c9eee1"
+      "$resolved": "color-mix(in srgb, #ffffff 26%, transparent)"
     },
     "nav-toggle-fg-hover": {
-      "$value": "{brand-800}",
+      "$value": "{white}",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#012646"
+      "$resolved": "#ffffff"
     },
     "nav-toggle-bg-pressed": {
-      "$value": "{pressed-bg}",
+      "$value": "{white-10}",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#e8f7f2"
+      "$resolved": "rgb(255 255 255 / 10%)"
     },
     "nav-toggle-fg-pressed": {
-      "$value": "{pressed-fg}",
+      "$value": "{white}",
       "$type": "color",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "#0b7258"
+      "$resolved": "#ffffff"
     },
     "card-border-hover": {
       "$value": "{border-strong}",
@@ -2227,7 +2385,7 @@
       "$group": "App top bar (CMP-22): the page title, the current context and the account, across the top of the main area"
     },
     "top-bar-bg": {
-      "$value": "{white}",
+      "$value": "{surface}",
       "$type": "color",
       "$group": "App top bar (CMP-22): the page title, the current context and the account, across the top of the main area",
       "$resolved": "#ffffff"
@@ -2269,10 +2427,10 @@
       "$resolved": "36px"
     },
     "account-avatar-bg": {
-      "$value": "{info-100}",
+      "$value": "{brand-100}",
       "$type": "color",
       "$group": "App top bar (CMP-22): the page title, the current context and the account, across the top of the main area",
-      "$resolved": "#d7e7f7"
+      "$resolved": "#d6e5f5"
     },
     "account-avatar-fg": {
       "$value": "{brand-600}",
@@ -2344,13 +2502,13 @@
       "$resolved": "#023c6e"
     },
     "ld-avatar-bg-selected": {
-      "$value": "{brand-600}",
+      "$value": "{action-navy}",
       "$type": "color",
       "$group": "List-detail layout (CMP-23)",
-      "$resolved": "#023c6e"
+      "$resolved": "color-mix(in srgb, #012646 92%, #d6e5f5)"
     },
     "ld-avatar-fg-selected": {
-      "$value": "{white}",
+      "$value": "{on-solid}",
       "$type": "color",
       "$group": "List-detail layout (CMP-23)",
       "$resolved": "#ffffff"
@@ -2493,7 +2651,410 @@
       "$value": "180px",
       "$type": "dimension",
       "$group": "Check grid: a set of checkboxes laid out in columns (CMP-5)"
+    },
+    "command-side-w": {
+      "$value": "360px",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share"
+    },
+    "command-max-w": {
+      "$value": "1400px",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share"
+    },
+    "panel-padding": {
+      "$value": "{space-xl}",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share",
+      "$resolved": "20px"
+    },
+    "step-n-size": {
+      "$value": "28px",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share"
+    },
+    "bar-label-w": {
+      "$value": "96px",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share"
+    },
+    "bar-h": {
+      "$value": "{space-sm}",
+      "$type": "dimension",
+      "$group": "command page (CMP-41) and its parts (CMP-38 to CMP-40): the column of what to do, and the sizes its parts share",
+      "$resolved": "8px"
+    },
+    "wall-w": {
+      "$value": "1280px",
+      "$type": "dimension",
+      "$group": "wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen"
+    },
+    "wall-h": {
+      "$value": "720px",
+      "$type": "dimension",
+      "$group": "wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen"
+    },
+    "wall-zoom": {
+      "$value": "1.5",
+      "$type": "number",
+      "$group": "wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen",
+      "$description": "1280 x 720 at 1.5 fills a 1920 x 1080 screen; a product sets it from the screen it runs on"
+    },
+    "wall-cols": {
+      "$value": "8",
+      "$type": "number",
+      "$group": "wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen",
+      "$description": "tiles in a row; a product sets it on the grid"
+    },
+    "wall-row-label-w": {
+      "$value": "56px",
+      "$type": "dimension",
+      "$group": "wall display (CMP-46): the board is laid out at this size and scaled as a whole to fill the screen"
+    },
+    "wall-rows": {
+      "$value": "4",
+      "$type": "number",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "rows of tiles on a page; every page keeps this many, so tiles keep their size"
+    },
+    "wall-page-interval": {
+      "$value": "15000ms",
+      "$type": "duration",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "how long a page stays; one cycle of all pages should take no more than about 45 s"
+    },
+    "place-card-min-w": {
+      "$value": "196px",
+      "$type": "dimension",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "place card (CMP-42): the narrowest a card gets before the grid drops a column"
+    },
+    "place-card-min-w-touch": {
+      "$value": "210px",
+      "$type": "dimension",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "wider on touch screens, where its three controls are 44 tall"
+    },
+    "icon-xs": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "icons inside tags, notes and small labels"
+    },
+    "icon-sm": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "icons inside chips and compact buttons"
+    },
+    "icon-md": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages"
+    },
+    "now-fg": {
+      "$value": "{danger-700}",
+      "$type": "color",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$resolved": "#b91c1c",
+      "$description": "the now card's colour; its variants set it (warning, info, done)"
+    },
+    "now-tint": {
+      "$value": "{danger-50}",
+      "$type": "color",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$resolved": "#fef2f2"
+    },
+    "data-cols": {
+      "$value": "repeat(auto-fit, minmax(0, 1fr))",
+      "$type": "other",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$description": "the columns of a data row; a product sets it on the list"
+    },
+    "mix-1": {
+      "$value": "color-mix(in srgb, {brand-600} 30%, {surface-muted})",
+      "$type": "color",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$resolved": "color-mix(in srgb, #023c6e 30%, #edeef0)",
+      "$description": "an ordered scale in one hue (FND-17): low"
+    },
+    "mix-2": {
+      "$value": "color-mix(in srgb, {brand-600} 62%, {surface-muted})",
+      "$type": "color",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$resolved": "color-mix(in srgb, #023c6e 62%, #edeef0)",
+      "$description": "middle"
+    },
+    "mix-3": {
+      "$value": "{brand-600}",
+      "$type": "color",
+      "$group": "wall display pages (CMP-47): an area larger than one screen shows its groups in pages",
+      "$resolved": "#023c6e",
+      "$description": "high; never a status colour"
     }
   },
-  "app": {}
+  "dark": {
+    "$description": "Dark theme overrides (FND-15), from web/tokens-dark.css: they replace the token of the same name when the root element has data-theme=\"dark\".",
+    "bg-aurora-1": {
+      "$value": "#020f1a",
+      "$type": "color"
+    },
+    "bg-aurora-2": {
+      "$value": "#0e3049",
+      "$type": "color"
+    },
+    "bg-aurora-3": {
+      "$value": "#123c48",
+      "$type": "color"
+    },
+    "surface-glass": {
+      "$value": "rgb(1 28 52 / 50%)",
+      "$type": "color"
+    },
+    "glass-border": {
+      "$value": "rgb(255 255 255 / 20%)",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#0f2a44",
+      "$type": "color"
+    },
+    "bg": {
+      "$value": "#0a1d30",
+      "$type": "color"
+    },
+    "surface-subtle": {
+      "$value": "#17385a",
+      "$type": "color"
+    },
+    "surface-muted": {
+      "$value": "#204670",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "#2b5280",
+      "$type": "color"
+    },
+    "border-strong": {
+      "$value": "#3b6797",
+      "$type": "color"
+    },
+    "border-control": {
+      "$value": "#7fa0c4",
+      "$type": "color"
+    },
+    "ink-300": {
+      "$value": "#62819f",
+      "$type": "color"
+    },
+    "ink-400": {
+      "$value": "#a4b8cc",
+      "$type": "color"
+    },
+    "ink-500": {
+      "$value": "#b3c3d4",
+      "$type": "color"
+    },
+    "ink-600": {
+      "$value": "#ccd8e5",
+      "$type": "color"
+    },
+    "ink-700": {
+      "$value": "#e6ecf5",
+      "$type": "color"
+    },
+    "ink-900": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "on-solid": {
+      "$value": "#011c34",
+      "$type": "color"
+    },
+    "brand-50": {
+      "$value": "#10375c",
+      "$type": "color"
+    },
+    "brand-100": {
+      "$value": "#174870",
+      "$type": "color"
+    },
+    "brand-400": {
+      "$value": "#6ea6dc",
+      "$type": "color"
+    },
+    "brand-600": {
+      "$value": "#9fc8f0",
+      "$type": "color"
+    },
+    "brand-700": {
+      "$value": "#c9e1f8",
+      "$type": "color"
+    },
+    "accent-50": {
+      "$value": "#0f3a2e",
+      "$type": "color"
+    },
+    "accent-100": {
+      "$value": "#14493a",
+      "$type": "color"
+    },
+    "accent-700": {
+      "$value": "#9cd9bc",
+      "$type": "color"
+    },
+    "danger-50": {
+      "$value": "#3b1618",
+      "$type": "color"
+    },
+    "danger-300": {
+      "$value": "#7f1d1d",
+      "$type": "color"
+    },
+    "danger-600": {
+      "$value": "#f87171",
+      "$type": "color"
+    },
+    "danger-700": {
+      "$value": "#fca5a5",
+      "$type": "color"
+    },
+    "warning-50": {
+      "$value": "#3a2a0c",
+      "$type": "color"
+    },
+    "warning-600": {
+      "$value": "#fbbf24",
+      "$type": "color"
+    },
+    "warning-700": {
+      "$value": "#fbbf24",
+      "$type": "color"
+    },
+    "success-50": {
+      "$value": "#0f2e1c",
+      "$type": "color"
+    },
+    "success-500": {
+      "$value": "#22c55e",
+      "$type": "color"
+    },
+    "success-600": {
+      "$value": "#4ade80",
+      "$type": "color"
+    },
+    "success-700": {
+      "$value": "#86efac",
+      "$type": "color"
+    },
+    "info-50": {
+      "$value": "#012c3c",
+      "$type": "color"
+    },
+    "info-100": {
+      "$value": "#043a4a",
+      "$type": "color"
+    },
+    "info-600": {
+      "$value": "#16ace6",
+      "$type": "color"
+    },
+    "avatar-tint-2": {
+      "$value": "#33284a",
+      "$type": "color"
+    },
+    "avatar-tint-3": {
+      "$value": "#4a2c20",
+      "$type": "color"
+    },
+    "avatar-tint-4": {
+      "$value": "#1f3a2e",
+      "$type": "color"
+    },
+    "avatar-tint-5": {
+      "$value": "#40321c",
+      "$type": "color"
+    },
+    "avatar-tint-6": {
+      "$value": "#27304a",
+      "$type": "color"
+    },
+    "chart-1": {
+      "$value": "#7fb2e5",
+      "$type": "color"
+    },
+    "chart-2": {
+      "$value": "#9aa0ff",
+      "$type": "color"
+    },
+    "chart-3": {
+      "$value": "#5cc2c9",
+      "$type": "color"
+    },
+    "chart-4": {
+      "$value": "#d69abf",
+      "$type": "color"
+    },
+    "chart-5": {
+      "$value": "#b48be0",
+      "$type": "color"
+    },
+    "chart-6": {
+      "$value": "#8fc3d6",
+      "$type": "color"
+    },
+    "chart-7": {
+      "$value": "#c0a8f0",
+      "$type": "color"
+    },
+    "chart-other": {
+      "$value": "#a3a3a3",
+      "$type": "color"
+    },
+    "shadow-sm": {
+      "$value": "0 1px 2px rgb(0 0 0 / 40%)",
+      "$type": "shadow"
+    },
+    "shadow-md": {
+      "$value": "0 8px 24px rgb(0 0 0 / 45%)",
+      "$type": "shadow"
+    },
+    "shadow-lg": {
+      "$value": "0 20px 48px rgb(0 0 0 / 60%)",
+      "$type": "shadow"
+    },
+    "shadow-brand": {
+      "$value": "0 5px 14px rgb(0 0 0 / 40%)",
+      "$type": "shadow"
+    },
+    "nav-glass-from": {
+      "$value": "{em-navy-core}",
+      "$type": "other"
+    },
+    "nav-glass-to": {
+      "$value": "{brand-800}",
+      "$type": "other"
+    },
+    "nav-glass-alpha": {
+      "$value": "84%",
+      "$type": "dimension"
+    },
+    "nav-bg-active": {
+      "$value": "{brand-500}",
+      "$type": "other"
+    },
+    "action-navy": {
+      "$value": "#6fb5f6",
+      "$type": "color",
+      "$description": "filled controls: a saturated light blue under dark text (the pale brand-600 read grey on dark surfaces)"
+    },
+    "action-navy-hover": {
+      "$value": "#8cc4f8",
+      "$type": "color"
+    },
+    "btn-inverse-fg": {
+      "$value": "#01305a",
+      "$type": "color"
+    }
+  }
 }

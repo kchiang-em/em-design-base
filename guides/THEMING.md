@@ -38,28 +38,27 @@ In practice: use `make_theme.py` to derive the colours (THM-5), never invent sha
 **Step 2. Run the tool** from the project folder (needs Python 3, no packages):
 
 ```bash
-python3 <handoff directory>/tools/make_theme.py --primary "<hex>" [options] --css app-tokens.css    # web
-python3 <handoff directory>/tools/make_theme.py --primary "<hex>" [options] --json app-tokens.json  # native or any platform
+python3 <design-baseline>/tools/make_theme.py --primary "<hex>" [options] --css app-tokens.css    # web
+python3 <design-baseline>/tools/make_theme.py --primary "<hex>" [options] --json app-tokens.json  # native or any platform
 ```
 
 | Option | Use it for | Becomes |
 |---|---|---|
-| `--primary` (required) | the client's main brand colour: buttons, links and selected states; the sidebar uses its darker shade (`brand-800`) automatically | `em-navy-core` and all the brand shades |
-| `--secondary` | a second brand colour: active navigation item, gradient lift | `em-blue` (default: a slightly lighter primary) |
+| `--primary` (required) | the client's main brand colour: buttons, links and selected states; the glass navigation (from `brand-800` and `brand-950`) and the filled navy controls (`action-navy`, the navigation's tone) follow it automatically in the light theme | `em-navy-core` and all the brand shades |
+| `--secondary` | a second brand colour: the selected navigation item (in the light theme a mix of the lightened primary and this colour), gradient lift | `em-blue` (default: a slightly lighter primary) |
 | `--heading` | the colour of headings | `em-navy` (default: the primary) |
 | `--text` | body text | `em-grey-dark` (default: unchanged) |
 | `--muted-text` | secondary text and labels | `em-slate` (default: unchanged) |
 | `--background` | page background | `em-grey-light` (default: unchanged) |
-| `--accent` | the client's accent colour, replacing the EncoreMed brand green: navigation edge and toggle, logo tile, switch on, level bars. Never a status colour | `em-green-core` and the accent shades (default: unchanged) |
+| `--accent` | the client's accent colour, replacing the EncoreMed brand green: navigation edge, logo tile, switch on, level bars. Never a status colour | `em-green-core` and the accent shades (default: unchanged) |
 | `--extra name=hex` | another client colour with no EncoreMed role (repeat as needed) | a new token `--client-<name>` |
 | `--adjust` | primary is too light for white text: darken it until it passes (otherwise the tool stops and suggests a colour) | |
 
-The tool derives the rest of the brand scale from the primary colour (hover shade, dark surfaces, light tints), re-tints the shadows (the focus ring follows the primary by itself), checks contrast, and prints a table of what it set. **Keep that table: it is the core of your report.**
+The tool derives the rest of the brand scale from the primary colour (hover shade, dark surfaces, light tints), re-tints the shadows (the focus ring follows the primary by itself; so do the glass navigation, the selected navigation item and the filled navy controls, which are built from the brand scale in the CSS), checks contrast, and prints a table of what it set. **Keep that table: it is the core of your report.**
 
 **Step 3. Read the tool's messages.**
 - `ERROR ... contrast`: do not ship it. Ask the user for a darker or lighter colour, or confirm the tool's suggested colour (then run again with `--adjust`).
 - `NOTE: primary hue is close to a status colour`: it is allowed, but tell the user (THM-9). Because the status colours cannot change, errors, warnings and success messages can look like the brand. Keep an icon and a text label on every status message; never rely on colour alone.
-- `NOTE: ... sidebar toggle label ... darkened`: normal. The label sits on the EncoreMed brand green, so the tool darkened only that label.
 
 The tool writes the colours into the project's own token file as one marked "brand colours" block (CSS) or as `colors` entries (JSON), creating the file if needed. Running it again replaces that block and leaves the project's other tokens alone. Do not edit inside the block: run the tool again.
 
@@ -67,7 +66,7 @@ The tool writes the colours into the project's own token file as one marked "bra
 - **Web:** make sure every page loads `app-tokens.css` right after `tokens.css`: `tokens.css`, `app-tokens.css`, `components.css`, `app.css`. The component styles follow automatically. No other CSS change is needed.
 - **Native or other:** generate your platform's colour constants from `design-tokens.json` with `app-tokens.json` on top. For every colour token in `design-tokens.json`: if `app-tokens.json` has that name, use its value; otherwise, if the token is an alias such as `{brand-600}`, resolve it using the *themed* values; otherwise use its own value. Keep the token names in your code. Then follow `IMPLEMENTATION.md` section 5 for the platform.
 
-**Step 5. Remove hard-coded EncoreMed colours from the project's own code.** The old navy and blue may be written directly in the project's files. Search for them and replace each with the matching token (web: `var(--brand-600)`, `var(--brand-500)`; native: your generated constant):
+**Step 5. Remove hard-coded EncoreMed colours from the project's own code.** The EncoreMed navy and blue may be written directly in the project's files (a project built on 15 Nov 2026 may hold the indigo and violet of the short-lived indigo palette; search for those too). Search for them and replace each with the matching token (web: `var(--brand-600)`, `var(--brand-500)`; native: your generated constant):
 
 ```bash
 grep -rniE "023c6e|16537a|0e4473|01305a|012646|011c34|01121f|2 60 110" <project folder> --include=* --exclude-dir=node_modules --exclude-dir=.git
@@ -78,10 +77,10 @@ Colours that are not in the palette at all will be reported by the guard in step
 **Step 6. Run the guard** and fix everything it reports:
 
 ```bash
-python3 <handoff directory>/tools/guard.py <project folder>
+python3 <design-baseline>/tools/guard.py <project folder>
 ```
 
-**Step 7. Check the screens** (look at them if you can run the product; otherwise say you could not). Verify on each: the primary button (default, hover, pressed in mint-teal, disabled), the navigation or sidebar and its active item, a text field in focus (the focus ring), a table or list with hover, a dropdown open, a modal, the login or splash screen, and status pills or messages (they must still be red, orange, status green or information blue). Check that nothing is unreadable.
+**Step 7. Check the screens** (look at them if you can run the product; otherwise say you could not). Verify on each: the primary button (default, hover, pressed in mint-teal, disabled), the navigation or sidebar (glass over the aurora) and its selected item, in the light and the dark theme, a text field in focus (the focus ring), a table or list with hover, a dropdown open, a modal, the login or splash screen, and status pills or messages (they must still be red, orange, status green or information blue). Check that nothing is unreadable.
 
 **Step 8. Report** (section 6).
 
@@ -99,7 +98,7 @@ python3 <handoff directory>/tools/guard.py <project folder>
 | a logo (SVG or PNG file) instead of colour codes | go to section 3b: measure the colours from the file, confirm them with the user, then continue |
 | a gradient, illustration or photo | out of scope for a theme (THM-12): imagery is an asset the client supplies. Tell the user. |
 | a typeface | not part of a colour theme (THM-12). A product may choose its typeface within FND-5: check it against those rules and tell the user. |
-| a request for dark mode | not defined by the baseline (FND-15, THM-12); tell the user it is a separate piece of work. |
+| a request for dark mode | the baseline has a dark theme (FND-15, `web/tokens-dark.css`), but it is not part of a colour theme (THM-12): `make_theme.py` does not derive the client's dark brand shades. Tell the user; set dark values for the brand shades by hand in `app-tokens.css` under `:root[data-theme="dark"]`, together with `--action-navy` and `--action-navy-hover` (the filled controls are a light blue under dark text in the dark theme), and check them with the guard and by eye. |
 
 When something is genuinely ambiguous (which of two colours is the primary), pick the most likely one, state it, and make it easy to swap by running the tool again.
 
@@ -135,7 +134,7 @@ Cases:
 
 | Changes with a theme | Never changes |
 |---|---|
-| primary and its shades (buttons, sidebar, links, focus, hover, dark surfaces, tints) | status colours: red `danger-*`, amber `warning-*`, status green `success-*`, information blue `info-*` |
+| primary and its shades (buttons, glass sidebar, links, focus, hover, dark surfaces, tints) | status colours: red `danger-*`, amber `warning-*`, status green `success-*`, information blue `info-*` |
 | the brand greens (`em-green*`, `em-mint`, `accent-*`), when the client has an accent colour: `make_theme.py --accent` | |
 | secondary (active navigation item, gradients) | sizes, spacing, radii, type scale |
 | headings, text, secondary text, page background (only if the user gave them) | the five control states and their structure |
@@ -163,7 +162,7 @@ Write the theme by hand with these rules (they are what the tool does). `p` is t
 | `shadow-md`, `shadow-brand` | keep the shape, replace the rgb colour with the primary at the same opacity (14%, 22%). The focus ring needs no entry: it is drawn from `brand-600`. |
 | `shadow-lg` | the same, using `brand-900` at 26% |
 
-Check: white on the primary, on `brand-700` and on `em-blue` all at least 4.5:1; headings on white at least 4.5:1; and `nav-toggle-fg` (default `brand-800`) on the brand green `#16AD85` at least 4.5:1, otherwise set `nav-toggle-fg` and `nav-toggle-fg-hover` to a darker colour. Then run the guard.
+Check: white on the primary, on `brand-700` and on `em-blue` all at least 4.5:1; headings on white at least 4.5:1; white on the glass navigation (over each gradient stop and over white) and on the selected navigation item and `action-navy` at least 4.5:1 (the guard checks these), and `nav-toggle-fg` (default `brand-800`) on the brand green `#16AD85` at least 4.5:1, otherwise set `nav-toggle-fg` and `nav-toggle-fg-hover` to a darker colour. Then run the guard.
 
 ## 6. What to tell the user (THM-13)
 

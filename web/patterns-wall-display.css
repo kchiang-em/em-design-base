@@ -1,0 +1,76 @@
+/* patterns-wall-display.css: OPTIONAL. A board on a wall screen (CMP-46) and its pages (CMP-47): read from a distance by several people, with no input.
+   Load it after components.css, only in a product that has a wall display. It needs components.css (status tag) and the tokens.
+   One screen, no scrolling, no controls. The board is laid out at --wall-w by --wall-h logical pixels and the whole of it is
+   scaled by --wall-zoom to fill the screen, so every size still comes from the scales in tokens.css (FND-7, FND-8).
+   Every colour, size and radius comes from tokens.css. */
+html:has(> .wall-page) { height: 100%; }
+.wall-page { min-width: 0; height: 100%; overflow: hidden; background: var(--bg-gradient), var(--bg); }
+.wall { display: grid; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--space-sm); width: var(--wall-w); height: var(--wall-h); padding: var(--space-md) var(--space-lg); zoom: var(--wall-zoom); }
+/* head: what the board covers, a few figures, the clock and the exact update time (CMP-29) */
+.wall-head { display: flex; align-items: center; gap: var(--space-2xl); }
+.wall-head__title, .wall-clock { flex: none; }
+.wall-head h1 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-display); line-height: 1.1; letter-spacing: -.02em; color: var(--ink-900); white-space: nowrap; }
+.wall-head p { font-size: var(--text-xs); color: var(--ink-600); white-space: nowrap; }
+.wall-stats { display: flex; flex: 1; min-width: 0; justify-content: center; gap: var(--space-xl); }
+.wall-stat { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.wall-stat strong { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.wall-stat span { font-size: var(--text-xs); color: var(--ink-600); white-space: nowrap; }
+.wall-stat--alert strong { color: var(--danger-700); }
+.wall-clock { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.wall-clock strong { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--weight-display); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.wall-clock span { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); color: var(--ink-600); white-space: nowrap; }
+.wall-clock svg { width: var(--icon-xs); height: var(--icon-xs); color: var(--success-600); }
+.wall-clock.is-stale span, .wall-clock.is-stale svg { font-weight: var(--weight-bold); color: var(--warning-700); }
+/* the few things that need someone now, most urgent first */
+.wall-now { display: flex; align-items: stretch; gap: var(--space-sm); }
+.wall-now__label { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: .04em; text-transform: uppercase; color: var(--danger-700); white-space: nowrap; }
+.wall-now__label svg { width: var(--icon-sm); height: var(--icon-sm); }
+.wall-now__item { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--space-sm); border-left: 4px solid var(--danger-600); border-radius: var(--radius-md); background: var(--danger-50); padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); color: var(--ink-900); }
+.wall-now__item--warning { border-left-color: var(--warning-600); background: var(--warning-50); }
+.wall-now__item > span:last-child { min-width: 0; }
+.wall-now__item strong { display: block; line-height: 1.2; white-space: nowrap; }
+.wall-now__item small { display: block; font-size: var(--text-xs); color: var(--ink-600); }
+.wall-now__item small b { font-size: var(--text-sm); color: var(--danger-700); }
+.wall-now__more { display: inline-flex; align-items: center; font-size: var(--text-xs); color: var(--ink-600); white-space: nowrap; }
+.wall-now__place, .wall-tile__place { display: grid; flex: none; width: var(--control-h-sm); height: var(--control-h-sm); place-items: center; border-radius: var(--radius-md); background: var(--brand-600); font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); color: var(--on-solid); font-variant-numeric: tabular-nums; }
+/* the grid: one row per group, one tile per place; the product sets the number of tiles in a row with --wall-cols */
+.wall-grid { display: grid; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr); gap: var(--space-sm); min-height: 0; }
+.wall-row { display: grid; grid-template-columns: var(--wall-row-label-w) repeat(var(--wall-cols), minmax(0, 1fr)); gap: var(--space-sm); min-height: 0; }
+.wall-row--head { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-600); white-space: nowrap; }
+.wall-row__name { display: grid; place-items: center; border-radius: var(--radius-md); background: var(--surface-glass); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-900); text-align: center; }
+.wall-tile { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; overflow: hidden; border-top: 4px solid var(--success-600); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-sm); font-size: var(--text-xs); color: var(--ink-700); }
+.wall-tile--review { border-top-color: var(--warning-600); }
+.wall-tile--action { border-top-color: var(--danger-600); background: var(--danger-50); }
+.wall-tile--empty { border-top-color: var(--border-control); background: var(--surface-subtle); }
+.wall-tile--empty .wall-tile__place { background: var(--surface-muted); color: var(--ink-900); }
+.wall-tile__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.wall-tile__state { font-size: var(--text-sm); color: var(--ink-900); white-space: nowrap; }
+.wall-tile__who { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--ink-900); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wall-tile__who small { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--ink-600); }
+.wall-tile__marks { display: flex; align-items: center; gap: var(--space-xs); min-height: var(--icon-md); color: var(--ink-900); white-space: nowrap; }
+.wall-tile__marks svg { width: var(--icon-md); height: var(--icon-md); }
+.wall-tile__none { color: var(--ink-500); }
+.wall-tile__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wall-tile__foot strong, .wall-tile__due { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.wall-tile__foot svg { width: var(--icon-xs); height: var(--icon-xs); }
+.wall .is-alert { color: var(--danger-700); }
+.wall .status-tag { padding: var(--space-2xs) var(--space-xs); }
+/* foot: the key to the marks, and what the display hides */
+.wall-foot { display: flex; justify-content: space-between; gap: var(--space-lg); font-size: var(--text-xs); color: var(--ink-600); white-space: nowrap; }
+.wall-foot span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.wall-foot__key { gap: var(--space-md); }
+.wall-foot svg { width: var(--icon-xs); height: var(--icon-xs); }
+/* a state the product switches (the stale head, the key for an area with no approved icons) is hidden with the hidden attribute */
+.wall [hidden] { display: none; }
+/* pages (CMP-47): only where the area does not fit one screen. Every page keeps --wall-rows rows, so tiles keep their size */
+.wall-grid--paged { grid-template-rows: auto repeat(var(--wall-rows), minmax(0, 1fr)); }
+.wall-grid--paged[hidden] { display: none; }
+.wall-row__name--cont { background: var(--surface-subtle); color: var(--ink-600); }
+/* the page in view, of how many, and what each page holds that needs someone */
+.wall-pager { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.wall-pager__item { display: inline-flex; align-items: center; gap: var(--space-xs); border: 1px solid var(--border-control); border-radius: var(--radius-pill); background: var(--surface); padding: 0 var(--space-sm); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-600); white-space: nowrap; }
+.wall-pager__item.is-current { border-color: var(--action-navy); background: var(--action-navy); color: var(--on-solid); }
+.wall-pager__count { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--danger-700); }
+.wall-pager__count--review { color: var(--warning-700); }
+.wall-pager__item.is-current .wall-pager__count { color: var(--on-solid); }
+.wall-pager__count svg { width: var(--icon-xs); height: var(--icon-xs); }

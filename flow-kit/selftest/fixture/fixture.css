@@ -1,0 +1,37 @@
+/* Test fixture for flow-kit's self-test. Not an example screen and not a layout to copy (SCP-8): it exists only so
+   every check can be shown to pass on a correct screen and to fail on a broken one. Values come from tokens (SCP-3). */
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--text-base); color: var(--ink-700); background: var(--bg); }
+.fx-page { max-width: 1100px; margin: 0 auto; padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+.fx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.fx-top h1 { margin: 0; font-size: var(--text-2xl); color: var(--ink-900); }
+.fx-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.fx-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.fx-item { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: center; min-height: var(--control-h-xl); box-sizing: border-box; padding: var(--space-sm) var(--space-md);
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--ink-700); text-decoration: none; }
+.fx-item strong { color: var(--ink-900); }
+.fx-banner { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-sm) var(--space-md);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
+.fx-banner .fx-name { font-size: var(--text-lg); font-weight: 700; color: var(--ink-900); }
+.fx-allergy { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-h-xl); padding: 0 var(--space-sm);
+  border-radius: var(--radius-md); border: 1px solid var(--border); font: inherit; font-weight: 600; cursor: pointer; }
+.fx-allergy svg { width: 18px; height: 18px; flex: none; }
+.fx-icon-btn { display: grid; place-items: center; width: var(--control-h-xl); height: var(--control-h-xl); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); color: var(--ink-700); cursor: pointer; }
+.fx-icon-btn svg { width: 20px; height: 20px; }
+.fx-icon-shift svg { position: relative; left: 3px; }
+:root[data-theme="dark"].fx-dark-defect .fx-icon-btn { border-width: 0; }   /* the defect: the dark theme drops a control's border (structure, not a value) */   /* the defect: the icon sits 3px right of centre */
+.fx-state-none { background: var(--warning-50); color: var(--warning-700); }
+.fx-state-nka { background: var(--success-50); color: var(--success-700); }
+.fx-state-list { background: var(--danger-50); color: var(--danger-700); }
+.fx-dot { width: 12px; height: 12px; border-radius: var(--radius-circle); background: currentColor; }
+.fx-hero { height: 720px; background: var(--surface-muted); border-radius: var(--radius-lg); padding: var(--space-md); }
+.fx-choices { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.fx-choice { min-height: var(--control-h-xl); min-width: var(--control-h-xl); padding: 0 var(--space-sm); border: 1px solid var(--border-control);
+  border-radius: var(--radius-md); background: var(--white); font: inherit; color: var(--ink-700); cursor: pointer; }
+.fx-choice[aria-checked="true"], .fx-choice[aria-selected="true"] { background: var(--brand-600); border-color: var(--brand-600); color: var(--white); }
+.fx-options { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.fx-small-btn { height: 20px; min-height: 0; padding: 0 var(--space-2xs); font-size: var(--text-xs); }
+.fx-tiny { font-size: 11px; }
+.fx-wide { width: 1600px; height: var(--control-h-md); background: var(--surface-muted); }
+.fx-panel { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-md); }
+.fx-dialog { max-height: 100vh; overflow-y: auto; }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient (flow-kit test fixture)</title>
+<link rel="stylesheet" href="../../../web/tokens.css">
+<link rel="stylesheet" href="../../../web/tokens-dark.css">
+<link rel="stylesheet" href="../../../web/components.css">
+<link rel="stylesheet" href="fixture.css">
+</head>
+<body data-page="patient">
+<main class="fx-page">
+  <div class="fx-top"><a class="back-btn" id="to-ward" href="ward.html">Ward list</a></div>
+  <div id="app"></div>
+</main>
+
+<div class="modal-backdrop" id="entry-dialog" hidden>
+  <div class="modal-card modal-card--wide fx-dialog" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <h2 id="entry-title">Add allergy</h2>
+    <p id="entry-ids"></p>
+    <label><span class="label">Substance</span><input class="field" id="substance" name="substance" role="combobox" aria-controls="options" aria-expanded="true" aria-label="Substance" autocomplete="off"></label>
+    <div class="fx-options" id="options" role="listbox" aria-label="Coded matches"></div>
+    <div><span class="label" id="reaction-label">Reaction</span>
+      <div class="fx-choices" id="reaction" role="radiogroup" aria-labelledby="reaction-label">
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Rash">Rash</button>
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Hives">Hives</button>
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Swelling">Swelling</button>
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Anaphylaxis">Anaphylaxis</button>
+      </div></div>
+    <div><span class="label" id="severity-label">Severity</span>
+      <div class="fx-choices" id="severity" role="radiogroup" aria-labelledby="severity-label">
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Mild">Mild</button>
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Moderate">Moderate</button>
+        <button type="button" class="fx-choice" role="radio" aria-checked="false" data-value="Severe">Severe</button>
+      </div></div>
+    <div class="field-error" id="entry-error" hidden><span>Choose a coded substance, a reaction and a severity.</span></div>
+    <div class="modal-actions modal-actions--end"><button type="button" class="secondary-btn" id="entry-cancel">Cancel</button><button type="button" class="primary-btn" id="entry-save">Save</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nka-dialog" hidden>
+  <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="nka-title" aria-describedby="nka-text">
+    <h2 id="nka-title">Record no known allergies?</h2>
+    <p id="nka-text"></p>
+    <div class="modal-actions modal-actions--end"><button type="button" class="secondary-btn" id="nka-cancel">Cancel</button><button type="button" class="primary-btn" id="nka-confirm">Record</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden><span class="toast__check"></span>Saved</div>
+<script src="fixture.js"></script>
+</body>
+</html>

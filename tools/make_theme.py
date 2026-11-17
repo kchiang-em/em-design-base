@@ -7,18 +7,18 @@ app-tokens.css (web), or the "colors" entries of app-tokens.json (any platform).
 project's other tokens are left alone. It implements the client theme policy UI-5 (../policy/UI-5-client-themes.md); read
 ../guides/THEMING.md first. Messages cite the clause they relate to, for example [THM-6].
 
-    python3 <handoff>/tools/make_theme.py --primary "<client primary hex>" --css app-tokens.css
-    python3 <handoff>/tools/make_theme.py --primary "<hex>" --secondary "<hex>" --background "<hex>" --json app-tokens.json
-    python3 <handoff>/tools/make_theme.py --primary "<hex>" --extra highlight="<hex>" --css app-tokens.css
+    python3 <design-baseline>/tools/make_theme.py --primary "<client primary hex>" --css app-tokens.css
+    python3 <design-baseline>/tools/make_theme.py --primary "<hex>" --secondary "<hex>" --background "<hex>" --json app-tokens.json
+    python3 <design-baseline>/tools/make_theme.py --primary "<hex>" --extra highlight="<hex>" --css app-tokens.css
 
 Colours (hex: #RGB or #RRGGBB):
-  --primary     the client's main brand colour (buttons, sidebar, links). REQUIRED.   -> em-navy-core + the brand shades
+  --primary     the client's main brand colour (buttons, sidebar, links). REQUIRED.   -> em-navy-core + the brand shades (token names are historical; em-navy-core is the primary)
   --secondary   a second brand colour used for active items and gradients             -> em-blue   (default: primary, a bit lighter)
   --heading     the colour of headings                                                -> em-navy   (default: primary)
   --text        body text colour                                                      -> em-grey-dark   (default: unchanged)
   --muted-text  secondary text and labels                                             -> em-slate       (default: unchanged)
   --background  page background                                                       -> em-grey-light  (default: unchanged)
-  --accent      the client's accent colour, replacing the EncoreMed brand green: navigation edge and toggle,
+  --accent      the client's accent colour, replacing the EncoreMed brand green: navigation edge,
                 logo tile, switch on, level bars                                      -> em-green-core + accent-* shades (default: unchanged)
   --extra NAME=HEX   another client colour with no EncoreMed role                     -> --client-NAME (repeatable)
 Output:
@@ -89,13 +89,14 @@ END = "/* <<< brand colours */"
 BEGIN_RE = re.compile(r"/\* >>> brand colours.*?<<< brand colours \*/", re.S)
 
 WHITE = (255, 255, 255)
-BRAND_GREEN = parse_hex("#16ad85")   # accent-500: the EncoreMed brand green; the sidebar toggle label sits on it in dark brand navy
+BRAND_GREEN = parse_hex("#16ad85")   # accent-500: the EncoreMed brand green
 # How the accent shades are derived from the accent colour (they reproduce the EncoreMed green family from #16AD85)
 ACCENT_TINTS = {"accent-50": 0.10, "accent-100": 0.23, "em-mint": 0.45, "em-green-soft": 0.80}
 ACCENT_DARKER = {"accent-600": 0.82, "accent-700": 0.68}
 STATUS_HUES = {"red (error)": 0, "orange (warning)": 29, "green (positive)": 142}   # danger-600, warning-600, success-600
 
-# How each brand shade is derived from the primary colour. The numbers reproduce the EncoreMed navy scale from #023C6E.
+# How each brand shade is derived from the primary colour. The numbers approximate the EncoreMed navy scale from #023C6E but do
+# not reproduce it exactly: the baseline's own shades in tokens.css are set by hand (PR 215 review, R-06).
 DARKER = {"brand-700": 0.82, "brand-800": 0.64, "brand-900": 0.48, "brand-950": 0.27}   # hover and dark surfaces (lightness x factor)
 TINTS = {"brand-50": 0.06, "brand-100": 0.16, "brand-300": 0.45, "brand-400": 0.70}      # tinted backgrounds, light accents (share of the colour kept)
 
@@ -182,18 +183,7 @@ def main(argv=None):
     checks = [("white text on the secondary colour (active navigation item)", WHITE, colours["em-blue"]),
               ("white text on the darker hover shade", WHITE, colours["brand-700"]),
               ("headings on white", colours["em-navy"], WHITE)]
-    # the sidebar toggle label sits on the accent (brand green by default): keep it readable, white if the accent is dark
-    toggle_fg = None
-    if contrast(colours["brand-800"], accent) < 4.5:
-        for cand in (colours["brand-900"], colours["brand-950"], (10, 10, 10), WHITE):
-            if contrast(cand, accent) >= 4.5:
-                toggle_fg = cand
-                break
-        if toggle_fg is None:
-            problems.append(f"no text colour reads on the accent {to_hex(accent)} for the sidebar toggle label: pick a lighter or darker accent")
-        else:
-            notes.append(f"[THM-6] the sidebar toggle label (on the accent colour) was set to {to_hex(toggle_fg)} so it keeps 4.5:1.")
-    base_text, base_bg = parse_hex("#3a3a3c"), colours.get("em-grey-light", parse_hex("#f2f2f2"))
+    base_text, base_bg = parse_hex("#3a3a3c"), colours.get("em-grey-light", parse_hex("#f2f2f2"))   # the baseline body text and page background
     checks.append(("body text on the page background", colours.get("em-grey-dark", base_text), base_bg))
     checks.append(("secondary text on the page background", colours.get("em-slate", parse_hex("#4c6173")), base_bg))
     for label, fg, bg in checks:
@@ -222,13 +212,6 @@ def main(argv=None):
 
     # 4. write the theme
     names = {f"--{k}": to_hex(v) for k, v in colours.items()}
-    if toggle_fg is not None:
-        names["--nav-toggle-fg"] = to_hex(toggle_fg)
-    # on hover the toggle turns to the light accent tint: its label must read there too
-    hover_bg = colours.get("accent-100", parse_hex("#c9eee1"))
-    hover_fg = next((c for c in (toggle_fg or colours["brand-800"], colours["brand-800"], colours["brand-900"], (10, 10, 10)) if contrast(c, hover_bg) >= 4.5), None)
-    if hover_fg is not None and (toggle_fg is not None or "accent" in given):
-        names["--nav-toggle-fg-hover"] = to_hex(hover_fg)
     # shadows are tinted with the brand colour in the baseline: keep their shape, change the tint.
     # (The focus ring needs no entry: it is drawn from --white and --brand-600, so it follows the theme by itself.)
     prgb, drgb = " ".join(str(round(v)) for v in primary), " ".join(str(round(v)) for v in colours["brand-900"])
@@ -242,11 +225,9 @@ def main(argv=None):
              "brand-400": "primary, interactive accent (focus border)", "brand-700": "primary, hover shade", "brand-800": "primary, dark surface",
              "brand-900": "primary, darker surface", "brand-950": "primary, darkest", "em-grey-dark": "body text",
              "em-slate": "secondary text and labels", "em-grey-light": "page background",
-             "nav-toggle-fg": "label on the sidebar toggle (kept readable on the accent)",
-             "em-green-core": "accent (navigation edge and toggle, logo tile)", "em-green": "accent: switch on, level bars",
-             "accent-50": "accent, very light tint", "accent-100": "accent, light tint (toggle hover)", "em-mint": "accent, soft tint (badge text on navy)",
+             "em-green-core": "accent (navigation edge, logo tile)", "em-green": "accent: switch on, level bars",
+             "accent-50": "accent, very light tint", "accent-100": "accent, light tint", "em-mint": "accent, soft tint (badge text on the dark navigation)",
              "em-green-soft": "accent, softened (decorative marks)", "accent-600": "accent, darker", "accent-700": "accent, darkest",
-             "nav-toggle-fg-hover": "label on the sidebar toggle, hover",
              "shadow-md": "raised surfaces (brand tint)",
              "shadow-lg": "dialogs (dark brand tint)", "shadow-brand": "primary button shadow (brand tint)"}
     css = [BEGIN, ":root {"]

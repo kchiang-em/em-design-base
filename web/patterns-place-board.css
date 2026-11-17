@@ -1,0 +1,99 @@
+/* patterns-place-board.css: OPTIONAL. A board of places (beds, chairs, rooms): place card (CMP-42), turnover card (CMP-43),
+   level chip (CMP-44), pop-out alert (CMP-45), mask switch (CMP-31). Load it after components.css, only in a product that
+   uses them. It needs components.css (status tag, legend, estimate tag) and the tokens.
+   One card per place, read at a glance: icons and short tokens, not sentences; every icon has a name, and the key to the
+   marks is printed once above the grid. Every colour, size and radius comes from tokens.css. */
+/* place grid: the cards wrap to the width left for the content (FND-18) */
+.place-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--place-card-min-w), 1fr)); gap: var(--space-2xl) var(--space-md); padding-top: var(--space-lg); }
+/* pop-out alert (CMP-45): it overhangs the card's top edge and covers nothing inside it */
+.place-card.place-card--pop { padding-top: var(--space-lg); }
+.place-card__pop { position: absolute; z-index: 1; top: calc(-1 * var(--space-lg)); left: var(--space-sm); display: inline-flex; max-width: calc(100% - var(--space-lg)); min-height: var(--step-n-size); align-items: center; gap: var(--space-xs); border-radius: var(--radius-pill); background: var(--danger-600); padding: 0 var(--space-md) 0 var(--space-sm); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--on-solid); box-shadow: var(--shadow-md); }
+.place-card__pop span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place-card__pop svg { width: var(--icon-sm); height: var(--icon-sm); }
+.place-card__pop--warn { border: 1px solid var(--warning-600); background: var(--warning-50); color: var(--warning-700); }
+.place-card__pop:focus-visible { box-shadow: var(--btn-focus-ring); outline: none; }
+@keyframes pop-pulse { 0% { box-shadow: var(--shadow-md), 0 0 0 0 color-mix(in srgb, var(--danger-600) 55%, transparent); } 60%, 100% { box-shadow: var(--shadow-md), 0 0 0 var(--space-sm) color-mix(in srgb, var(--danger-600) 0%, transparent); } }
+@media (prefers-reduced-motion: no-preference) { button.place-card__pop--crit { animation: pop-pulse 2s ease-out infinite; } }
+/* turnover card (CMP-43): a place with no occupant; the stage track shows where the turnover is */
+.place-card--turn { border-left-color: var(--border-control); background: var(--surface-subtle); }
+.place-card--turn.place-card--review { border-left-color: var(--warning-600); }
+.place-card--turn.place-card--action { border-left-color: var(--danger-600); background: var(--danger-50); }
+.place-card--turn .place-card__place { background: var(--surface-muted); color: var(--ink-900); }
+.place-card--turn .place-card__state { flex: 1; }
+.mark--strong { background: var(--brand-600); color: var(--on-solid); }
+.stage-track { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.stage-track li { display: grid; flex: none; width: var(--step-n-size); height: var(--step-n-size); place-items: center; border: 1px solid var(--border-control); border-radius: var(--radius-circle); color: var(--ink-500); }
+.stage-track li + li { margin-left: var(--space-md); position: relative; }
+.stage-track li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: var(--space-md); border-top: 2px solid var(--border-control); }
+.stage-track li svg { width: var(--icon-xs); height: var(--icon-xs); }
+.stage-track li.is-done { border-color: var(--brand-600); background: var(--brand-50); color: var(--brand-600); }
+.stage-track li.is-done + li::before { border-top-color: var(--brand-600); }
+.stage-track li.is-now { border-color: var(--action-navy); background: var(--action-navy); color: var(--on-solid); box-shadow: 0 0 0 var(--space-xs) var(--brand-100); }
+.place-card__due small { font-size: inherit; font-weight: var(--weight-medium); color: var(--ink-500); }
+.place-card__need { display: flex; align-items: center; gap: var(--space-xs); border-radius: var(--radius-md); background: var(--brand-50); padding: var(--space-2xs) var(--space-sm); font-weight: var(--weight-bold); color: var(--brand-600); }
+.place-card__need svg, .place-card__oos svg, .place-card__fault svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
+.place-card__oos { display: flex; align-items: flex-start; gap: var(--space-sm); color: var(--ink-900); }
+.place-card__oos small { display: block; font-size: inherit; color: var(--ink-600); }
+.place-card__fault { display: inline-flex; align-items: center; gap: var(--space-2xs); margin-right: auto; border-radius: var(--radius-pill); background: var(--surface-muted); padding: var(--space-2xs) var(--space-sm); font-weight: var(--weight-bold); color: var(--ink-900); }
+.who--team { border-radius: var(--radius-md); background: var(--surface-muted); color: var(--ink-900); }
+/* place card (CMP-42): one place and its occupant */
+.place-card { position: relative; display: flex; min-width: 0; flex-direction: column; gap: var(--space-sm); border: 1px solid var(--border); border-left: 4px solid var(--success-600); border-radius: var(--radius-lg); background: var(--surface); padding: var(--space-sm) var(--space-md); font-size: var(--text-xs); color: var(--ink-700); }
+.place-card--review { border-left-color: var(--warning-600); }
+.place-card--action { border-left-color: var(--danger-600); background: var(--danger-50); }
+.place-card__top { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.place-card__place { display: grid; flex: none; min-width: var(--control-h-sm); height: var(--control-h-sm); place-items: center; border-radius: var(--radius-md); background: var(--brand-600); padding: 0 var(--space-xs); font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); color: var(--on-solid); font-variant-numeric: tabular-nums; }
+/* identity, masked by default (CMP-31): the reveal button shows one occupant; the mask switch shows them all */
+.place-card__id { display: flex; align-items: flex-start; gap: var(--space-xs); }
+.place-card__id .place-card__name { flex: 1; min-width: 0; }
+.place-card__reveal { display: grid; flex: none; width: var(--control-h-sm); height: var(--control-h-sm); place-items: center; border-radius: var(--radius-circle); color: var(--ink-400); }
+.place-card__reveal:hover { background: var(--surface-muted); color: var(--brand-600); }
+.place-card__reveal:focus-visible { box-shadow: var(--btn-focus-ring); outline: none; }
+.place-card__reveal svg { width: var(--icon-sm); height: var(--icon-sm); }
+.place-card__reveal svg + svg, .place-card__reveal[aria-pressed="true"] svg:first-child { display: none; }
+.place-card__reveal[aria-pressed="true"] svg + svg { display: block; }
+.place-card__reveal[aria-pressed="true"] { background: var(--brand-50); color: var(--brand-600); }
+.mask-switch { gap: var(--space-sm); }
+.mask-switch svg { width: var(--icon-sm); height: var(--icon-sm); }
+.mask-switch svg + svg, .mask-switch[aria-pressed="true"] svg:first-child { display: none; }
+.mask-switch[aria-pressed="true"] svg + svg { display: block; }
+.level-chip small { font-size: inherit; font-weight: var(--weight-medium); }
+.level-chip--prov { border: 1px dashed var(--brand-600); background: none; }
+.level-chip__meter { display: inline-block; width: var(--space-2xl); height: var(--space-sm); overflow: hidden; border: 1px solid var(--brand-600); border-radius: var(--radius-pill); }
+.level-chip__meter i { display: block; height: 100%; background: var(--brand-600); }
+.place-card__name { display: block; font-size: var(--text-sm); font-weight: var(--weight-bold); line-height: 1.3; color: var(--ink-900); text-decoration: none; overflow-wrap: anywhere; }
+.place-card__name small { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--ink-500); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.place-card__top .place-card__meta { flex: 1; min-width: 0; gap: var(--space-xs) var(--space-sm); }
+.place-card__due { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: var(--weight-bold); color: var(--ink-700); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.place-card__due svg { width: var(--icon-sm); height: var(--icon-sm); color: var(--ink-400); }
+.place-card__due.is-alert, .place-card__due.is-alert svg { color: var(--danger-700); }
+a.place-card__name:hover { text-decoration: underline; }
+a.place-card__name:focus-visible, .place-card__alerts:focus-visible, .place-card__tasks:focus-visible { border-radius: var(--radius-sm); box-shadow: var(--btn-focus-ring); outline: none; }
+.place-card__alerts, .place-card__tasks { display: inline-flex; flex: none; min-width: var(--control-h-sm); min-height: var(--control-h-sm); align-items: center; justify-content: center; gap: var(--space-2xs); border-radius: var(--radius-pill); padding: 0 var(--space-xs); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-400); font-variant-numeric: tabular-nums; }
+.place-card__alerts svg, .place-card__tasks svg, .place-card__meta svg, .level-chip svg { width: var(--icon-sm); height: var(--icon-sm); }
+.place-card__alerts--warn { background: var(--warning-50); color: var(--warning-700); }
+.place-card__alerts--crit { background: var(--danger-600); color: var(--on-solid); }
+.place-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); font-weight: var(--weight-bold); color: var(--ink-700); font-variant-numeric: tabular-nums; }
+.place-card__meta > span { display: inline-flex; align-items: center; gap: var(--space-2xs); white-space: nowrap; }
+.place-card__meta svg { color: var(--ink-400); }
+.place-card__meta .is-alert, .place-card__meta .is-alert svg, .place-card__tasks.is-late { color: var(--danger-700); }
+.place-card__scores { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+/* level chip (CMP-44): pips up to five levels, a meter above five; never a status colour */
+.level-chip { display: inline-flex; align-items: center; gap: var(--space-xs); border-radius: var(--radius-pill); background: var(--brand-50); padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--brand-600); white-space: nowrap; }
+.level-chip__pips { display: inline-flex; gap: var(--space-2xs); }
+.level-chip__pips i { width: var(--space-sm); height: var(--space-sm); border: 1px solid var(--brand-600); border-radius: var(--radius-circle); }
+.level-chip__pips i.on { background: var(--brand-600); }
+.place-card__marks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); min-height: var(--step-n-size); }
+.mark { display: grid; width: var(--step-n-size); height: var(--step-n-size); place-items: center; border-radius: var(--radius-circle); background: var(--surface-muted); color: var(--ink-900); }
+.mark svg { width: var(--icon-sm); height: var(--icon-sm); }
+.place-card__none { color: var(--ink-500); }
+.place-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; border-top: 1px solid var(--border); padding-top: var(--space-sm); }
+.place-card__tasks { justify-content: flex-start; gap: var(--space-xs); padding: 0; color: var(--ink-900); }
+.place-card__tasks b { border-radius: var(--radius-pill); background: var(--danger-600); padding: 0 var(--space-sm); color: var(--on-solid); }
+.place-card__alerts b { font-weight: var(--weight-bold); }
+.place-card__people { display: inline-flex; gap: var(--space-xs); }
+.who { display: grid; width: var(--step-n-size); height: var(--step-n-size); place-items: center; border-radius: var(--radius-circle); background: var(--brand-600); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--on-solid); }
+.who--dr { border: 1px solid var(--border-control); background: none; color: var(--ink-700); }
+.who--none { border: 2px dashed var(--danger-700); background: none; color: var(--danger-700); }
+.who svg { width: var(--icon-xs); height: var(--icon-xs); }
+.place-card__state { font-size: var(--text-sm); color: var(--ink-700); }
+@media (any-pointer: coarse) { .place-grid { grid-template-columns: repeat(auto-fill, minmax(var(--place-card-min-w-touch), 1fr)); row-gap: var(--space-3xl); padding-top: var(--space-2xl); } .place-card.place-card--pop { padding-top: var(--space-2xl); } button.place-card__pop { top: calc(-1 * var(--space-2xl)); min-height: var(--control-h-xl); } button.place-card__tasks { min-width: var(--control-h-xl); min-height: var(--control-h-xl); } .place-card__reveal { width: var(--control-h-xl); height: var(--control-h-xl); } .place-card__name { min-height: var(--control-h-xl); align-content: center; } }
