@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## Lucide 0.460.0 (`lucide-static` package, ISC)
 
-The 14 custom icons the examples keep where PrimeIcons has none: bed, bell-ring, biohazard, bandage, clock-alert, door-open, footprints, radio, siren, spray-can, stethoscope, unplug, user-check and utensils-crossed.
+The 16 custom icons the baseline keeps where PrimeIcons has none: bed, bell-ring, biohazard, bandage, clock-alert, door-open, footprints, radio, siren, spray-can, stethoscope, unplug, user-check and utensils-crossed (used in the test pages of `tools/fixtures/`), and flask-conical and pill (added 17 Nov 2026 for the kind tiles of UI-8, used with bandage, bed and user-check on the component sheet).
 
 ```text
 ISC License

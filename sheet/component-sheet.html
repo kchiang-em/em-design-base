@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Component sheet: the parts of a page (UI-8)</title>
+<!-- The parts that UI-8 asks every page to use, each shown on its own. This sheet is a catalogue, not a page: it has no
+     navigation, no layout and no data of any product, and nothing here is a screen to copy (SCP-8, LAY-12). A screen is
+     built from the policies and its own specification, choosing the visual that fits each figure's shape (LAY-5).
+     Icons: PrimeIcons 7.0.0 (MIT), saved inline from the release's raw-svg folder (FND-12). -->
+<link rel="stylesheet" href="../web/tokens.css">
+<link rel="stylesheet" href="../web/tokens-dark.css">
+<link rel="stylesheet" href="../web/components.css">
+<style>
+  /* the sheet's own frame: a column of labelled specimens. Tokens only (SCP-3). */
+  body { margin: 0; background: var(--bg-gradient), var(--bg); color: var(--ink-700); font-family: var(--font-sans); }
+  .sheet { display: grid; gap: var(--space-3xl); max-width: 60rem; margin: 0 auto; padding: var(--space-3xl) var(--space-2xl); }
+  .sheet > header h1 { margin: 0 0 var(--space-sm); color: var(--ink-900); font-family: var(--font-display); font-size: var(--text-3xl); }
+  .sheet > header p { margin: 0; max-width: 60ch; color: var(--ink-600); }
+  .specimen { display: grid; gap: var(--space-md); }
+  .specimen > h2 { margin: 0; color: var(--ink-900); font-size: var(--text-lg); }
+  .specimen > p { margin: 0; max-width: 60ch; color: var(--ink-600); font-size: var(--text-sm); }
+  .specimen code { font-family: var(--font-mono); font-size: var(--text-xs); }
+  .specimen .panel { max-width: 26rem; }
+  .specimen .panel.wide { max-width: none; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <h1>Component sheet</h1>
+    <p>Each part a page is built from, on its own (UI-8). Choose a part by the shape of the data (LAY-5); arrange the page from its own specification (LAY-12). Values below are placeholders.</p>
+  </header>
+
+  <section class="specimen" aria-labelledby="s-grid">
+    <h2 id="s-grid">Grid and card · <code>.page-grid</code>, <code>.span-N</code>, <code>.panel</code></h2>
+    <p>Twelve columns and one gap across and down (LAY-2). A card is a <code>.panel</code> with a title in <code>.panel__head</code>; cards in a row share one height. Beside a taller card, a <code>.card-stack</code> holds several cards in one column: its first top and last bottom line up with the row. The main card spans at least 8 columns (LAY-4). The frame around the grid is the shared app shell, <code>app-shell.html</code>.</p>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-stat">
+    <h2 id="s-stat">Stat card with its visual · <code>.stat-card--visual</code></h2>
+    <p>For the summary row (LAY-3). Label and icon tile, the figure with its basis, and one small visual.</p>
+    <div class="stat-card stat-card--visual" style="max-width: 18rem">
+      <div class="stat-card__top"><span class="stat-card__label">Label of the figure</span><span class="stat-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M18,20H6a2.75,2.75,0,0,1-2.75-2.75v-6a.75.75,0,0,1,1.5,0v6A1.25,1.25,0,0,0,6,18.53H18a1.25,1.25,0,0,0,1.25-1.25v-6a.75.75,0,0,1,1.5,0v6A2.75,2.75,0,0,1,18,20Z"/><path d="M12,15.25A3.74,3.74,0,0,1,8.29,12H4a.75.75,0,0,1-.64-1.15l3.73-6A1.69,1.69,0,0,1,8.62,4h6.76a1.74,1.74,0,0,1,1.57,1l3.69,5.94A.75.75,0,0,1,20,12H15.71A3.74,3.74,0,0,1,12,15.25ZM5.35,10.53H9a.75.75,0,0,1,.75.75v.22a2.25,2.25,0,0,0,4.5,0v-.22a.75.75,0,0,1,.75-.75h3.65l-3-4.86c-.08-.14-.16-.2-.26-.2H8.62a.27.27,0,0,0-.23.14Z"/></g></svg></span></div>
+      <div class="stat-card__value">12 <span class="stat-card__total">items</span></div>
+      <span class="stat-card__basis">What the figure counts</span>
+      <div class="stack-bar" aria-hidden="true"><span style="width: 42%; background: var(--chart-1)"></span><span style="width: 33%; background: var(--chart-3)"></span><span style="width: 25%; background: var(--chart-6)"></span></div>
+      <ul class="stack-key"><li><i style="background: var(--chart-1)"></i>Part A 5</li><li><i style="background: var(--chart-3)"></i>Part B 4</li><li><i style="background: var(--chart-6)"></i>Part C 3</li></ul>
+    </div>
+    <p>When the figure opens its items (UX-5), the whole card is the link: <code>&lt;a class="stat-card stat-card--visual" href="…"&gt;</code>, with its visual inside it.</p>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-filter">
+    <h2 id="s-filter">Filter chips and compact button · <code>.filter-chip</code>, <code>.secondary-btn--compact</code></h2>
+    <p>A filter chip is a toggle with its count (CMP-25); the selected one is filled, with its border. The compact outline button (32 tall, 44 on touch) is for an action inside a row or a card (CMP-1).</p>
+    <div class="row"><div class="filter-chips" role="group" aria-label="Filter"><button type="button" class="filter-chip" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M9,18.25A.74.74,0,0,1,8.47,18l-5-5A.75.75,0,1,1,4.53,12L9,16.44,19.47,6A.75.75,0,0,1,20.53,7l-11,11A.74.74,0,0,1,9,18.25Z"/></g></svg>All 14</button><button type="button" class="filter-chip" aria-pressed="false">Mine 5</button><button type="button" class="filter-chip" aria-pressed="false">Unclaimed 6</button></div>
+      <button type="button" class="secondary-btn secondary-btn--compact">Open</button></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-ring">
+    <h2 id="s-ring">Ring · <code>.ring</code>, <code>.ring--lg</code>, <code>.ring--warning</code></h2>
+    <p>A value against its limit. Set <code>--ring-p</code> to the share used (0 to 100). The small ring holds its number only, its words beside it; the large ring may hold a number and one short word (LAY-11 (l)).</p>
+    <div class="row">
+      <div class="ring" style="--ring-p: 40" role="img" aria-label="40 percent of the limit used"><span>40%</span></div>
+      <div class="ring ring--warning" style="--ring-p: 85" role="img" aria-label="85 percent of the limit used"><span>85%</span></div>
+      <div class="ring ring--lg" style="--ring-p: 67" role="img" aria-label="40 of 60 minutes used, 20 left"><span><b>20</b>min left</span></div>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-meter">
+    <h2 id="s-meter">Meter · <code>.meter</code>, <code>.meter--warning</code></h2>
+    <p>A thin limit bar for a row or a stat card (CMP-40). The figure is written beside it, so the bar is hidden from screen readers (<code>aria-hidden="true"</code>, LAY-5); a visual that carries something written nowhere else has <code>role="img"</code> and a label instead.</p>
+    <div class="panel"><span class="meter" role="img" aria-label="30 percent used"><span style="width: 30%"></span></span><span class="meter meter--warning" role="img" aria-label="85 percent used"><span style="width: 85%"></span></span></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-range">
+    <h2 id="s-range">Range bar · <code>.range-bar</code></h2>
+    <p>A value against its normal range. The exact value and unit stay in text beside it (LAY-5).</p>
+    <div class="panel">
+      <span class="inset__label">Measure, unit</span>
+      <div class="range-bar" role="img" aria-label="Normal 3.5 to 5.0; value 5.8"><span class="range-bar__ok" style="left: 25%; width: 37.5%"></span><span class="range-bar__mark" style="left: 82%"></span></div>
+      <div class="range-bar__scale"><span>2.5</span><span>3.5 to 5.0</span><span>6.5</span></div>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-spark">
+    <h2 id="s-spark">Spark bars · <code>.spark</code></h2>
+    <p>Change over time, read without hovering (LAY-5): a line says what a bar is and gives the key value; the first and last time sit under the bars. A spark chart without these words is decoration (LAY-11 (n)). The bars are hidden from screen readers because the words say it.</p>
+    <div class="spark-chart" style="width: 17rem">
+      <span class="spark-chart__what">Closed per hour · highest <strong>5</strong> at 12:00</span>
+      <div class="spark" aria-hidden="true" style="width: 100%; justify-content: space-between"><span style="height: 40%"></span><span style="height: 60%"></span><span style="height: 20%"></span><span style="height: 80%"></span><span style="height: 40%"></span><span style="height: 100%"></span></div>
+      <div class="spark-chart__axis"><span>07:00</span><span>12:00</span></div>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-ladder">
+    <h2 id="s-ladder">Ladder · <code>.ladder</code></h2>
+    <p>Steps in order, across the card; the current step carries <code>aria-current="step"</code>, a skipped one <code>.is-skipped</code>.</p>
+    <div class="panel wide"><ol class="ladder">
+      <li aria-current="step"><span class="ladder__n">1</span><span class="ladder__when">First</span><b>Step one</b><small>where it is now</small></li>
+      <li><span class="ladder__n">2</span><span class="ladder__when">Then</span><b>Step two</b><small>who holds it</small></li>
+      <li class="is-skipped"><span class="ladder__n">3</span><span class="ladder__when">Skipped</span><b>Step three</b><small>why it is skipped</small></li>
+      <li><span class="ladder__n">4</span><span class="ladder__when">Last</span><b>Step four</b><small>what happens</small></li>
+    </ol></div>
+    <p>In a narrow card the ladder runs down: <code>.ladder--down</code>.</p>
+    <div class="panel"><ol class="ladder ladder--down">
+      <li aria-current="step"><span class="ladder__n">1</span><span class="ladder__when">First</span><b>Step one</b><small>where it is now</small></li>
+      <li><span class="ladder__n">2</span><span class="ladder__when">Then</span><b>Step two</b><small>who holds it</small></li>
+      <li class="is-skipped"><span class="ladder__n">3</span><span class="ladder__when">Skipped</span><b>Step three</b><small>why it is skipped</small></li>
+    </ol></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-tl">
+    <h2 id="s-tl">Timeline · <code>.timeline</code></h2>
+    <p>Events in time, latest first; a finished event uses <code>.is-done</code>.</p>
+    <div class="panel"><ol class="timeline">
+      <li><time>10:20</time><i></i><span><b>An event</b><small>who or what</small></span></li>
+      <li><time>09:05</time><i class="is-done"></i><span><b>A finished event</b><small>who or what</small></span></li>
+    </ol></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-kind">
+    <h2 id="s-kind">Kind tile · <code>.kind-tile</code>, <code>--2</code> to <code>--5</code></h2>
+    <p>The kind of an item, as the icon of that kind: never a letter (LAY-5, LAY-11 (j)). The same kind keeps the same icon and tint on every screen; the tints come from the data palette. The tile has <code>role="img"</code> and names the kind.</p>
+    <div class="row">
+      <span class="kind-tile" role="img" aria-label="Laboratory result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /> </svg></span>
+      <span class="kind-tile kind-tile--2" role="img" aria-label="Wound care"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 10.01h.01" /> <path d="M10 14.01h.01" /> <path d="M14 10.01h.01" /> <path d="M14 14.01h.01" /> <path d="M18 6v11.5" /> <path d="M6 6v12" /> <rect x="2" y="6" width="20" height="12" rx="2" /> </svg></span>
+      <span class="kind-tile kind-tile--3" role="img" aria-label="Medicine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span>
+      <span class="kind-tile kind-tile--4" role="img" aria-label="Bed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M2 4v16" /> <path d="M2 8h18a2 2 0 0 1 2 2v10" /> <path d="M2 17h20" /> <path d="M6 8v9" /> </svg></span>
+      <span class="kind-tile kind-tile--5" role="img" aria-label="Document"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M8,18.75h-1.5c-.69,0-1.25-.56-1.25-1.25V5.5c0-.69,.56-1.25,1.25-1.25h3.75v4.75c0,.41,.34,.75,.75,.75h4.8c.1,.29,.37,.5,.7,.5,.41,0,.75-.34,.75-.75v-.5c0-.1-.02-.2-.06-.29-.04-.09-.09-.17-.16-.24L11.53,2.97c-.07-.07-.15-.12-.24-.16-.09-.04-.19-.06-.29-.06H6.5c-1.52,0-2.75,1.23-2.75,2.75v12c0,1.52,1.23,2.75,2.75,2.75h1.5c.41,0,.75-.34,.75-.75s-.34-.75-.75-.75Zm3.75-13.44l2.94,2.94h-2.94v-2.94Zm7.86,6.06c-.38-.38-.94-.61-1.52-.62-.6-.03-1.17,.2-1.55,.59l-6.39,6.4c-.13,.13-.2,.29-.22,.47l-.18,2.23c-.02,.22,.06,.44,.22,.59,.14,.14,.33,.22,.53,.22,.02,0,.04,0,.07,0l2.25-.21c.17-.02,.34-.09,.46-.22l6.39-6.4c.8-.79,.77-2.22-.06-3.05Zm-1,1.99l-6.2,6.21-1.09,.1,.08-1.06,6.2-6.21h0c.1-.1,.28-.14,.46-.15,.2,0,.38,.07,.49,.18,.24,.23,.27,.72,.06,.93Z"/> </svg></span>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-who">
+    <h2 id="s-who">Person · <code>.who</code>, <code>.avatar</code></h2>
+    <p>A person, a role or a team: a person icon with the name and role in text. Initials only where they tell apart people the user must recognise, marked <code>data-initials="identify"</code>; never a photograph by default.</p>
+    <div class="row"><div class="who"><span class="avatar" role="img" aria-label="Person"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,12.25A3.75,3.75,0,1,1,15.75,8.5,3.75,3.75,0,0,1,12,12.25Zm0-6A2.25,2.25,0,1,0,14.25,8.5,2.25,2.25,0,0,0,12,6.25Z"/><path d="M19,19.25a.76.76,0,0,1-.75-.75c0-1.95-1.06-3.25-6.25-3.25s-6.25,1.3-6.25,3.25a.75.75,0,0,1-1.5,0c0-4.75,5.43-4.75,7.75-4.75s7.75,0,7.75,4.75A.76.76,0,0,1,19,19.25Z"/></g></svg></span><span><b>Name of a person</b><small>Role</small></span></div><div class="who"><span class="avatar avatar--accent" role="img" aria-label="You"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /> </svg></span><span><b>The user</b><small>Role</small></span></div><div class="who"><span class="avatar" role="img" aria-label="Team"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M14,12.25A3.75,3.75,0,1,1,17.75,8.5,3.75,3.75,0,0,1,14,12.25Zm0-6A2.25,2.25,0,1,0,16.25,8.5,2.25,2.25,0,0,0,14,6.25Z"/><path d="M21,19.25a.76.76,0,0,1-.75-.75c0-1.95-1.06-3.25-6.25-3.25s-6.25,1.3-6.25,3.25a.75.75,0,0,1-1.5,0c0-4.75,5.43-4.75,7.75-4.75s7.75,0,7.75,4.75A.76.76,0,0,1,21,19.25Z"/><path d="M8.32,13.06H8a3,3,0,1,1,.58-6,.75.75,0,1,1-.15,1.49,1.46,1.46,0,0,0-1.09.34,1.47,1.47,0,0,0-.54,1,1.49,1.49,0,0,0,1.35,1.64,1.53,1.53,0,0,0,.93-.22.75.75,0,0,1,.79,1.28A3,3,0,0,1,8.32,13.06Z"/><path d="M3,18.5a.76.76,0,0,1-.75-.75c0-2.7.72-4.5,4.25-4.5a.75.75,0,0,1,0,1.5c-2.35,0-2.75.75-2.75,3A.76.76,0,0,1,3,18.5Z"/></g></svg></span><span><b>A team</b><small>Ward or unit</small></span></div></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-inset">
+    <h2 id="s-inset">Inset · <code>.insets</code>, <code>.inset</code></h2>
+    <p>A solid box inside a card, never glass on glass (FND-20).</p>
+    <div class="panel wide"><div class="insets"><div class="inset"><span class="inset__label">Label</span><b>Value</b></div><div class="inset"><span class="inset__label">Label</span><b>Value</b></div><div class="inset"><span class="inset__label">Label</span><b>Value</b></div></div></div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-rows">
+    <h2 id="s-rows">Item rows in a scrolling card · <code>.panel--scroll</code>, <code>.card-scroll</code>, <code>.item-rows</code></h2>
+    <p>A list that scrolls inside its card and never sets the row's height; it fades at the foot and says how many are below (LAY-2). Each row shows its kind as a kind tile; titles wrap (LAY-6).</p>
+    <div class="panel panel--scroll" style="height: 20rem">
+      <div class="panel__head"><h2>List title</h2></div>
+      <ul class="item-rows card-scroll" tabindex="0" role="region" aria-label="List title, scrolls">
+        <li class="item-rows__group">Group · 2</li>
+        <li class="item-row" aria-current="true"><span class="kind-tile" role="img" aria-label="Laboratory result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /> </svg></span><span class="item-row__title">A title long enough to wrap onto a second line</span><span class="item-row__left item-row__left--warning">5 min left</span><span class="meter meter--warning" aria-hidden="true"><span style="width: 83%"></span></span></li>
+        <li class="item-row"><span class="kind-tile kind-tile--3" role="img" aria-label="Medicine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span><span class="item-row__title">A short title</span><span class="item-row__left">3 h left</span><span class="meter" aria-hidden="true"><span style="width: 10%"></span></span></li>
+        <li class="item-rows__group">Group · 2</li>
+        <li class="item-row"><span class="kind-tile kind-tile--2" role="img" aria-label="Wound care"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 10.01h.01" /> <path d="M10 14.01h.01" /> <path d="M14 10.01h.01" /> <path d="M14 14.01h.01" /> <path d="M18 6v11.5" /> <path d="M6 6v12" /> <rect x="2" y="6" width="20" height="12" rx="2" /> </svg></span><span class="item-row__title">A short title</span><span class="item-row__left">1 h left</span><span class="meter" aria-hidden="true"><span style="width: 50%"></span></span></li>
+        <li class="item-row"><span class="kind-tile kind-tile--4" role="img" aria-label="Bed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M2 4v16" /> <path d="M2 8h18a2 2 0 0 1 2 2v10" /> <path d="M2 17h20" /> <path d="M6 8v9" /> </svg></span><span class="item-row__title">A short title</span><span class="item-row__left">7 h left</span><span class="meter" aria-hidden="true"><span style="width: 13%"></span></span></li>
+      </ul>
+      <span class="card-more">4 items · 1 more below</span>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-cal">
+    <h2 id="s-cal">Resource calendar · <code>.cal</code></h2>
+    <p>A day of slots for several resources (CMP-48). Each slot says its state in a word with an icon: booked, hold, urgent fit-in, blocked, free. The grid scrolls inside its card with the heads and times held; set <code>--cal-cols</code> to the number of resources.</p>
+    <div class="panel wide">
+      <div class="cal-scroll" tabindex="0" role="region" aria-label="Calendar, scrolls">
+        <div class="cal" style="--cal-cols: 3">
+          <div class="cal__corner">Time</div>
+          <div class="cal__head"><div class="who"><span class="kind-tile" role="img" aria-label="Doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,12.25A3.75,3.75,0,1,1,15.75,8.5,3.75,3.75,0,0,1,12,12.25Zm0-6A2.25,2.25,0,1,0,14.25,8.5,2.25,2.25,0,0,0,12,6.25Z"/><path d="M19,19.25a.76.76,0,0,1-.75-.75c0-1.95-1.06-3.25-6.25-3.25s-6.25,1.3-6.25,3.25a.75.75,0,0,1-1.5,0c0-4.75,5.43-4.75,7.75-4.75s7.75,0,7.75,4.75A.76.76,0,0,1,19,19.25Z"/></g></svg></span><span><b>Resource one</b><small>Kind</small></span></div><span class="meter" aria-hidden="true"><span style="width: 50%"></span></span><small>4 of 8 booked</small></div>
+          <div class="cal__head"><div class="who"><span class="kind-tile kind-tile--4" role="img" aria-label="Room"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </svg></span><span><b>Resource two</b><small>Kind</small></span></div><span class="meter" aria-hidden="true"><span style="width: 25%"></span></span><small>2 of 8 booked</small></div>
+          <div class="cal__head"><div class="who"><span class="kind-tile kind-tile--3" role="img" aria-label="Device"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M19,16.75H5A1.76,1.76,0,0,1,3.25,15V5A1.76,1.76,0,0,1,5,3.25H19A1.76,1.76,0,0,1,20.75,5V15A1.76,1.76,0,0,1,19,16.75ZM5,4.75A.25.25,0,0,0,4.75,5V15a.25.25,0,0,0,.25.25H19a.25.25,0,0,0,.25-.25V5A.25.25,0,0,0,19,4.75Z"/><path d="M15,20.75H12a.76.76,0,0,1-.75-.75V16a.75.75,0,0,1,1.5,0v3.25H15a.75.75,0,0,1,0,1.5Z"/><path d="M12,20.75H9a.75.75,0,0,1,0-1.5h3a.75.75,0,0,1,0,1.5Z"/></g></svg></span><span><b>Resource three</b><small>Kind</small></span></div><span class="meter" aria-hidden="true"><span style="width: 75%"></span></span><small>6 of 8 booked</small></div>
+          <div class="cal__time">08:00</div>
+          <div class="cal__slot cal__slot--booked"><b>Example patient E</b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M10.5,15.25A.74.74,0,0,1,10,15L7,12A.75.75,0,0,1,8,11l2.47,2.47L19,5A.75.75,0,0,1,20,6l-9,9A.74.74,0,0,1,10.5,15.25Z"/><path d="M12,21a9,9,0,0,1-7.87-4.66,8.67,8.67,0,0,1-1.07-3.41A9,9,0,0,1,7.66,4.12a8.67,8.67,0,0,1,3.41-1.07,8.86,8.86,0,0,1,3.55.34.75.75,0,1,1-.43,1.43,7.62,7.62,0,0,0-3-.28,7.43,7.43,0,0,0-2.84.89,7.5,7.5,0,0,0-2.2,1.84,7.42,7.42,0,0,0-1.64,5.51,7.43,7.43,0,0,0,.89,2.84,7.5,7.5,0,0,0,1.84,2.2,7.42,7.42,0,0,0,5.51,1.64,7.43,7.43,0,0,0,2.84-.89,7.5,7.5,0,0,0,2.2-1.84,7.42,7.42,0,0,0,1.64-5.51A.75.75,0,1,1,21,11.07a9,9,0,0,1-4.61,8.81A8.67,8.67,0,0,1,12.93,21C12.62,21,12.3,21,12,21Z"/></g></svg> Booked</small></div>
+          <div class="cal__slot cal__slot--hold"><b>Example patient F</b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,21a9,9,0,1,1,9-9A9,9,0,0,1,12,21ZM12,4.5A7.5,7.5,0,1,0,19.5,12,7.5,7.5,0,0,0,12,4.5Z"/><path d="M15,12.75H12a.76.76,0,0,1-.75-.75V7a.75.75,0,0,1,1.5,0v4.25H15a.75.75,0,0,1,0,1.5Z"/></g></svg> Hold, 6 min left</small></div>
+          <div class="cal__slot cal__slot--urgent"><b>Example patient G</b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><g data-name="&lt;Path&gt;"><path d="M20,18.75H4a.76.76,0,0,1-.65-.37.77.77,0,0,1,0-.75l8-14a.78.78,0,0,1,1.3,0l8,14a.77.77,0,0,1,0,.75A.76.76,0,0,1,20,18.75ZM5.29,17.25H18.71L12,5.51Z"/></g><path d="M12,13.25a.76.76,0,0,1-.75-.75V9a.75.75,0,0,1,1.5,0v3.5A.76.76,0,0,1,12,13.25Z"/><path d="M12,16.25a.76.76,0,0,1-.75-.75V15a.75.75,0,0,1,1.5,0v.5A.76.76,0,0,1,12,16.25Z"/></g></svg> Urgent fit-in</small></div>
+          <div class="cal__time">08:30</div>
+          <button type="button" class="cal__slot cal__slot--free"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12.75,11.25V5a.75.75,0,0,0-1.5,0v6.25H5a.75.75,0,0,0,0,1.5h6.25V19a.76.76,0,0,0,.75.75.75.75,0,0,0,.75-.75V12.75H19a.75.75,0,0,0,.75-.75.76.76,0,0,0-.75-.75Z"/></g></svg> Free</button>
+          <div class="cal__slot cal__slot--blocked"><b>Cleaning</b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M17,10.25h-.25V8a4.75,4.75,0,0,0-9.5,0v2.25H7A2.75,2.75,0,0,0,4.25,13v5A2.75,2.75,0,0,0,7,20.75H17A2.75,2.75,0,0,0,19.75,18V13A2.75,2.75,0,0,0,17,10.25ZM8.75,8a3.25,3.25,0,0,1,6.5,0v2.25H8.75Zm9.5,10A1.25,1.25,0,0,1,17,19.25H7A1.25,1.25,0,0,1,5.75,18V13A1.25,1.25,0,0,1,7,11.75H17A1.25,1.25,0,0,1,18.25,13Z"/></g></svg> Blocked</small></div>
+          <div class="cal__slot cal__slot--chosen"><b>Example patient H</b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12.75,11.25V5a.75.75,0,0,0-1.5,0v6.25H5a.75.75,0,0,0,0,1.5h6.25V19a.76.76,0,0,0,.75.75.75.75,0,0,0,.75-.75V12.75H19a.75.75,0,0,0,.75-.75.76.76,0,0,0-.75-.75Z"/></g></svg> New booking</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-doc">
+    <h2 id="s-doc">Document view · <code>.doc-view</code></h2>
+    <p>Text that must be shown word for word (a consent, a legal notice), in full, scrolling inside its card at reading width (LAY-6). Never shortened into a summary.</p>
+    <div class="panel wide">
+      <div class="doc-view" tabindex="0" role="region" aria-label="Text of the document, scrolls">
+        <h3>Section one</h3><p>The exact words of the first section of the document, as the person signing reads them. They are shown in full and never summarised, because what is signed must be what was read.</p>
+        <h3>Section two</h3><p>The exact words of the second section. The view scrolls inside the card when the text is longer than it, and it can be scrolled from the keyboard.</p>
+        <h3>Section three</h3><p>The exact words of the third section.</p>
+      </div>
+      <span class="card-more">3 sections · read to the end before signing</span>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="s-chip">
+    <h2 id="s-chip">Info chip · <code>.info-chip</code></h2>
+    <p>A short note in a card's head; on a card only, never on the page background (FND-3).</p>
+    <div class="panel"><span class="info-chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,16.75a.76.76,0,0,1-.75-.75V11a.75.75,0,0,1,1.5,0v5A.76.76,0,0,1,12,16.75Z"/><path d="M12,9.25a.76.76,0,0,1-.75-.75V8a.75.75,0,0,1,1.5,0v.5A.76.76,0,0,1,12,9.25Z"/><path d="M12,21a9,9,0,1,1,9-9A9,9,0,0,1,12,21ZM12,4.5A7.5,7.5,0,1,0,19.5,12,7.5,7.5,0,0,0,12,4.5Z"/></g></svg>A short note</span></div>
+  </section>
+</main>
+</body>
+</html>

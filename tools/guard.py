@@ -10,7 +10,7 @@ This file lives in the design-baseline directory's tools/ folder. Run it against
 
 Exit code 0 = PASS, 1 = at least one error. Run it before you hand work back (SCP-9).
 
-The rules live in ../policy/ (UI-1 to UI-7). Every message starts with the clause it checks, for example [THM-3];
+The rules live in ../policy/ (UI-1 to UI-8). Every message starts with the clause it checks, for example [THM-3];
 messages about web set-up that no clause covers start with [web].
 
 The design system is a baseline, not a cage: the products can be web or native apps and may extend it. So the guard stays
@@ -43,7 +43,7 @@ in the "ballpark": it reports differences and likely mistakes and only fails on 
     6. Text and background token pairs meet 4.5:1 contrast (WCAG AA), in the light theme and, when tokens-dark.css
        is in the project, in the dark theme (FND-15). Pages load tokens-dark.css right after tokens.css (warning).
        Where --surface-glass and the --bg-aurora-* stops are defined, the pairs that sit on --surface are checked again on
-       the glass composited over each gradient stop (FND-20), in both themes. Where the glass navigation is defined
+       the glass composited over each gradient stop and colour patch (FND-20), in both themes. Where the glass navigation is defined
        (--nav-glass-*), its white text is checked on it over each gradient stop and over white, at both ends of the navy;
        a brand colour or tint closer than CIEDE2000 7.9 to the information blue or its tints is noted (FND-3);
        an information tint closer than 7.9 to the page background or an aurora stop is noted (FND-3);
@@ -405,7 +405,7 @@ def contrast(a, b):
 # the light theme. A project copy from before those tokens existed falls back to --white (FALLBACK below).
 PAIRS = [("--pressed-fg", "--pressed-bg"), ("--ink-900", "--surface"), ("--ink-700", "--surface"), ("--ink-600", "--surface"), ("--ink-500", "--surface"), ("--ink-400", "--surface"),
          ("--ink-700", "--bg"), ("--ink-600", "--bg"), ("--ink-400", "--bg"),
-         ("--brand-600", "--surface"), ("--on-solid", "--brand-600"), ("--on-solid", "--brand-700"), ("--on-solid", "--action-navy"), ("--on-solid", "--action-navy-hover"), ("--on-solid", "--danger-600"), ("--white", "--nav-bg"), ("--nav-fg-hover", "--nav-bg-active"), ("--nav-toggle-fg", "--nav-toggle-bg"),
+         ("--brand-600", "--surface"), ("--on-solid", "--brand-600"), ("--on-solid", "--brand-700"), ("--on-solid", "--action-navy"), ("--on-solid", "--action-navy-hover"), ("--on-solid", "--danger-600"), ("--white", "--nav-bg"), ("--nav-fg-hover", "--nav-bg-active"),
          ("--success-700", "--success-50"), ("--success-600", "--surface"), ("--info-600", "--surface"), ("--info-600", "--info-50"), ("--info-600", "--info-100"),
          ("--danger-700", "--surface"), ("--danger-700", "--danger-50"), ("--field-error-fg", "--surface"), ("--warning-700", "--surface"), ("--warning-700", "--warning-50")]
 FALLBACK = {"--surface": "--white", "--on-solid": "--white"}
@@ -446,18 +446,23 @@ STATUS_APART = (("--brand-500", "--info-600"), ("--action-navy", "--info-600"), 
 # FND-3: an information tint sits only on a card or other surface, never straight on the page background or the aurora.
 # Each tint is compared with the page background and the three aurora stops, in light and dark; this is what would have
 # caught the dark --info-100 at 1.9 from the bottom-right aurora stop (PR 217 review, 16 Nov 2026).
-BACKGROUND_APART = tuple((bg, info) for bg in ("--bg", "--bg-aurora-1", "--bg-aurora-2", "--bg-aurora-3")
+BACKGROUND_APART = tuple((bg, info) for bg in ("--bg", "--bg-aurora-1", "--bg-aurora-2", "--bg-aurora-3", "--bg-aurora-patch-1", "--bg-aurora-patch-2")
                          for info in ("--info-50", "--info-100"))
 # The baseline's own close pairs, known and accepted by the policy owner on 16 Nov 2026 (FND-3), with their distances.
 # They stay notes; a pair is "accepted" only while both values are exactly these, so a product's own values are noted plainly.
 ACCEPTED_CLOSE = {
     ("--brand-100", "#d6e5f5", "--info-50", "#c3ebfe"): 7.3,
-    ("--bg-aurora-1", "#d6e5f5", "--info-50", "#c3ebfe"): 7.3,
-    ("--bg-aurora-2", "#d5ebf3", "--info-50", "#c3ebfe"): 5.3,
-    ("--bg-aurora-2", "#d5ebf3", "--info-100", "#b4e7fe"): 7.6,
     ("--bg-aurora-2", "#0e3049", "--info-50", "#012c3c"): 6.0,
     ("--bg-aurora-3", "#123c48", "--info-50", "#012c3c"): 5.8,
     ("--bg-aurora-3", "#123c48", "--info-100", "#043a4a"): 1.9,
+    # UI-2 v8: the dark patches equal the dark end stops, so the same accepted pairs. The light aurora of v8 is close to the
+    # information tints in four pairs; the policy owner accepted them on 17 Nov 2026 (an information tint sits only on a card).
+    ("--bg-aurora-1", "#c2daf3", "--info-50", "#c3ebfe"): 6.9,
+    ("--bg-aurora-1", "#c2daf3", "--info-100", "#b4e7fe"): 7.8,
+    ("--bg-aurora-2", "#d2eaf0", "--info-50", "#c3ebfe"): 5.4,
+    ("--bg-aurora-2", "#d2eaf0", "--info-100", "#b4e7fe"): 7.5,
+    ("--bg-aurora-patch-2", "#123c48", "--info-50", "#012c3c"): 5.8,
+    ("--bg-aurora-patch-2", "#123c48", "--info-100", "#043a4a"): 1.9,
 }
 
 
@@ -495,11 +500,11 @@ def check_status_apart(get, where):
                 if d < 7.9:
                     known = (other, a.lower(), status, b.lower()) in ACCEPTED_CLOSE
                     note(f"[FND-3] {other} ({a}), {what}, is close to the status colour {status} ({b}), CIEDE2000 {d:.1f}{where} (FND-17 asks 7.9 of chart colours): "
-                         f"{rule}" + ("; known and accepted by the policy owner on 16 Nov 2026" if known else ""))
+                         f"{rule}" + ("; known and accepted by the policy owner (16 and 17 Nov 2026)" if known else ""))
 
 
 GLASS = re.compile(r"rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*[/,]\s*([\d.]+)(%?)\s*\)")
-AURORA = ("--bg-aurora-1", "--bg-aurora-2", "--bg-aurora-3")
+AURORA = ("--bg-aurora-1", "--bg-aurora-2", "--bg-aurora-3", "--bg-aurora-patch-1", "--bg-aurora-patch-2")   # the stops and the colour patches (UI-2 v8)
 
 
 def check_glass(defs, get, where):
@@ -667,8 +672,8 @@ def check_ballpark(web):
         warn(f"[FND-1] colour {hexv} is not in the design palette ({hint}) at {', '.join(where[:3])}{more}")
 
 
-CLAUSE = re.compile(r"\b(SCP|FND|ACC|CMP|THM|CNT|UX)-(\d+)\b")
-RANGE = re.compile(r"\b(SCP|FND|ACC|CMP|THM|CNT|UX)-(\d+)\s+(?:to|–|-)\s+(?:\1-)?(\d+)\b")
+CLAUSE = re.compile(r"\b(SCP|FND|ACC|CMP|THM|CNT|UX|LAY)-(\d+)\b")
+RANGE = re.compile(r"\b(SCP|FND|ACC|CMP|THM|CNT|UX|LAY)-(\d+)\s+(?:to|–|-)\s+(?:\1-)?(\d+)\b")
 
 
 def policy_index():

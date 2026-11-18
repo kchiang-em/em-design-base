@@ -19,7 +19,7 @@ Product: <name> · Platform: <web | iOS | Android | desktop> · Last updated: <Y
 
 ## Pinned versions
 
-Checked against: UI-1 v4, UI-2 v7, UI-3 v3, UI-4 v6, UI-5 v3, UI-6 v1, UI-7 v2.
+Checked against: UI-1 v6, UI-2 v9, UI-3 v3, UI-4 v7, UI-5 v3, UI-6 v2, UI-7 v4, UI-8 v3.
 Baseline files: tokens.css and components.css from the design baseline of <YYYY-MM-DD>.
 
 ## Screens
@@ -46,7 +46,7 @@ Baseline files: tokens.css and components.css from the design baseline of <YYYY-
 - **List every clause that applies** (SCP-9): a clause applies when the element contains what it governs. Leave out clauses that plainly do not apply. Where a reader would expect a clause to apply and it does not, keep its row with the status `not applicable`, the reason and the approver (EE-53 CF-3).
 - **Cite clause IDs only**, never pasted policy text. A range ("ACC-1 to ACC-9") is fine when every clause in it applies.
 - **How met:** write it only where a reviewer could not tell from the clause alone: the token or class used, the platform control chosen, the decision taken where a clause leaves a choice.
-- **Evidence:** what was run or looked at: the guard, the browser check (widths, navigation collapsed and expanded), the visual review (SCP-15: the widths and states looked at), a keyboard or screen-reader test, a usability test (UX-12), the independent review (UX-14). For a clause whose evidence type is *test*, name the test or method, its result and the date (SCP-16); "checked" alone leaves the row unverified, and the guard warns. The next section says what to run. Describe the evidence in words; never store screenshots in the repository or link to images in it (SCP-15).
+- **Evidence:** what was run or looked at: the guard, the browser check (widths), the visual review (SCP-15: the widths and states looked at), a keyboard or screen-reader test, a usability test (UX-12), the independent review (UX-14). For a clause whose evidence type is *test*, name the test or method, its result and the date (SCP-16); "checked" alone leaves the row unverified, and the guard warns. The next section says what to run. Describe the evidence in words; never store screenshots in the repository or link to images in it (SCP-15).
 - **Status:** the four of EE-53 CF-3: `met` (only when its evidence was checked), `not applicable` (with a reason and an approver), `deviating` (with a dated exception under EE-53 CF-5: the clause, the reason, an owner, an expiry date and the policy owner's approval) or `unverified`. The time limits and the merge gate are those of EE-53 CF-4, CF-6 and CF-7.
 - **When a policy version rises:** mark the rows that cite its clauses `unverified`, check them again within the time EE-53 CF-4 allows, then raise the pinned version.
 
@@ -56,7 +56,16 @@ A starting point for each kind of element, not the limit: read the policies for 
 
 | Element | Clauses |
 |---|---|
-| Every screen | SCP-3, FND-7, FND-14, FND-16, FND-18, FND-19, CMP-12, ACC-6, ACC-8, ACC-11, UX-1, UX-3, CNT-4 |
+| Every screen | SCP-3, FND-7, FND-14, FND-16, FND-18, FND-19, CMP-12, ACC-6, ACC-8, ACC-11, UX-1, UX-3, CNT-4, LAY-1, LAY-2, LAY-4 to LAY-8, LAY-10 to LAY-14 (the screen's safety trace, empty or not; run `composition` with `safety`) |
+| A screen that shows figures about its subject | LAY-3, CMP-26, UX-5 |
+| A screen whose job is one task (sign, confirm, verify, fill in a form) | LAY-9 instead of LAY-3 and the floor of LAY-7; run `composition` with `taskScreen: true` |
+| A task that acts on a patient | LAY-15, UX-4; run `composition` with `taskScreen: true` and `aboutPatient: true`, at the tablet and phone widths too |
+| A screen that shows clinical narrative as the record itself | LAY-16 |
+| An overview of equal panels (dashboard panels, a command page) | LAY-4 (its overview rule), CMP-30, CMP-33, CMP-38, CMP-41; run `composition` with `overview: true` |
+| A screen where someone acts for another person | UX-16 |
+| A patient-facing screen | UX-13 first, then UI-8 as its "How to read" says; run `composition` with `patientFacing: true` |
+| A resource calendar | CMP-48, LAY-2, ACC-7 |
+| A visual of a clinical value | LAY-5 (its clinical rule), UX-11, FND-17 |
 | A screen with a key task | UX-2 (and the task's row in the task register), UX-6, UX-9, UX-12, UX-14 |
 | A product with key tasks in use | UX-15 |
 | A screen that loads data | CMP-18, UX-9 |
@@ -105,6 +114,9 @@ Each row names a ready-made check, or the manual method, for a clause whose evid
 | FND-7, FND-12, FND-18, ACC-9 | `measure` at every width in `WIDTHS` | A tappable area extended beyond the element's box, confirmed by hand |
 | ACC-11 | `a11y` (axe-core) | Keyboard-only pass and screen-reader pass: axe finds only part of WCAG |
 | SCP-12 | `watchErrors`, `errorsResult` | — |
+| ACC-10 (menus above the page) | `popupsOnTop` at every width: each menu or list opened, every item on top | A menu opened by hover or long press |
+| CMP-22, FND-16, UX-13 (the shell) | `measure` at every width: one account control in view, every tab label within its tab on one line, a help contact the page carries in view | Whether the shell is copied as it is (LAY-12): the visual review |
+| LAY-1, LAY-2, LAY-4 to LAY-8, LAY-11 (a), (e), (f), (h), (j), (n), (o) | `composition` at 1440 × 900: cards and no content outside them, the 24 gap across and down, rows and stacks lined up, the main card, a visual in every card and a data visual for every figure (on every card and tab), description-list rows, running text and cut-off text per card, the floor and ceiling (warnings), the content fill (warning) and the empty patch, letter tiles. Each clause's *Checked* line says what it does not measure | Whether each visual suits its data (LAY-5) and the task-screen judgement (LAY-9): the visual review (SCP-15) |
 
 A check that fails is fixed in the screen, never in the check (SCP-10). Other clauses of evidence type *test* use the browser check (SCP-12) or a keyboard or screen-reader pass, named in the record.
 

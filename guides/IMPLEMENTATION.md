@@ -6,11 +6,13 @@ This guide explains **how** to implement the UI policies in `../policy/` on web 
 
 | Folder | What it holds |
 |---|---|
-| `../policy/` | the rules (UI-1 to UI-7), with clause IDs. Read them first. |
+| `../policy/` | the rules (UI-1 to UI-8), with clause IDs. Read them first. |
 | `../tokens/` | `design-tokens.json`, the portable source of every value; `DESIGN-TOKENS.md`, the same as a readable list |
 | `../tools/` | `guard.py` (the conformance checker) and `make_theme.py` (client brand colours). See `../tools/README.md`. |
-| `../web/` | the shared web styles. **Core, for every product:** `tokens.css` and `components.css`. **Optional:** `tokens-dark.css` (the dark theme) and the pattern files `patterns-command-page.css`, `patterns-place-board.css` and `patterns-wall-display.css`, which a product copies only if it uses them. There are no scripts; the markup is in section 7 and the behaviour in section 8 |
-| `../examples/` | five static example pages built only from `../web/`: the command page (CMP-41) for a hospital and for a clinic, a ward board of place cards (CMP-42 to CMP-45), the same ward on a wall display (CMP-46), and a larger ward on a wall display in pages (CMP-47). They show a pattern, not a product screen: do not copy their data or layout as a template (SCP-8) |
+| `../web/` | the shared web styles. **Core, for every product:** `tokens.css` and `components.css`. **Optional:** `tokens-dark.css` (the dark theme) and the pattern files `patterns-command-page.css`, `patterns-place-board.css` and `patterns-wall-display.css`, which a product copies only if it uses them. One script, `shell.js`: the behaviour of the app shell (the navigation of CMP-11 and the theme switch). Other markup is in section 7 and behaviour in section 8 |
+| `../sheet/component-sheet.html` | the parts a page is built from (UI-8), each shown on its own with its classes: stat card with its visual, ring, meter, range bar, spark bars, ladder, timeline, avatar, inset, a list that scrolls inside its card. A catalogue, not a screen: there are no example screens (SCP-8), and a screen is designed from the policies and its own specification (LAY-12) |
+| `../sheet/app-shell.html` | the app shell every screen shares: navigation rail, top bar with breadcrumb and title, the demo-data label, the page's own action (`.page-action`: in the top bar, above the tab bar on phones), the context chip, and the account menu holding the theme switch (`data-theme-toggle`), with `../web/shell.js`. A patient-facing product adds `patient-facing` to `.app-shell` (labelled navigation, larger text, UX-13) and the help chip; acting for another person adds an `.acting-for` band under the top bar (UX-16). Copy it as it is (LAY-12) |
+| `../tools/fixtures/` | test pages for the checks. Not examples and not layouts to copy; they predate UI-8 |
 | `THEMING.md` | the step-by-step procedure for re-colouring a product for a client (implements UI-5) |
 | `CONFORMANCE.md` | the template for the product's conformance record, and the clauses that usually apply to each kind of element (SCP-14) |
 
@@ -39,7 +41,7 @@ Tokens come in three tiers, each built from the one before:
 |---|---|---|
 | Palette | `em-navy-core`, `em-green-core` | the official colours (FND-1). `em-navy-core` is the navy primary, `em-blue` the blue secondary, `em-navy` the heading colour, `em-grey-dark` the body text, `em-slate` the label colour, `em-grey-light` the page colour |
 | Semantic | `brand-600`, `ink-700`, `accent-500`, `space-lg`, `radius-md`, `text-sm`, `shadow-md` | roles: text, brand, status, spacing, radius, type, elevation |
-| Component | `btn-primary-bg-hover`, `field-h`, `dd-option-bg-hover`, `nav-w-expanded` | the values of one control (UI-4) |
+| Component | `btn-primary-bg-hover`, `field-h`, `dd-option-bg-hover`, `nav-w-collapsed` | the values of one control (UI-4) |
 
 - **Naming:** `{component}-{variant?}-{property}-{state?}`, for example `btn-primary-bg-hover`. In CSS they are written `--btn-primary-bg-hover`.
 - **`design-tokens.json`** lists every token with its type (`color`, `dimension`, `shadow`, `fontFamily`, `fontWeight`, `number`, `duration`, `other`), its alias (`{brand-600}`) and its resolved value. Generate constants from it, or copy values from `DESIGN-TOKENS.md`.
@@ -56,7 +58,7 @@ Tokens come in three tiers, each built from the one before:
 | FND-4 filled navy controls | `action-navy`, `action-navy-hover` (the navigation's tone, derived from `nav-glass-*`; the dark theme sets a saturated light blue, `#6FB5F6`, under dark text); used by `btn-primary-bg*`, `pager-current-bg`, `checkbox-bg-checked`, `ld-avatar-bg-selected` and the selected chip, current step and checked choice |
 | FND-12, CMP-11 navigation icons | `nav-icon-size` (20) and `nav-icon-inset` (derived: (item height - icon size) / 2, so the icon is centred in the 44 square). `.nav-item > svg` sizes every navigation icon, so the `width` and `height` in the markup do not matter |
 | ACC-5, CMP-11 navigation focus and selected item | `nav-focus-ring` (white, then a mid blue; the same in both themes), `nav-bg-active` (a lighter blue than the glass navigation in the light theme) and `nav-ring-active` (a thin light edge, kept in every state and both themes) |
-| FND-1 brand greens | `em-green-core`, `em-green-soft`, `em-green`, `em-mint` and `accent-*` (brand uses only: navigation edge and toggle, logo tile, switch on, decorative marks) |
+| FND-1 brand greens | `em-green-core`, `em-green-soft`, `em-green`, `em-mint` and `accent-*` (brand uses only: navigation edge, logo tile, switch on, decorative marks) |
 | FND-2, FND-3 status colours | `danger-*` (red; text `danger-700`), `warning-*` (amber; fills and the triangle `warning-400`, text and outlines `warning-700`), `success-*` (status green; dots and icons `success-600`, text on tint `success-700`), `info-*` (information blue; `info-600` on `info-50`) |
 | ACC-3 pressed | `pressed-*` (from `accent-50`, `accent-700`, `accent-400`) |
 | FND-5 typeface, FND-7 type scale | `font-sans`, `text-*`; weights `weight-medium` (400, Regular), `weight-semibold` and `weight-bold` (both 700, Bold). The names are historical: only 400 and 700 are used. |
@@ -101,7 +103,7 @@ Use PrimeIcons from an official release. Never draw, type or approximate an icon
 - **Native:** import the SVG files from the same release into the platform's asset catalogue as vector assets. Standard system actions may use the platform's own symbols (FND-12).
 - Keep each icon set's licence notice with the icons: PrimeIcons is MIT and Lucide is ISC, and both require their notice in every copy. The baseline's notices are in `THIRD-PARTY-NOTICES.md`; a project that inlines icons copies them into its own notices.
 - Record the PrimeIcons version the project uses (in its dependency file, or a note beside the `icons/` folder), so a later update is deliberate.
-- If PrimeIcons has no suitable icon under any name, follow FND-12: draw one on a 24 grid with a 1.5px stroke (PrimeIcons' own line weight, so it does not look heavier), keep it in the project's `icons/` folder, and tell the user. The examples keep 14 such icons, taken from Lucide 0.460.0 (ISC licence): bed, bell-ring, biohazard, bandage, clock-alert, door-open, footprints, radio, siren, spray-can, stethoscope, unplug, user-check and utensils-crossed. Where PrimeIcons has a near name, the example uses it (octagon-alert is `exclamation-circle`, user-x is `user-minus`, shield-alert is `shield`, sun-moon is `moon`, clipboard-check is `check-square`); a status that depends on its shape (ACC-4) keeps three different shapes: triangle, circle with an exclamation mark, circle with a tick.
+- If PrimeIcons has no suitable icon under any name, follow FND-12: draw one on a 24 grid with a 1.5px stroke (PrimeIcons' own line weight, so it does not look heavier), keep it in the project's `icons/` folder, and tell the user. The baseline keeps 16 such icons, taken from Lucide 0.460.0 (ISC licence): flask-conical (a laboratory result) and pill (a medicine), added for the kind tiles of UI-8, and bed, bell-ring, biohazard, bandage, clock-alert, door-open, footprints, radio, siren, spray-can, stethoscope, unplug, user-check and utensils-crossed. Where PrimeIcons has a near name, the test pages use it (octagon-alert is `exclamation-circle`, user-x is `user-minus`, shield-alert is `shield`, sun-moon is `moon`, clipboard-check is `check-square`); a status that depends on its shape (ACC-4) keeps three different shapes: triangle, circle with an exclamation mark, circle with a tick.
 
 ## 5. Translating to a platform
 
@@ -130,7 +132,7 @@ The anatomy, sizes and behaviour of each component are set by its clause in `../
 | CMP-7 Dropdown | `.dd`, `.dd--field`, `.dd--sm`, `.dd--up` | open, close, focus, arrow keys, Escape |
 | CMP-8 Multi-select | `.ms` | search, multiple picks, clear |
 | CMP-9, CMP-10 Table and pagination | `.table-card`, `.table-head`, `.table-foot`, `.pager` | sliding window of five pages |
-| CMP-11 Navigation | `.app-shell` (`.nav-expanded`; `.nav-auto` for the mouse overlay), `.sidebar` (glass: its light edge is a `::after`, not a border, so it takes no width from the rail), `.nav-item` (its icon is `.nav-item > svg`), `.profile`, `.profile-menu` | device detection with `(hover: hover) and (pointer: fine)` and `(any-pointer: coarse)`; hover and focus open the overlay after `--nav-hover-open-delay`, close after `--nav-hover-close-delay`; Escape closes; the toggle (touch) is remembered; staff menu |
+| CMP-11 Navigation | `.app-shell`, `.sidebar` (a fixed labelled rail on touch screens; an icon rail that opens over the page with `.nav-expanded` on hover with a mouse) (glass: its light edge is a `::after`, not a border, so it takes no width from the rail), `.nav-item` (its icon is `.nav-item > svg`), `.profile`, `.profile-menu` | device detection with `(hover: hover) and (pointer: fine)` and `(any-pointer: coarse)`; hover and focus open the overlay after `--nav-hover-open-delay`, close after `--nav-hover-close-delay`; Escape closes; the toggle (touch) is remembered; staff menu |
 | CMP-12 Page header | `.page-header`, `.section-head` | none |
 | CMP-13 to CMP-15 Status pill, banner, card | `.status-pill`, `.banner`, `.card` | none |
 | CMP-16 Dialog | `.modal-backdrop`, `.modal-card`, `.modal-card--wide` | focus trap; Escape clicks the dialog's `*-cancel` action; initial focus from `data-autofocus` |
@@ -153,7 +155,11 @@ The anatomy, sizes and behaviour of each component are set by its clause in `../
 | CMP-38 Now card | in `patterns-command-page.css`: `.now-card` (`--warning`, `--info`, `--done`), `.now-card__strip`, `.now-card__body`, `.now-card__what`, `.now-card__icon`, `.now-card__text`, `.now-card__clock`, `.now-card__actions`, `.now-card__more` | shows the first open item of the attention list; taking it moves to the next; the clock is read out with its meaning |
 | CMP-39 Unit rows | in `patterns-command-page.css`: `.data-rows` with `--data-cols` set to the columns; `.data-row` (`--head`, `--action`, `--review`, `--ok`, `--nodata`), `.data-row__key`, `.data-row__n`, `.data-row__status`, `.data-row__num`, `.data-row__bar`, `.data-row__go`; `.is-alert`, `.is-missing`; `data-label` on each cell for the phone card; `.status-tag` (`--action`, `--review`, `--ok`); `.filter-chips`, `.filter-chip` | worst first; the row opens the unit; missing data counts as needing review in every total |
 | CMP-40 Measure bars | in `patterns-command-page.css`: `.mix-bar` with `.mix-bar__seg--1` to `--3` and `--rest`; `.limit-bars` (`li.is-met`, `__top`, `__track`, `__fill`, `__mark`, `__rule`); `.gap-bars` (`__track`, `__on`, `__gap`, `__missing`, `__val`); `.legend`, `.legend__swatch` | widths come from the data; the figure is always in text beside the bar |
-| CMP-41 Command page | in `patterns-command-page.css`: `.command-page`, `.summary-cards`, `.command-grid`, `.command-side`, `.command-main`, `.command-pair`, `.jump-btn`; see `../examples/` | the jump button scrolls to its panel and focuses it, without animation when the user asks for reduced motion |
+| CMP-41 Command page | in `patterns-command-page.css`: `.command-page`, `.summary-cards`, `.command-grid`, `.command-side`, `.command-main`, `.command-pair`, `.jump-btn` | the jump button scrolls to its panel and focuses it, without animation when the user asks for reduced motion |
+| LAY-1, LAY-2 Page grid and cards | `.page-grid` with `.span-3` to `.span-12`; `.card-stack` for cards stacked in one column beside a taller card; tabs that switch whole views (CMP-24) sit above the grid and each `.tab-panel` holds its own `.page-grid`; each card a `.panel` with `.panel__head`. A list longer than its row: `.panel--scroll` with the list in `.card-scroll` (`tabindex="0"`, `role="region"` and an `aria-label`, so the keyboard can scroll it; it prints whole) and a `.card-more` line under it; tokens `--page-gap`, `--card-fade` | the gap is the same across and down and under the tabs; cards in a row share one height; rows reflow below 1100 and on phones |
+| LAY-3 Stat card with its visual | `.stat-card.stat-card--visual` with `.stat-card__top`, `.stat-card__row` and one visual below | the figure opens its items (UX-5) |
+| LAY-5 Visual elements | `.ring` (`--lg`, `--warning`; set `--ring-p`), `.meter` (`--warning`), `.stack-bar` with `.stack-key`, `.spark`, `.range-bar` with `__ok`, `__mark`, `__scale`, `.ladder` (`aria-current="step"`, `.is-skipped`; `.ladder--down` in a narrow card), `.timeline` (`.is-done`), `.who` with `.avatar` (`--accent`), `.item-rows` and `.item-row` with a `.meter` (a title that opens the item is a `button.item-row__title`, 44 tall on touch), `.insets` and `.inset`, `.info-chip`, `.doc-view` (text shown word for word, scrolling in its card, LAY-6); tokens `--ring-*`, `--stack-bar-h`, `--spark-*`, `--range-*`, `--ladder-n-size`, `--avatar-size`, `--timeline-dot` | a screen reader reads each value once (LAY-5): a visual whose value is written beside it has `aria-hidden="true"`; a visual that carries something written nowhere else has `role="img"` and an `aria-label` that says it |
+| CMP-48 Resource calendar | `.cal-scroll` (a focusable region) holding `.cal` with `--cal-cols`; `.cal__corner` ("Time"), `.cal__head` (kind tile, name, meter and figure), `.cal__time`, `.cal__slot` (`--booked`, `--hold`, `--urgent`, `--blocked`, `--free` as a button, `--chosen`); tokens `--cal-*` | the heads and time column stay in place while the day scrolls; a free slot starts a booking; on phones one resource at a time |
 | CMP-42 Place card | in `patterns-place-board.css`: `.place-grid`; `.place-card` (`--ok`, `--review`, `--action`, `--pop`), `.place-card__top`, `.place-card__place`, `.place-card__meta`, `.place-card__alerts` (`--warn`, `--crit`), `.place-card__id`, `.place-card__name`, `.place-card__reveal`, `.place-card__scores`, `.place-card__due`, `.place-card__marks`, `.mark`, `.place-card__none`, `.place-card__foot`, `.place-card__tasks` (`.is-late`), `.place-card__fault`, `.place-card__people`, `.who` (`--dr`, `--team`, `--none`); `.legend__item` for the key | the name link opens the occupant; the task count opens the tasks; the reveal button shows one occupant and hides it again; the full name is fetched when it is revealed, not held in the page, and the reveal is recorded (CMP-31) |
 | CMP-31 Mask switch | in `patterns-place-board.css`: `.mask-switch` (a `.secondary-btn` with `aria-pressed` and both eye icons) | shows or hides every occupant on the board; its label says which |
 | CMP-43 Turnover card | in `patterns-place-board.css`: `.place-card--turn`, `.place-card__state`, `.stage-track` (`li.is-done`, `li.is-now`), `.place-card__need`, `.place-card__oos`, `.estimate-tag`, `.mark--strong` | the steps and their limits come from the product |
@@ -163,7 +169,7 @@ The anatomy, sizes and behaviour of each component are set by its clause in `../
 | CMP-47 Wall display pages | in `patterns-wall-display.css`: one `.wall-grid.wall-grid--paged` per page, with `--wall-rows` rows on every page; `.wall-row__name--cont` for a group continued from the page before; `.wall-pager` in the head, `.wall-pager__item` (`.is-current`) per page with `.wall-pager__count` (`--review`) for the places on it that need action or review; `[hidden]` hides the pages out of view and any state the product switches | show the next page every `--wall-page-interval`, at once, with no animation; update the page in view in place without restarting the cycle; keep the head, the attention items and the foot on every page; a product setting may change the interval within the recommended range |
 | FND-20 Aurora and glass | `--bg-gradient`, `--surface-glass`, `--glass-border`, `--glass-blur`; the gradient is applied to `.app-shell` (so it runs behind the navigation too) and the glass to `.card`, `.stat-card`, `.table-card`, `.page-header`, `.top-bar`, `.panel`, `.now-card`, `.filter-bar`; the glass navigation uses `--nav-glass-from`, `--nav-glass-to`, `--nav-glass-alpha`, `--nav-glass-bg`, `--nav-glass-border` on `.sidebar`, with `--nav-bg` as its solid fallback | none: the solid fallback is in `components.css` |
 | CMP-37 Work-item row | `.table-card` with the seven columns of the clause in order: priority; person or thing and reference; current work; assigned to; due or elapsed; status (`.status-pill`); the one action | "Pending my actions" is a `.chip` quick filter (CMP-25) |
-| CMP-35 Breadcrumb | `.breadcrumb` (an `<ol>` in a `<nav aria-label="Breadcrumb">`), with `.breadcrumb__sep` for the decorative separator; tokens `--crumb-*`. Used above the page title in the examples | every part but the last is a link; the last is `aria-current="page"` and not a link; the separator has `aria-hidden`; it never wraps, and below 640 px it keeps the parent and the current page |
+| CMP-35 Breadcrumb | `.breadcrumb` (an `<ol>` in a `<nav aria-label="Breadcrumb">`), with `.breadcrumb__sep` for the decorative separator; tokens `--crumb-*`. Used above the page title | every part but the last is a link; the last is `aria-current="page"` and not a link; the separator has `aria-hidden`; it never wraps, and below 640 px it keeps the parent and the current page |
 | CMP-27, CMP-31, CMP-32, CMP-34, CMP-36, CMP-37 List toolbar, masking, defined terms, long forms, notifications, work queue by stage | not in the web reference: these are design intents, not fixed layouts. Build them from the clause with the existing tokens and classes (`.filters`, `.search-wrap`, `.card`, `.status-pill`, `.banner`, `.stat-card`, `.code-chip`, `.state`) and tell the user what you added (SCP-4) | each clause's *Must* lines: keyboard use of the segmented control (CMP-28), definitions open on click, tap, Enter or Space in the EE-55 pattern (CMP-32), the exact update time (CMP-29), a notification opens the object it is about and is then marked read; a critical event shown as a banner or dialog is also listed in the panel (CMP-36, UX-10), a work-queue item moves to the next stage in place without rebuilding the list (CMP-37, ACC-12) |
 | FND-16 Phones (narrower than 768px) | one `@media (max-width: 767px)` block at the end of `components.css` (and of `app.css` for screens): the sidebar becomes the tab bar, `.profile__tab-label` and `.profile-menu-item--phone` appear, `.modal-card` becomes a bottom sheet; `.load-more`, `.choice`, `.choice-group`, `.sheet-actions` | at phone width (`matchMedia("(max-width: 767px)")`): no hover or toggle sidebar modes; lists show "Load more" instead of the pager; filters open in a Filters sheet |
 
@@ -176,7 +182,7 @@ The anatomy, sizes and behaviour of each component are set by its clause in `../
 
 **Make columns fit.** Add up the minimum column widths, the gaps between them and the row padding: at the narrowest width that shows the table, the total must not exceed the table's width. If it would, hide lower-priority columns at that width (an avatar column, for example) or switch to the phone card layout. A row that runs past its table is an FND-18 error; check every table at all three widths (SCP-12).
 
-**Break on the content width, not the screen width.** On a touch tablet the navigation pinned open with its toggle takes 248 of an 820 screen, leaving about 570 for the content (FND-18, CMP-11), and a screen-width `@media` query never notices. Make the content column a size container and switch layouts on its width: the reference sets `container: content / inline-size` on `.main` and uses `@container content (max-width: 720px)` (the `--content-compact-breakpoint` token) to stack the list-detail panes and wrap the top bar. Grids with a minimum column width use `minmax(min(<min>, 100%), 1fr)` so one column can never be wider than its container. Check every screen with the navigation collapsed and expanded (SCP-12).
+**Break on the content width, not the screen width.** The navigation rail takes 88 of a touch screen and 72 with a mouse, so an 820 tablet leaves about 730 for the content (FND-18, CMP-11), and a screen-width `@media` query never notices. Make the content column a size container and switch layouts on its width: the reference sets `container: content / inline-size` on `.main` and uses `@container content (max-width: 720px)` (the `--content-compact-breakpoint` token) to stack the list-detail panes and wrap the top bar. Grids with a minimum column width use `minmax(min(<min>, 100%), 1fr)` so one column can never be wider than its container. Check every screen with the navigation collapsed and expanded (SCP-12).
 
 ## 7. Web reference: markup catalogue
 
@@ -184,7 +190,7 @@ The reference markup for **web** products, using the classes in `web/components.
 
 ### Page shell and sidebar
 ```html
-<div class="app-shell nav-expanded">            <!-- remove "nav-expanded" for the collapsed rail -->
+<div class="app-shell">            <!-- the rail follows the input (CMP-11); copy sheet/app-shell.html -->
   <aside class="sidebar">
     <div class="sidebar__logo">
       <div class="logo logo--light">
@@ -198,11 +204,6 @@ The reference markup for **web** products, using the classes in `web/components.
       </button>
       <button class="nav-item" title="Tasks" aria-label="Tasks"><svg>…</svg><span class="nav-label">Tasks</span><span class="nav-badge">4</span></button>
     </nav>
-    <div class="sidebar__toggle-row">
-      <button class="nav-item sidebar__toggle" aria-expanded="true" aria-label="Collapse navigation" title="Collapse navigation">
-        <svg>…</svg><span class="nav-label">Collapse menu</span>
-      </button>
-    </div>
     <div class="sidebar__foot">
       <!-- staff menu popup, shown only while open: <div class="profile-menu"> <div class="profile-menu__head">Staff menu</div> <button class="profile-menu-item">…</button> </div> -->
       <button class="profile" aria-haspopup="menu" aria-expanded="false" aria-label="Staff menu: Name, Role">
@@ -328,7 +329,7 @@ Show at most **5 page numbers** in a sliding window (`First` and `Last` jump to 
   <li><span aria-current="page">Command centre</span></li>
 </ol></nav>
 ```
-Put it at the top left, above the page title (or in the top bar). The `command-centre`, `clinic-command-centre` and `ward-board` examples show it. Multi-select with search is used for the Ward, Room or doctor and Bay filters in the same examples, with a small inline script (open, search, pick, clear, Escape, outside click). The same three examples carry the navigation script (CMP-11): the rail opens over the page on hover (about 150 ms) or keyboard focus and closes 300 ms after leaving or on Escape; on a touch screen `.sidebar__toggle` pins it open and the page moves. The toggle (a glass button: light tint, light edge, blur, white text) is shown only for `(any-pointer: coarse)` at 768 px and wider; on phones the navigation is the bottom bar and the script leaves it alone. The page layers (an open dropdown) sit in `.main`, which is isolated, so they stay under the navigation.
+Put it at the top left, above the page title (or in the top bar). Multi-select with search (open, search, pick, clear, Escape, outside click) is wired in the test pages `command-centre`, `clinic-command-centre` and `ward-board` in `../tools/fixtures/`, which the checks run against; read them for the behaviour only, never as a layout (LAY-12). The navigation script (CMP-11) behaves as follows: the rail opens over the page on hover (about 150 ms) or keyboard focus and closes 300 ms after leaving or on Escape; on a touch screen `.sidebar__toggle` pins it open and the page moves. The toggle (a glass button: light tint, light edge, blur, white text) is shown only for `(any-pointer: coarse)` at 768 px and wider; on phones the navigation is the bottom bar and the script leaves it alone. The page layers (an open dropdown) sit in `.main`, which is isolated, so they stay under the navigation.
 
 ### Phones: Load more, Filters sheet (FND-16)
 ```html
@@ -436,12 +437,11 @@ Utilities: `.truncate` (single-line ellipsis), `.sr-only` (visually hidden text 
 
 ## 8. Web behaviour
 
-The markup in section 7 is CSS only; the package ships no script. Implement the behaviour below in the product's own framework. Each item restates no rule: it says how the clause in brackets is usually met on the web. Check it in the browser (SCP-12).
+The markup in section 7 is CSS only. The package ships one script, `../web/shell.js`, for the app shell (the navigation and the theme switch); its markup is `../sheet/app-shell.html`. Implement the behaviour below in the product's own framework. Each item restates no rule: it says how the clause in brackets is usually met on the web. Check it in the browser (SCP-12).
 
 **Navigation (CMP-11).**
-- Decide the mode by the input: with a mouse (`(hover: hover) and (pointer: fine)`), the sidebar rests as an icon rail and opens over the page when the pointer or keyboard focus enters it, after `--nav-hover-open-delay`; it closes after `--nav-hover-close-delay` once both have left, and on Escape. The content does not move.
-- On a touch screen (`(any-pointer: coarse)`), a toggle button opens and closes the sidebar, which pushes the content over. Remember the choice (for example in `localStorage`); layouts then follow the narrower content width (FND-18).
-- At phone width the sidebar becomes the bottom tab bar (FND-16), with no hover or toggle mode.
+- By the input: on any touch screen from 768 (`(any-pointer: coarse)`), the fixed labelled rail, each icon with its label under it, nothing that opens. With a mouse only, the icon rail opens over the page as the panel on hover or keyboard focus and closes on leave or Escape; `shell.js` does this with `nav-expanded`.
+- At phone width the sidebar becomes the bottom tab bar (FND-16).
 - The active item has `aria-current="page"`, and keeps its thin light edge when focused or pressed.
 - The navigation may be glass (FND-20): put the aurora on `.app-shell` (as `components.css` does) so it shows through; there is no markup to add. Its icons are all `--nav-icon-size`; do not draw a border on `.sidebar`, because a border takes width from the rail and moves the icons off-centre.
 
@@ -482,12 +482,57 @@ The markup in section 7 is CSS only; the package ships no script. Implement the 
 
 **Example content.** Section 7 uses invented sample text (patients, sites, roles, templates). Do not copy it into a product (SCP-8).
 
+## 8b. Marks for the browser check (UI-8)
+
+UI-8 says what a screen shows; it names no markup. The browser check (`../flow-kit/`, `composition`) finds what LAY-1 and LAY-14 to LAY-16 speak of by the marks below. A mark is an aid to the check: it changes nothing a user sees, and a screen that carries the marks is not thereby right (the visual review reads the rest, SCP-15).
+
+| Mark | On what | Value | Clause |
+|---|---|---|---|
+| `data-lp-safety` | A safety element, or one entry of it in a list that scrolls | The identifier of the safety rule it shows, as the screen's safety trace gives it; several rules with a space between | LAY-14 (b) |
+| `data-lp-notice` | A notice: a link or button, or the element that holds one | The identifier of the safety rule it leads to | LAY-14 (c), (g) |
+| `data-patient-banner` | The patient banner | None | LAY-1, LAY-14 (j) |
+| `data-identity` | The block in the task's card that says who the task is for | None | LAY-15 (a) |
+| `data-identifier` | Each identifier inside that block (two are asked, UX-4) | None | LAY-15 (a) |
+| `data-narrative` | Clinical narrative shown as the record itself | None | LAY-16 (a) |
+| `.banner` | A banner (CMP-14, section 7) | | LAY-1 |
+| `.card-scroll`, `.card-more` | A list that scrolls in its card, and its count line (section 7) | | LAY-14 (g) |
+
+- The same marks, with the same values, are used by the layout plan check of the work-screen pattern. A product marks a screen once.
+- The check is given the rule identifiers of the trace: `composition(page, { safety: ['<rule>', ...] })`, or `safety: []` for a screen whose trace is empty. A call without `safety` fails LAY-14 (a).
+- `safetyContent(page, { safety })` runs LAY-14 alone and `taskIdentity(page)` runs LAY-15 (a) alone, for the tablet and phone widths.
+
+Each acceptance example of UI-8 that the check measures has a self-test that plants the defect and sees the check fail (SCP-13), in `../flow-kit/selftest/kit.test.mjs`:
+
+| Example | Self-test (variant or defect of the test page) |
+|---|---|
+| LAY-1-AC-01 | `banner` |
+| LAY-1-AC-02 | `banner-table`, `status-text` |
+| LAY-14-AC-01 | `banner`, `notice`; `safetyContent` at a tablet size |
+| LAY-14-AC-02 | `safety-undeclared` |
+| LAY-14-AC-03 | `safety-missing` |
+| LAY-14-AC-04 | `safety-untraced` |
+| LAY-14-AC-05 | `safety-below-fold`, `notice-dead` |
+| LAY-14-AC-06 | `safety-tab-notice`, `safety-tab-only` |
+| LAY-14-AC-07 | `safety-rows` |
+| LAY-14-AC-08 | `safety-cut` |
+| LAY-14-AC-09 | `safety-no-words` |
+| LAY-14-AC-10 | `list-counted` |
+| LAY-14-AC-11 | `list-unsorted`, `list-uncounted` |
+| LAY-14-AC-14 | `safety-dismiss` |
+| LAY-15-AC-01 | `task-identity` at desktop, tablet and phone |
+| LAY-15-AC-02 | `identity-side`, `identity-under`; `taskIdentity` at a phone size |
+| LAY-15-AC-03 | `identity-one` |
+| LAY-16-AC-01 | `narrative-whole` |
+| LAY-16-AC-02 | `narrative-cut` |
+
+LAY-14-AC-12, 13, 15 and 16, LAY-15-AC-04 and LAY-16-AC-03 and 04 are states and behaviour the check cannot see on one load of a page: the product proves them with its own browser cases (EE-42 TR-8.2) and the visual review reads them. The examples of UX-16 are proved by the product's own browser test, as its *Test* line says.
+
 ## 9. Known limits
 
 - Glass (FND-20) needs a browser that supports `backdrop-filter`; elsewhere, and when the user asks for less transparency, containers are solid. A client theme's gradient and glass are not derived by `make_theme.py`.
 - The component tokens of the optional pattern files stay in `tokens.css`, so a product that does not load a pattern file still carries its few tokens (they cost nothing on screen).
 - The wall display is scaled with the CSS `zoom` property, which current browsers support; check it on the browser of the display device.
 - Wall display pages (CMP-47) change by themselves and the display has no control to stop them (WCAG 2.2.2). The station screen shows the same board without pages, which is the conforming version staff use to stop on a place.
-- The example pages in `../examples/` are static: their filters and actions are not wired (the ward board's masking and theme switch are), and they need the font files of section 4 to show the intended faces.
+- The test pages in `../tools/fixtures/` are static: their filters and actions are not wired (the ward board's masking and theme switch are), and they need the font files of section 4 to show the intended faces.
 - The dark theme (FND-15) covers the baseline's own tokens. A client theme's dark brand shades are not derived by `make_theme.py` yet, and the dark chart colours are not yet measured for colour-blind distinctness.
 - The checker (`../tools/guard.py`) checks colours on every platform and CSS on web. It cannot judge layout, markup or behaviour, so checking the work against the policies (SCP-9) and the browser check (SCP-12) still apply.

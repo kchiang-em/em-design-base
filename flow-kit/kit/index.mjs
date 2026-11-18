@@ -8,6 +8,8 @@ export { OPERATORS, seconds as klmSeconds } from './klm.mjs';
 export { findRegister, readRegister, checkBudget, parseSteps, parseTarget } from './budget.mjs';
 export { inFirstViewport, onEveryTab, identifiers, toldApart, distinctWithoutColour, backRestores, countOpensItems, draftSurvives, updatesInPlace, snapshot, settle } from './invariants.mjs';
 export { measure, themeParity, watchErrors, errorsResult } from './measured.mjs';
+export { composition, safetyContent, taskIdentity, CARDS, FURNITURE } from './composition.mjs';
+export { popupsOnTop } from './popups.mjs';
 
 /**
  * The widths of the browser check (SCP-12): phone, touch tablet, desktop, plus the narrowest phone FND-18 names (320).
@@ -53,23 +55,25 @@ export async function a11y(page, { label = '', tags = ['wcag2a', 'wcag2aa', 'wca
  */
 export function report(results, { title = 'flow-kit' } = {}) {
   const flat = results.flat();
-  const failed = flat.filter((r) => r.pass === false);
+  const failed = flat.filter((r) => r.pass === false && r.level !== 'should');
+  const warned = flat.filter((r) => r.pass === false && r.level === 'should');   // a Should the check reports: fix or explain (SCP-4)
   const skipped = flat.filter((r) => r.pass === null);
   console.log(`\n${title}`);
   for (const r of flat) {
-    const tag = r.pass === null ? 'SKIP' : r.pass ? 'PASS' : 'FAIL';
+    const tag = r.pass === null ? 'SKIP' : r.pass ? 'PASS' : r.level === 'should' ? 'WARN' : 'FAIL';
     console.log(`${tag}  [${r.clause}] ${r.name}: ${r.detail}`);
   }
   const clauses = [...new Set(flat.map((r) => r.clause))].sort();
-  console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${flat.length - failed.length - skipped.length} passed, ${failed.length} failed, ${skipped.length} skipped. Clauses: ${clauses.join(', ')}`);
+  console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${flat.length - failed.length - warned.length - skipped.length} passed, ${failed.length} failed, ${warned.length} warned, ${skipped.length} skipped. Clauses: ${clauses.join(', ')}`);
   return failed.length;
 }
 
 /** One line of evidence for the conformance record (SCP-14), in words, no images (SCP-15). */
 export function evidenceLine(results, { date = new Date().toISOString().slice(0, 10), widths = WIDTHS } = {}) {
   const flat = results.flat();
-  const failed = flat.filter((r) => r.pass === false).map((r) => r.clause);
+  const failed = flat.filter((r) => r.pass === false && r.level !== 'should').map((r) => r.clause);
+  const warned = flat.filter((r) => r.pass === false && r.level === 'should').map((r) => r.clause);
   const skipped = flat.filter((r) => r.pass === null).map((r) => r.clause);
   const clauses = [...new Set(flat.map((r) => r.clause))].sort().join(', ');
-  return `flow-kit ${date}: ${clauses} at ${widths.map((w) => w.width).join(', ')}; ${failed.length ? `FAIL on ${[...new Set(failed)].join(', ')}` : 'all passed'}${skipped.length ? `; skipped ${[...new Set(skipped)].join(', ')}` : ''}`;
+  return `flow-kit ${date}: ${clauses} at ${widths.map((w) => w.width).join(', ')}; ${failed.length ? `FAIL on ${[...new Set(failed)].join(', ')}` : 'all passed'}${warned.length ? `; warnings on ${[...new Set(warned)].join(', ')}` : ''}${skipped.length ? `; skipped ${[...new Set(skipped)].join(', ')}` : ''}`;
 }

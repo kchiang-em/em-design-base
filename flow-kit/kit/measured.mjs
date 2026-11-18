@@ -117,6 +117,26 @@ export async function measure(page, { touch, label = '' } = {}) {
       const dx = s.left + s.width / 2 - (r.left + r.width / 2), dy = s.top + s.height / 2 - (r.top + r.height / 2);
       if (Math.abs(dx) > 1 || Math.abs(dy) > 1) out.iconOff.push(`${desc(el)} (${Math.round(dx * 10) / 10}px across, ${Math.round(dy * 10) / 10}px down)`);
     }
+    // the same for an icon in a tile that is not a control: a kind tile, an avatar, a stat card's icon tile (FND-12, LAY-5)
+    for (const el of document.body.querySelectorAll('.kind-tile, [class*="kind-tile--"], .avatar, .stat-card__icon, .profile__avatar, [data-icon-tile]')) {
+      if (!shown(el)) continue;
+      const kids = [...el.children].filter(shown);
+      if (kids.length !== 1 || kids[0].tagName !== 'svg' || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const r = el.getBoundingClientRect(), s = kids[0].getBoundingClientRect();
+      const dx = s.left + s.width / 2 - (r.left + r.width / 2), dy = s.top + s.height / 2 - (r.top + r.height / 2);
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) out.iconOff.push(`${desc(el)} tile (${Math.round(dx * 10) / 10}px across, ${Math.round(dy * 10) / 10}px down)`);
+    }
+    // the shell (CMP-22, FND-16, UX-13): one account control in view, every tab label within its tab, and a help contact the
+    // page carries is in view at every width
+    out.shell = !!document.querySelector('.app-shell');
+    out.accounts = [...document.querySelectorAll('.top-bar__account .account-btn, .sidebar .profile, [data-account]')].filter(shown).length;
+    out.tabCut = [...document.querySelectorAll('.sidebar .nav-label, .sidebar .profile__tab-label')].filter((l) => {
+      if (!shown(l)) return false;
+      const r = l.getBoundingClientRect(), tab = l.closest('.nav-item, .profile')?.getBoundingClientRect(), lh = parseFloat(getComputedStyle(l).lineHeight) || parseFloat(getComputedStyle(l).fontSize) * 1.3;
+      return l.scrollWidth > l.clientWidth + 1 || (tab && (r.right > tab.right + 1 || r.left < tab.left - 1)) || r.height > lh * 1.6;   // cut, running past its tab, or broken onto a second line
+    }).map((l) => l.textContent.trim());
+    const help = document.querySelector('.help-chip');
+    out.helpHidden = !!help && !shown(help);
     return out;
   }, { touch, TARGETS });
   const at = label ? ` at ${label}` : '';
@@ -127,8 +147,11 @@ export async function measure(page, { touch, label = '' } = {}) {
     { clause: 'FND-7', name: `no text under 13${at}`, pass: !m.smallText.length, detail: m.smallText.length ? list(m.smallText) : 'all text 13 or larger' },
     { clause: 'ACC-9', name: `target size (${touch ? 'touch 44' : 'mouse 24'})${at}`, pass: !m.smallTargets.length && !m.overlaps.length,
       detail: m.smallTargets.length || m.overlaps.length ? `${m.smallTargets.length ? `too small: ${list(m.smallTargets)}` : ''}${m.overlaps.length ? ` overlapping: ${list(m.overlaps)}` : ''}`.trim() : 'every target large enough, none overlapping' },
-    { clause: 'FND-12', name: `icons centred in their controls${at}`, pass: !m.iconOff.length,
-      detail: m.iconOff.length ? `off-centre: ${list(m.iconOff)}` : 'every icon-only control has its icon centred' },
+    { clause: 'CMP-22', name: `one account control in view${at}`, pass: !m.shell || m.accounts === 1, detail: !m.shell ? 'no app shell on this page' : m.accounts === 1 ? 'one' : `${m.accounts} account controls in view` },
+    { clause: 'FND-16', name: `navigation labels fit their tabs${at}`, pass: !m.tabCut.length, detail: m.tabCut.length ? `cut: ${list(m.tabCut)}` : 'every label fits' },
+    { clause: 'UX-13', name: `the help contact is in view${at}`, pass: !m.helpHidden, detail: m.helpHidden ? 'the page carries a help contact that is hidden at this width' : 'in view, or the page has none' },
+    { clause: 'FND-12', name: `icons centred in their controls and tiles${at}`, pass: !m.iconOff.length,
+      detail: m.iconOff.length ? `off-centre: ${list(m.iconOff)}` : 'every icon-only control and icon tile has its icon centred' },
   ];
 }
 

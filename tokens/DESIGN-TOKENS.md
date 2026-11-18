@@ -52,7 +52,7 @@
 | `--border` | `#dcdfe3` |  |
 | `--border-strong` | `#c7ccd2` |  |
 | `--ink-300` | `#b4bdc6` |  |
-| `--ink-400` | `#616f7b` |  |
+| `--ink-400` | `#5d6a76` <br><sub>darkened slightly in UI-2 v8 to keep 4.5:1 on the 65% glass over the aurora</sub> |  |
 | `--ink-500` | `#5a6c7d` |  |
 | `--ink-600` | `var(--em-slate)` | `#4c6173` |
 | `--ink-700` | `var(--em-grey-dark)` | `#3a3a3c` |
@@ -99,7 +99,7 @@
 |---|---|---|
 | `--success-50` | `#f0fdf4` |  |
 | `--success-500` | `#16a34a` <br><sub>fills only (3.3:1 on white)</sub> |  |
-| `--success-600` | `#15803d` <br><sub>dots and icons; text on white (5.0:1)</sub> |  |
+| `--success-600` | `#147839` <br><sub>dots and icons; text on white (5.6:1); darkened slightly in UI-2 v8 to keep 4.5:1 on the glass</sub> |  |
 | `--success-700` | `#166534` <br><sub>text on the success tint</sub> |  |
 
 ### Status: information. Its own vivid azure, of the brand blue's family, with sky-blue tints; the main colour is apart from the brand blues and the tints from the brand tints of the same theme, for the measured pairs only (FND-2); a tint sits only on a surface, never on the page background or aurora (FND-3); the icon and words carry the meaning (ACC-7). Fixed so a client theme does not move it.
@@ -114,7 +114,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--border-control` | `#808c98` |  |
+| `--border-control` | `#7a8693` <br><sub>darkened slightly in UI-2 v8 to keep 3:1 on the glass</sub> |  |
 
 ### Avatar tints (CMP-19): soft pastel backgrounds behind initials; data colours, not brand colours. Initials stay ink-700 or darker.
 
@@ -132,16 +132,20 @@
 | `--chart-3` | `#256d73` <br><sub>dark teal</sub> |  |
 | `--chart-4` | `#a6678c` <br><sub>plum</sub> |  |
 | `--chart-5` | `#7541aa` <br><sub>purple (replaces the green, which read as the success green)</sub> |  |
-| `--chart-6` | `#5b92a7` <br><sub>teal, darkened to 3.4:1</sub> |  |
+| `--chart-6` | `#568ca1` <br><sub>teal, darkened to 3.7:1 (UI-2 v8, to keep 3:1 on the glass)</sub> |  |
 | `--chart-7` | `#8567cc` <br><sub>violet (4.4:1); mint cannot reach 3:1 without becoming another green</sub> |  |
 | `--chart-other` | `#737373` <br><sub>neutral grey for "Other", totals and reference lines (slate looks like chart-3 to colour-blind readers)</sub> |  |
-| `--bg-aurora-1` | `#d6e5f5` <br><sub>pale navy blue</sub> |  |
-| `--bg-aurora-2` | `#d5ebf3` <br><sub>pale aqua</sub> |  |
-| `--bg-aurora-3` | `#d8f3ec` <br><sub>pale mint</sub> |  |
-| `--bg-gradient` | `linear-gradient(135deg, var(--bg-aurora-1) 0%, var(--bg-aurora-2) 55%, var(--bg-aurora-3) 100%)` | `linear-gradient(135deg, #d6e5f5 0%, #d5ebf3 55%, #d8f3ec 100%)` |
-| `--surface-glass` | `rgb(255 255 255 / 76%)` |  |
-| `--glass-border` | `rgb(255 255 255 / 70%)` |  |
-| `--glass-blur` | `18px` |  |
+| `--bg-aurora-1` | `#c2daf3` <br><sub>light blue, top left</sub> |  |
+| `--bg-aurora-2` | `#d2eaf0` <br><sub>light aqua, the middle</sub> |  |
+| `--bg-aurora-3` | `#c0eadb` <br><sub>light green, bottom right</sub> |  |
+| `--bg-aurora-patch-1` | `#a9caef` <br><sub>a clearer blue patch near the top left, fading to nothing</sub> |  |
+| `--bg-aurora-patch-2` | `#a3e2c8` <br><sub>a clearer green patch near the bottom right, fading to nothing</sub> |  |
+| `--surface-glass` | `rgb(255 255 255 / 65%)` |  |
+| `--glass-border` | `rgb(255 255 255 / 80%)` |  |
+| `--glass-blur` | `22px` |  |
+| `--glass-saturate` | `150%` <br><sub>the blur lifts the colour behind the glass by half again</sub> |  |
+| `--glass-shadow` | `inset 0 1px 0 rgb(255 255 255 / 85%), 0 10px 30px rgb(2 60 110 / 10%)` <br><sub>an edge light along the top, and a soft navy shadow</sub> |  |
+| `--card-glass-shadow` | `var(--glass-shadow)` <br><sub>cards and stat cards; the dark theme sets none, as before</sub> | `inset 0 1px 0 rgb(255 255 255 / 85%), 0 10px 30px rgb(2 60 110 / 10%)` |
 
 ### White overlays (sidebar, login panel)
 
@@ -250,7 +254,7 @@
 | `--field-padding-x` | `var(--space-lg)` | `16px` |
 | `--field-bg` | `var(--surface)` | `#ffffff` |
 | `--field-fg` | `var(--ink-700)` | `#3a3a3c` |
-| `--field-border` | `var(--border-control)` | `#808c98` |
+| `--field-border` | `var(--border-control)` | `#7a8693` |
 | `--field-border-hover` | `var(--ink-500)` | `#5a6c7d` |
 | `--field-border-error` | `var(--danger-600)` | `#dc2626` |
 | `--field-error-fg` | `var(--danger-700)` | `#b91c1c` |
@@ -258,7 +262,7 @@
 | `--field-border-focus` | `var(--brand-400)` | `#3f7ab5` |
 | `--field-ring-focus` | `var(--focus-ring)` | `0 0 0 2px #ffffff, 0 0 0 4px #023c6e` |
 | `--field-bg-disabled` | `var(--bg)` | `#f2f2f2` |
-| `--field-fg-disabled` | `var(--ink-400)` | `#616f7b` |
+| `--field-fg-disabled` | `var(--ink-400)` | `#5d6a76` |
 
 ### Button: primary (solid navy)
 
@@ -266,12 +270,12 @@
 |---|---|---|
 | `--btn-primary-h` | `var(--control-h-2xl)` | `48px` |
 | `--btn-primary-padding-x` | `var(--space-xl)` | `20px` |
-| `--btn-primary-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--btn-primary-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--btn-primary-fg` | `var(--on-solid)` | `#ffffff` |
-| `--btn-primary-bg-hover` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
+| `--btn-primary-bg-hover` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #c2daf3) 78%, #01121f)` |
 | `--btn-primary-bg-disabled` | `var(--ink-300)` | `#b4bdc6` |
 | `--btn-primary-shadow` | `var(--shadow-brand)` | `0 5px 14px rgb(2 60 110 / 22%)` |
-| `--btn-primary-bg-pressed` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
+| `--btn-primary-bg-pressed` | `var(--action-navy-hover)` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #c2daf3) 78%, #01121f)` |
 | `--btn-primary-ring-pressed` | `var(--pressed-ring)` | `0 0 0 3px color-mix(in srgb, #4faa91 55%, transparent)` |
 | `--btn-primary-lift` | `-1px` |  |
 
@@ -334,7 +338,7 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--btn-icon-size` | `var(--control-h-md)` | `36px` |
-| `--btn-icon-fg` | `var(--ink-400)` | `#616f7b` |
+| `--btn-icon-fg` | `var(--ink-400)` | `#5d6a76` |
 | `--btn-icon-border` | `var(--border)` | `#dcdfe3` |
 | `--btn-icon-border-hover` | `var(--ink-300)` | `#b4bdc6` |
 | `--btn-icon-fg-hover` | `var(--brand-600)` | `#023c6e` |
@@ -349,7 +353,7 @@
 | `--btn-tint-size` | `var(--control-h-md)` | `36px` |
 | `--btn-tint-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--btn-tint-fg` | `var(--brand-600)` | `#023c6e` |
-| `--btn-tint-bg-hover` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--btn-tint-bg-hover` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--btn-tint-fg-hover` | `var(--on-solid)` | `#ffffff` |
 
 ### Button: inverse (white, on a dark brand card)
@@ -399,7 +403,7 @@
 | `--pager-bg-hover` | `var(--brand-50)` | `#eef4fb` |
 | `--pager-border-hover` | `var(--ink-300)` | `#b4bdc6` |
 | `--pager-fg-hover` | `var(--brand-600)` | `#023c6e` |
-| `--pager-current-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--pager-current-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--pager-current-fg` | `var(--on-solid)` | `#ffffff` |
 | `--pager-disabled-opacity` | `.45` |  |
 | `--pager-bg-pressed` | `var(--pressed-bg)` | `#e8f7f2` |
@@ -422,13 +426,13 @@
 | `--dd-trigger-h-sm` | `var(--control-h-sm)` | `32px` |
 | `--dd-trigger-bg` | `var(--surface)` | `#ffffff` |
 | `--dd-trigger-fg` | `var(--ink-700)` | `#3a3a3c` |
-| `--dd-trigger-border` | `var(--border-control)` | `#808c98` |
+| `--dd-trigger-border` | `var(--border-control)` | `#7a8693` |
 | `--dd-trigger-border-hover` | `var(--ink-500)` | `#5a6c7d` |
 | `--dd-trigger-border-open` | `var(--brand-400)` | `#3f7ab5` |
-| `--dd-chevron-fg` | `var(--ink-400)` | `#616f7b` |
+| `--dd-chevron-fg` | `var(--ink-400)` | `#5d6a76` |
 | `--crumb-fg` | `var(--btn-link-fg)` <br><sub>breadcrumb links (CMP-35)</sub> | `#023c6e` |
 | `--crumb-fg-current` | `var(--ink-600)` <br><sub>the current page</sub> | `#4c6173` |
-| `--crumb-sep-fg` | `var(--ink-400)` | `#616f7b` |
+| `--crumb-sep-fg` | `var(--ink-400)` | `#5d6a76` |
 | `--crumb-gap` | `var(--space-xs)` | `4px` |
 | `--dd-panel-bg` | `var(--surface)` | `#ffffff` |
 | `--dd-panel-border` | `var(--border)` | `#dcdfe3` |
@@ -449,7 +453,7 @@
 | `--ms-trigger-padding-right-active` | `62px` |  |
 | `--ms-placeholder-fg` | `var(--ink-500)` | `#5a6c7d` |
 | `--ms-search-h` | `var(--control-h-md)` | `36px` |
-| `--ms-empty-fg` | `var(--ink-400)` | `#616f7b` |
+| `--ms-empty-fg` | `var(--ink-400)` | `#5d6a76` |
 
 ### Dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)
 
@@ -506,9 +510,9 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--checkbox-size` | `18px` |  |
-| `--checkbox-border` | `var(--ink-400)` | `#616f7b` |
+| `--checkbox-border` | `var(--ink-400)` | `#5d6a76` |
 | `--checkbox-bg` | `var(--surface)` | `#ffffff` |
-| `--checkbox-bg-checked` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--checkbox-bg-checked` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--checkbox-fg-checked` | `var(--on-solid)` | `#ffffff` |
 | `--checkbox-radius` | `var(--radius-sm)` | `4px` |
 
@@ -546,8 +550,8 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--action-navy` | `color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), var(--bg-aurora-1))` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
-| `--action-navy-hover` | `color-mix(in srgb, var(--action-navy) 78%, var(--brand-950))` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` |
+| `--action-navy` | `color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), var(--bg-aurora-1))` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
+| `--action-navy-hover` | `color-mix(in srgb, var(--action-navy) 78%, var(--brand-950))` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #c2daf3) 78%, #01121f)` |
 | `--nav-item-h` | `var(--control-h-xl)` | `44px` |
 | `--nav-fg` | `var(--white-80)` | `rgb(255 255 255 / 80%)` |
 | `--nav-fg-hover` | `var(--white)` | `#ffffff` |
@@ -565,19 +569,22 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--nav-w-collapsed` | `72px` |  |
-| `--nav-w-expanded` | `248px` |  |
-| `--nav-duration` | `200ms` |  |
+| `--nav-w-collapsed` | `72px` <br><sub>mouse: the icon rail, which opens over the page on hover or keyboard focus (CMP-11)</sub> |  |
+| `--nav-w-expanded` | `248px` <br><sub>mouse: the panel the rail opens into, over the page</sub> |  |
+| `--nav-w-rail-labelled` | `88px` <br><sub>touch (tablets and every touch screen from 768): the fixed rail, an icon with a short label under it</sub> |  |
 | `--nav-hover-open-delay` | `150ms` <br><sub>mouse: how long the pointer rests on the rail before it opens (CMP-11)</sub> |  |
 | `--nav-hover-close-delay` | `300ms` <br><sub>mouse: how long after the pointer leaves before it closes</sub> |  |
+| `--nav-duration` | `200ms` |  |
 | `--content-compact-breakpoint` | `720px` <br><sub>documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match</sub> |  |
 | `--phone-breakpoint` | `767px` <br><sub>documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css</sub> |  |
+| `--nav-rail-item-h` | `60px` <br><sub>the labelled rail: icon, gap, one line of label</sub> |  |
 | `--nav-tab-h` | `56px` <br><sub>phones: height of the bottom tab bar (FND-16)</sub> |  |
 | `--nav-tab-label-size` | `var(--text-xs)` | `13px` |
 | `--nav-tab-avatar-size` | `28px` <br><sub>phones: the account tab's avatar; initials stay at the 13px minimum (FND-7)</sub> |  |
-| `--nav-icon-size` | `20px` <br><sub>every sidebar icon uses this slot, so icons stay pinned when collapsing</sub> |  |
-| `--nav-rail-inset` | `14px` <br><sub>collapsed rail 72 - 2 x 14 = 44: buttons are squares, and the same width rule animates to expanded</sub> |  |
-| `--nav-icon-inset` | `calc((var(--nav-item-h) - var(--nav-icon-size)) / 2)` <br><sub>centres the icon in the item's square (44 - 20) / 2 = 12, whatever the sizes (CMP-11)</sub> | `calc((44px - 20px) / 2)` |
+| `--nav-icon-size` | `24px` <br><sub>navigation icons, larger than the 20 default (CMP-11, FND-12): PrimeIcons' own grid, so they stay sharp */                  /* every sidebar icon uses this slot, so icons stay pinned when collapsing</sub> |  |
+| `--nav-rail-inset` | `14px` <br><sub>mouse rail 72 - 2 x 14 = 44: the items are squares</sub> |  |
+| `--nav-rail-labelled-inset` | `8px` <br><sub>touch rail 88 - 2 x 8 = 72: each item is as wide as a phone tab</sub> |  |
+| `--nav-icon-inset` | `calc((var(--nav-item-h) - var(--nav-icon-size)) / 2)` <br><sub>centres the icon in the item's square (44 - 24) / 2 = 10, whatever the sizes (CMP-11)</sub> | `calc((44px - 24px) / 2)` |
 | `--nav-logo-inset` | `16px` |  |
 | `--nav-profile-inset` | `5px` |  |
 | `--nav-logo-h` | `48px` <br><sub>the logo row is always this tall, collapsed or expanded, so nothing below it moves</sub> |  |
@@ -596,15 +603,6 @@
 | `--nav-badge-h` | `18px` |  |
 | `--nav-badge-offset` | `-5px` <br><sub>collapsed rail: the badge overhangs the item's top-right corner so it does not cover the icon</sub> |  |
 | `--nav-badge-ring` | `2px` |  |
-| `--nav-toggle-icon-size` | `20px` |  |
-| `--nav-toggle-h` | `var(--nav-item-h)` | `44px` |
-| `--nav-toggle-bg` | `var(--white-15)` <br><sub>a glass button on the glass navigation: a light tint, a light edge and the blur</sub> | `rgb(255 255 255 / 15%)` |
-| `--nav-toggle-border` | `var(--nav-glass-border)` | `rgb(255 255 255 / 15%)` |
-| `--nav-toggle-fg` | `var(--white)` | `#ffffff` |
-| `--nav-toggle-bg-hover` | `color-mix(in srgb, var(--white) 26%, transparent)` | `color-mix(in srgb, #ffffff 26%, transparent)` |
-| `--nav-toggle-fg-hover` | `var(--white)` | `#ffffff` |
-| `--nav-toggle-bg-pressed` | `var(--white-10)` | `rgb(255 255 255 / 10%)` |
-| `--nav-toggle-fg-pressed` | `var(--white)` | `#ffffff` |
 
 ### Interactive surfaces: list rows, cards, menu items
 
@@ -634,7 +632,7 @@
 | `--pw-eye-icon-size` | `20px` |  |
 | `--pw-eye-inset` | `var(--space-sm)` <br><sub>gap from the field's right edge</sub> | `8px` |
 | `--pw-eye-radius` | `var(--control-radius)` | `8px` |
-| `--pw-eye-fg` | `var(--ink-400)` | `#616f7b` |
+| `--pw-eye-fg` | `var(--ink-400)` | `#5d6a76` |
 | `--pw-eye-fg-hover` | `var(--ink-600)` | `#4c6173` |
 | `--pw-eye-bg-hover` | `var(--bg)` | `#f2f2f2` |
 | `--pw-eye-fg-pressed` | `var(--pressed-fg)` | `#0b7258` |
@@ -680,7 +678,7 @@
 | `--ld-item-fg-selected` | `var(--brand-600)` | `#023c6e` |
 | `--ld-avatar-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--ld-avatar-fg` | `var(--brand-600)` | `#023c6e` |
-| `--ld-avatar-bg-selected` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #d6e5f5)` |
+| `--ld-avatar-bg-selected` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--ld-avatar-fg-selected` | `var(--on-solid)` | `#ffffff` |
 
 ### Tabs (CMP-24)
@@ -766,26 +764,76 @@
 | `--mix-2` | `color-mix(in srgb, var(--brand-600) 62%, var(--surface-muted))` <br><sub>middle</sub> | `color-mix(in srgb, #023c6e 62%, #edeef0)` |
 | `--mix-3` | `var(--brand-600)` <br><sub>high; never a status colour</sub> | `#023c6e` |
 
+### page composition (UI-8): the grid of cards and the visual parts every card carries (LAY-1 to LAY-6)
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--page-gap` | `var(--space-2xl)` <br><sub>one gap across and down between cards, and under the page header or tabs (LAY-2)</sub> | `24px` |
+| `--card-fade` | `48px` |  |
+| `--doc-view-max-h` | `24rem` <br><sub>a document view: word-for-word text that scrolls inside its card (LAY-6)</sub> |  |
+| `--doc-view-w` | `68ch` <br><sub>its reading width</sub> |  |
+| `--card-scroll-max-h` | `28rem` |  |
+| `--cal-cols` | `4` <br><sub>the number of resources side by side; set on each calendar (style="--cal-cols: 3")</sub> |  |
+| `--cal-time-w` | `4.5rem` <br><sub>the resource calendar (CMP-48): its time column</sub> |  |
+| `--cal-col-min` | `9rem` <br><sub>the narrowest a resource column gets before the grid scrolls sideways in its card</sub> |  |
+| `--cal-row-h` | `3.5rem` <br><sub>one slot</sub> |  |
+| `--cal-max-h` | `34rem` <br><sub>the day's height before it scrolls inside its card */       /* a list that scrolls in its card, once the cards stack: its height before it scrolls (LAY-2) */                /* the faded lower edge of a list that scrolls inside its card (LAY-2)</sub> |  |
+| `--ring-size` | `64px` <br><sub>a value against its limit (LAY-5)</sub> |  |
+| `--ring-size-lg` | `88px` |  |
+| `--ring-width` | `7px` |  |
+| `--ring-width-lg` | `10px` |  |
+| `--ring-p` | `0` <br><sub>the share of the limit used, 0 to 100; set on each ring (style="--ring-p: 67")</sub> |  |
+| `--ring-fill` | `var(--brand-600)` | `#023c6e` |
+| `--ring-track` | `var(--surface-muted)` | `#edeef0` |
+| `--stack-bar-h` | `10px` <br><sub>the parts of a whole (LAY-5)</sub> |  |
+| `--spark-h` | `40px` <br><sub>change over time: a small bar chart</sub> |  |
+| `--spark-bar-w` | `10px` |  |
+| `--spark-fill` | `var(--mix-2)` | `color-mix(in srgb, #023c6e 62%, #edeef0)` |
+| `--spark-fill-last` | `var(--accent-600)` | `#0f8c6b` |
+| `--range-mark-w` | `4px` <br><sub>a value against its normal range: the mark at the value</sub> |  |
+| `--range-mark-h` | `16px` |  |
+| `--range-ok` | `var(--success-500)` | `#16a34a` |
+| `--range-mark` | `var(--danger-600)` | `#dc2626` |
+| `--ladder-n-size` | `32px` <br><sub>steps in order, across the card</sub> |  |
+| `--avatar-size` | `36px` <br><sub>a person, a team, or the icon tile of an item's kind</sub> |  |
+| `--kind-icon` | `24px` <br><sub>the icon inside a kind tile, as large as the avatars' and the navigation's (CMP-11)</sub> |  |
+| `--avatar-icon` | `24px` <br><sub>the person icon inside an avatar, as large as the navigation's icons (CMP-11)</sub> |  |
+| `--timeline-dot` | `12px` <br><sub>events in time</sub> |  |
+| `--patient-text-xs` | `14px` <br><sub>a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14</sub> |  |
+| `--patient-text-sm` | `16px` |  |
+| `--patient-text-base` | `17px` |  |
+| `--patient-text-md` | `18px` |  |
+| `--acting-for-bg` | `var(--accent-50)` <br><sub>acting for another person (UX-16): a tint that is no status colour</sub> | `#e8f7f2` |
+| `--acting-for-border` | `var(--accent-300)` | `#9cd9bc` |
+| `--acting-for-fg` | `var(--ink-900)` | `#0e4473` |
+| `--timeline-when-w` | `7.5rem` <br><sub>the time column of a timeline: holds an ISO date (CNT-1) or a time and a short word</sub> |  |
+
 ## Dark theme overrides
 
 From `web/tokens-dark.css` (FND-15). Each replaces the token of the same name when the root element has `data-theme="dark"`; every other token keeps its value.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg-aurora-1` | `#d6e5f5` | `#020f1a` |
-| `--bg-aurora-2` | `#d5ebf3` | `#0e3049` |
-| `--bg-aurora-3` | `#d8f3ec` | `#123c48` |
-| `--surface-glass` | `rgb(255 255 255 / 76%)` | `rgb(1 28 52 / 50%)` |
-| `--glass-border` | `rgb(255 255 255 / 70%)` | `rgb(255 255 255 / 20%)` |
+| `--bg-aurora-1` | `#c2daf3` | `#020f1a` |
+| `--bg-aurora-2` | `#d2eaf0` | `#0e3049` |
+| `--bg-aurora-3` | `#c0eadb` | `#123c48` |
+| `--bg-aurora-patch-1` | `#a9caef` | `#020f1a` |
+| `--bg-aurora-patch-2` | `#a3e2c8` | `#123c48` |
+| `--bg-gradient` |  | `linear-gradient(135deg, var(--bg-aurora-1) 0%, var(--bg-aurora-2) 55%, var(--bg-aurora-3) 100%)` |
+| `--glass-saturate` | `150%` | `100%` |
+| `--glass-shadow` | `inset 0 1px 0 rgb(255 255 255 / 85%), 0 10px 30px rgb(2 60 110 / 10%)` | `var(--shadow-md)` |
+| `--card-glass-shadow` | `inset 0 1px 0 rgb(255 255 255 / 85%), 0 10px 30px rgb(2 60 110 / 10%)` | `none` |
+| `--surface-glass` | `rgb(255 255 255 / 65%)` | `rgb(1 28 52 / 50%)` |
+| `--glass-border` | `rgb(255 255 255 / 80%)` | `rgb(255 255 255 / 20%)` |
 | `--surface` | `#ffffff` | `#0f2a44` |
 | `--bg` | `#f2f2f2` | `#0a1d30` |
 | `--surface-subtle` | `#f8f8f8` | `#17385a` |
 | `--surface-muted` | `#edeef0` | `#204670` |
 | `--border` | `#dcdfe3` | `#2b5280` |
 | `--border-strong` | `#c7ccd2` | `#3b6797` |
-| `--border-control` | `#808c98` | `#7fa0c4` |
+| `--border-control` | `#7a8693` | `#7fa0c4` |
 | `--ink-300` | `#b4bdc6` | `#62819f` |
-| `--ink-400` | `#616f7b` | `#a4b8cc` |
+| `--ink-400` | `#5d6a76` | `#a4b8cc` |
 | `--ink-500` | `#5a6c7d` | `#b3c3d4` |
 | `--ink-600` | `#4c6173` | `#ccd8e5` |
 | `--ink-700` | `#3a3a3c` | `#e6ecf5` |
@@ -808,7 +856,7 @@ From `web/tokens-dark.css` (FND-15). Each replaces the token of the same name wh
 | `--warning-700` | `#854d0e` | `#fbbf24` |
 | `--success-50` | `#f0fdf4` | `#0f2e1c` |
 | `--success-500` | `#16a34a` | `#22c55e` |
-| `--success-600` | `#15803d` | `#4ade80` |
+| `--success-600` | `#147839` | `#4ade80` |
 | `--success-700` | `#166534` | `#86efac` |
 | `--info-50` | `#c3ebfe` | `#012c3c` |
 | `--info-100` | `#b4e7fe` | `#043a4a` |
@@ -823,7 +871,7 @@ From `web/tokens-dark.css` (FND-15). Each replaces the token of the same name wh
 | `--chart-3` | `#256d73` | `#5cc2c9` |
 | `--chart-4` | `#a6678c` | `#d69abf` |
 | `--chart-5` | `#7541aa` | `#b48be0` |
-| `--chart-6` | `#5b92a7` | `#8fc3d6` |
+| `--chart-6` | `#568ca1` | `#8fc3d6` |
 | `--chart-7` | `#8567cc` | `#c0a8f0` |
 | `--chart-other` | `#737373` | `#a3a3a3` |
 | `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 8%)` | `0 1px 2px rgb(0 0 0 / 40%)` |
@@ -834,6 +882,6 @@ From `web/tokens-dark.css` (FND-15). Each replaces the token of the same name wh
 | `--nav-glass-to` | `#01121f` | `var(--brand-800)` |
 | `--nav-glass-alpha` | `92%` | `84%` |
 | `--nav-bg-active` | `color-mix(in srgb, #3f7ab5 70%, #16537a)` | `var(--brand-500)` |
-| `--action-navy` | `color-mix(in srgb, #012646 92%, #d6e5f5)` | `#6fb5f6` |
-| `--action-navy-hover` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #d6e5f5) 78%, #01121f)` | `#8cc4f8` |
+| `--action-navy` | `color-mix(in srgb, #012646 92%, #c2daf3)` | `#6fb5f6` |
+| `--action-navy-hover` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #c2daf3) 78%, #01121f)` | `#8cc4f8` |
 | `--btn-inverse-fg` | `#01305a` | `#01305a` |

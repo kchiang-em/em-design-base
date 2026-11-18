@@ -1,6 +1,8 @@
 # UI-6 Content: wording, dates, numbers and languages
 
-Draft key: UI-6 · Clause prefix: `CNT` · Version 1 (draft, 11 Nov 2026) · Policy owner: the role EE-1 GOV-18 names
+Draft key: UI-6 · Clause prefix: `CNT` · Version 2 (draft, 17 Nov 2026) · Policy owner: the role EE-1 GOV-18 names
+
+Version 1 is the text of 11 Nov 2026. Version 2, of 17 Nov 2026, lets the short name of the weekday come before a date that people read (CNT-1), decided by the policy owner on 17 Nov 2026 after the test of a patient-facing screen; approved by the policy owner on 17 Nov 2026 (SCP-11, EE-1 GOV-18).
 
 Open items: none.
 
@@ -14,6 +16,7 @@ People read EncoreMed products quickly, often under pressure, and sometimes in a
 - **Extended format** wherever people read a date: `2026-11-11`.
 - **Basic format** only where separators cannot be used, such as file names and compact identifiers: `20261111`.
 - Months and days always have two digits, and years four.
+- *May:* where people read a date, the short name of its weekday in the user's language may come before it: `Thu 2026-11-19`, `Thu 11-11-2026`. The date itself keeps its format; data exchange, files, exports and logs never carry the weekday.
 - *May:* a user or app setting offers **day-month-year** for display: `11-11-2026` (DD-MM-YYYY, with hyphens). *Must:* ISO is the default until someone changes the setting; the setting changes only how dates are shown on screen, and every date on every screen follows it; data exchange, files, exports and logs always stay ISO. No other format is offered: never slashes or month-first forms (`11/12/2026`), which read differently from country to country.
 
 **CNT-2 Times.** [Evidence: test] *Must.* Times follow ISO 8601 and the 24-hour clock by default.
@@ -42,6 +45,6 @@ People read EncoreMed products quickly, often under pressure, and sometimes in a
 
 **CNT-6 Right-to-left languages.** [Evidence: test] *Must* for a product that ships in a right-to-left language (Arabic, Hebrew, Persian, Urdu). It follows the Unicode Bidirectional Algorithm (UAX #9) and the W3C guidance on right-to-left text:
 - The layout mirrors: navigation, alignment, the order of buttons and the direction of progress all flip. Build layouts with start and end, never left and right, so mirroring is automatic.
-- Icons that show direction mirror (back and forward arrows, chevrons, the sidebar toggle); icons that do not (check, search, clock, media playback, logos) stay as they are.
+- Icons that show direction mirror (back and forward arrows, chevrons); icons that do not (check, search, clock, media playback, logos) stay as they are.
 - Numbers, ISO dates and times, codes, serial numbers and units stay left to right inside right-to-left text, isolated so they do not reorder.
 - Test every screen with a right-to-left language before release.

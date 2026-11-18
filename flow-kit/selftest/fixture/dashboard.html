@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flow-kit self-test: page composition</title>
+<!-- A deliberately plain test page for the composition check (UI-8). It is not an example screen and not a layout to copy
+     (SCP-8, LAY-12): its cards hold placeholder text. ?defect=<name> switches one defect on; see the script at the end. -->
+<link rel="stylesheet" href="../../../web/tokens.css">
+<link rel="stylesheet" href="../../../web/components.css">
+<style>
+  body { margin: 0; background: var(--bg-gradient), var(--bg); font-family: var(--font-sans); }
+  main { container: content / inline-size; padding: var(--space-2xl) var(--space-3xl); }
+  .t { margin: 0; color: var(--ink-900); font-size: var(--text-lg); }
+</style>
+</head>
+<body>
+<main>
+  <div class="page-grid" id="grid">
+    <section class="stat-card stat-card--visual span-3" aria-label="Figure one"><div class="stat-card__top"><span class="stat-card__label">Figure one</span></div><div class="stat-card__value">7</div><span class="stat-card__basis">What it counts</span>
+      <div class="stack-bar" role="img" aria-label="Parts 2, 3, 2"><span style="width: 30%; background: var(--chart-1)"></span><span style="width: 40%; background: var(--chart-3)"></span><span style="width: 30%; background: var(--chart-6)"></span></div></section>
+    <section class="stat-card stat-card--visual span-3" aria-label="Figure two"><div class="stat-card__top"><span class="stat-card__label">Figure two</span></div><div class="stat-card__row"><div><div class="stat-card__value">3</div><span class="stat-card__basis">What it counts</span><span class="stat-card__basis">3 of 7 within the limit</span></div><div class="ring" style="--ring-p: 43" role="img" aria-label="43 percent"><span>43%</span></div></div></section>
+    <section class="stat-card stat-card--visual span-3" aria-label="Figure three"><div class="stat-card__top"><span class="stat-card__label">Figure three</span></div><div class="stat-card__value">5 min</div><span class="stat-card__basis">What it counts</span>
+      <span class="meter meter--warning" role="img" aria-label="83 percent used"><span style="width: 83%"></span></span></section>
+    <section class="stat-card stat-card--visual span-3" aria-label="Figure four"><div class="stat-card__top"><span class="stat-card__label">Figure four</span></div><div class="stat-card__row"><div><div class="stat-card__value">3</div><span class="stat-card__basis">What it counts, last at 18:40</span></div>
+      <div class="spark-chart"><span class="spark-chart__what">Closed per hour · highest <strong>1</strong></span><div class="spark" aria-hidden="true"><span style="height: 60%"></span><span style="height: 60%"></span><span style="height: 8%"></span><span style="height: 60%"></span></div><div class="spark-chart__axis"><span>09:00</span><span>12:00</span></div></div></div></section>
+
+    <section class="panel panel--scroll span-4" id="side" aria-labelledby="h-list">
+      <div class="panel__head"><h2 class="t" id="h-list">List</h2></div>
+      <ul class="item-rows card-scroll">
+        <li class="item-row"><span class="kind-tile" role="img" aria-label="Laboratory result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /> </svg></span><span class="item-row__title" id="title">Item one with a title, Bed 12</span><span class="item-row__left">20 min left</span><span class="meter" role="img" aria-label="67 percent"><span style="width: 67%"></span></span></li>
+        <li class="item-row"><span class="kind-tile kind-tile--3" role="img" aria-label="Medicine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span><span class="item-row__title">Item two</span><span class="item-row__left">3 h left</span><span class="meter" role="img" aria-label="4 percent"><span style="width: 4%"></span></span></li>
+        <li class="item-row"><span class="kind-tile kind-tile--2" role="img" aria-label="Wound care"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 10.01h.01" /> <path d="M10 14.01h.01" /> <path d="M14 10.01h.01" /> <path d="M14 14.01h.01" /> <path d="M18 6v11.5" /> <path d="M6 6v12" /> <rect x="2" y="6" width="20" height="12" rx="2" /> </svg></span><span class="item-row__title">Item three</span><span class="item-row__left">5 min left</span><span class="meter" role="img" aria-label="83 percent"><span style="width: 83%"></span></span></li>
+        <li class="item-row"><span class="kind-tile kind-tile--4" role="img" aria-label="Bed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M2 4v16" /> <path d="M2 8h18a2 2 0 0 1 2 2v10" /> <path d="M2 17h20" /> <path d="M6 8v9" /> </svg></span><span class="item-row__title">Item four</span><span class="item-row__left">25 min left</span><span class="meter" role="img" aria-label="17 percent"><span style="width: 17%"></span></span></li>
+        <li class="item-row"><span class="kind-tile" role="img" aria-label="Laboratory result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /> </svg></span><span class="item-row__title">Item five</span><span class="item-row__left">2 h left</span><span class="meter" role="img" aria-label="54 percent"><span style="width: 54%"></span></span></li>
+      </ul>
+      <span class="card-more">5 items</span>
+    </section>
+
+    <section class="panel span-8" id="main" aria-labelledby="h-main">
+      <div class="panel__head"><div><h2 class="t" id="h-main">Main card</h2><p class="panel__note">One line that says what this item is about and what to do with it.</p></div><div class="ring ring--lg" style="--ring-p: 67" role="img" aria-label="20 left"><span><b>20</b>left</span></div></div>
+      <div class="insets"><div class="inset"><span class="inset__label">One</span><div class="who"><span class="avatar" role="img" aria-label="Person"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,12.25A3.75,3.75,0,1,1,15.75,8.5,3.75,3.75,0,0,1,12,12.25Zm0-6A2.25,2.25,0,1,0,14.25,8.5,2.25,2.25,0,0,0,12,6.25Z"/><path d="M19,19.25a.76.76,0,0,1-.75-.75c0-1.95-1.06-3.25-6.25-3.25s-6.25,1.3-6.25,3.25a.75.75,0,0,1-1.5,0c0-4.75,5.43-4.75,7.75-4.75s7.75,0,7.75,4.75A.76.76,0,0,1,19,19.25Z"/></g></svg></span><span><b>Placeholder</b><small>Role</small></span></div></div>
+        <div class="inset"><span class="inset__label">Two</span><div class="range-bar" role="img" aria-label="Normal 3.5 to 5.0, value 5.8"><span class="range-bar__ok" style="left: 25%; width: 37%"></span><span class="range-bar__mark" style="left: 72%"></span></div><div class="range-bar__scale"><span>2.5</span><span>6.5</span></div></div>
+        <div class="inset"><span class="inset__label">Three</span><div class="who"><span class="avatar avatar--accent" role="img" aria-label="Person"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12,12.25A3.75,3.75,0,1,1,15.75,8.5,3.75,3.75,0,0,1,12,12.25Zm0-6A2.25,2.25,0,1,0,14.25,8.5,2.25,2.25,0,0,0,12,6.25Z"/><path d="M19,19.25a.76.76,0,0,1-.75-.75c0-1.95-1.06-3.25-6.25-3.25s-6.25,1.3-6.25,3.25a.75.75,0,0,1-1.5,0c0-4.75,5.43-4.75,7.75-4.75s7.75,0,7.75,4.75A.76.76,0,0,1,19,19.25Z"/></g></svg></span><span><b>Placeholder</b><small>Role</small></span></div></div></div>
+      <ol class="ladder"><li aria-current="step"><span class="ladder__n">1</span><b>Step one</b><small>now</small></li><li><span class="ladder__n">2</span><b>Step two</b><small>next</small></li><li><span class="ladder__n">3</span><b>Step three</b><small>then</small></li><li><span class="ladder__n">4</span><b>Step four</b><small>last</small></li></ol>
+      <div class="button-row"><button type="button" class="secondary-btn">Second action</button><button type="button" class="primary-btn">Main action</button></div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  var d = new URLSearchParams(location.search).get('defect'), grid = document.getElementById('grid');
+  var card = function (cls, html) { var s = document.createElement('section'); s.className = cls; s.innerHTML = html; grid.appendChild(s); return s; };
+  var plain = '<h2 class="t">Card</h2><span class="status-tag status-tag--ok" role="img" aria-label="ok">OK</span><p>Line</p>';
+  if (d === 'uneven-gap') grid.style.rowGap = '40px';
+  if (d === 'ragged-row') { grid.style.alignItems = 'start'; }
+  if (d === 'no-visual') document.querySelectorAll('#main [role="img"], #main .avatar, #main svg, #main .ladder, #main .ring, #main .range-bar, #main .kind-tile').forEach(function (e) { e.remove(); });
+  if (d === 'text-wall') { var dl = document.createElement('dl'); for (var i = 1; i <= 8; i++) dl.innerHTML += '<dt>Label ' + i + '</dt><dd>Value</dd>'; document.getElementById('main').appendChild(dl); }
+  if (d === 'cut-title') { var t = document.getElementById('title'); t.textContent = 'An item with a very long title that would carry its bed number, Bed 12'; t.style.cssText = 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'; }
+  if (d === 'report-column') { Array.prototype.forEach.call(grid.children, function (c) { c.style.gridColumn = '1 / -1'; }); }
+  if (d === 'no-main') { document.getElementById('main').className = 'panel span-6'; document.getElementById('side').className = 'panel panel--scroll span-6'; }
+  if (d === 'crowded') { for (var k = 0; k < 6; k++) card('panel span-2', plain).style.gridColumn = 'span 2'; grid.insertBefore(grid.lastChild, grid.firstChild); for (var j = 0; j < 5; j++) grid.insertBefore(grid.lastChild, grid.firstChild); }
+  if (d === 'letter-tiles') document.querySelectorAll('.kind-tile').forEach(function (k, i) { k.innerHTML = 'ABCDE'[i] || 'X'; k.removeAttribute('role'); });
+  // variants that must PASS: layouts the check once refused wrongly (screen test of 17 Nov 2026)
+  var v = new URLSearchParams(location.search).get('variant');
+  if (v === 'stacked') { var side = document.getElementById('side'), st = document.createElement('div'); st.className = 'card-stack span-4'; side.parentNode.insertBefore(st, side); side.className = 'panel'; st.appendChild(side);
+    var c2 = document.createElement('section'); c2.className = 'panel'; c2.innerHTML = '<h2 class="t">Second card</h2><ol class="timeline"><li><time>10:20</time><i></i><span><b>An event</b><small>who</small></span></li><li><time>09:05</time><i class="is-done"></i><span><b>Another event</b><small>who</small></span></li></ol>'; st.appendChild(c2);
+    side.querySelectorAll('.item-row').forEach(function (r, i) { if (i > 1) r.remove(); }); }
+  if (v === 'link-stat') { var s = document.querySelector('.stat-card'), a = document.createElement('a'); a.href = '#items'; a.className = s.className; a.setAttribute('aria-label', s.getAttribute('aria-label')); a.innerHTML = s.innerHTML; s.replaceWith(a); }
+  if (v === 'dense') { var tb = '<table class="data-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>State</th></tr></thead><tbody>'; for (var n = 1; n <= 9; n++) tb += '<tr><td>Line ' + n + ' of the table with a description</td><td>1</td><td>10.00</td><td><span class="status-tag status-tag--ok">Posted</span></td></tr>'; document.querySelector('#main .insets').outerHTML = tb + '</tbody></table>'; document.querySelector('#main .ladder').remove(); }
+  if (v === 'weekdays') { var w = '<table class="data-table"><thead><tr>'; 'MTWTFSS'.split('').forEach(function (l) { w += '<th><span style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-muted)">' + l + '</span></th>'; }); document.querySelector('#main .insets').insertAdjacentHTML('afterend', w + '</tr></thead></table>'); }
+  if (v === 'empty-state') { var es = document.createElement('section'); es.className = 'panel span-12'; es.style.minHeight = '320px'; es.innerHTML = '<h2 class="t">Nothing waiting</h2><p class="empty-note"><span class="status-tag status-tag--ok">Clear</span> New items arrive here.</p>'; grid.appendChild(es); }
+  if (v === 'overview') { document.getElementById('main').className = 'panel span-6'; document.getElementById('side').className = 'panel panel--scroll span-6'; }
+  if (v === 'doc-view') { var dv = document.createElement('div'); dv.className = 'doc-view'; dv.setAttribute('tabindex', '0'); dv.setAttribute('role', 'region'); dv.setAttribute('aria-label', 'Document'); var w = ''; for (var s = 0; s < 6; s++) w += '<p>The exact words of a section of the document, long enough to run over several lines of the view, shown in full because what is signed must be what was read.</p>'; dv.innerHTML = w; document.querySelector('#main .insets').replaceWith(dv); }
+  if (v === 'pad') { var pad = document.createElement('canvas'); pad.className = 'signature-pad'; pad.style.cssText = 'width: 100%; height: 200px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg)'; pad.setAttribute('aria-label', 'Signature pad'); var m = document.getElementById('main'); m.querySelector('.ladder').remove(); m.querySelector('.insets').replaceWith(pad); }
+  if (v === 'fold') { var f = document.createElement('section'); f.className = 'panel span-12'; f.innerHTML = '<h2 class="t">A card below</h2><span class="status-tag status-tag--ok">OK</span>'; f.style.minHeight = '600px'; grid.appendChild(f); }
+  // LAY-14, LAY-1, LAY-15 and LAY-16 (review, spot check and strict review of PR 238): safety content, page furniture, identity and narrative
+  var banner = '<div class="banner banner--warning" data-lp-safety="Allergy"><span class="banner__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><div><strong id="allergy">Allergy: penicillin, anaphylaxis</strong><small>Recorded by Example nurse B, confirmed with the patient on admission</small></div></div>';
+  var S = ['banner', 'notice', 'safety-rows', 'list-counted'], D = ['safety-below-fold', 'safety-cut', 'safety-no-words', 'safety-untraced', 'safety-missing', 'safety-undeclared', 'banner-table', 'safety-dismiss'];
+  if (v === 'banner' || D.indexOf(d) >= 0) grid.insertAdjacentHTML('beforebegin', banner);
+  var mark = document.querySelector('[data-lp-safety]');
+  if (d === 'safety-below-fold') mark.style.marginTop = '1200px';
+  if (d === 'safety-cut') { var al = document.getElementById('allergy'); al.textContent = 'Allergies: penicillin (anaphylaxis), latex (urticaria), chlorhexidine (rash), morphine (nausea)'; al.title = al.textContent; al.style.cssText = 'width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'; }
+  if (d === 'safety-no-words') mark.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Allergy"><circle cx="12" cy="12" r="8"/></svg>';
+  if (d === 'safety-dismiss') mark.insertAdjacentHTML('beforeend', '<button type="button" class="icon-btn" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor"/></svg></button>');
+  if (d === 'banner-table') { var bt = '<table><tbody>'; for (var b2 = 0; b2 < 4; b2++) bt += '<tr><td>A row of page content hidden in a banner</td><td>Value</td></tr>'; mark.insertAdjacentHTML('beforeend', bt + '</tbody></table>'); }
+  if (d === 'status-text') { var st2 = document.createElement('p'); st2.setAttribute('role', 'status'); st2.textContent = 'A paragraph of page content that claims a role to sit outside any card.'; grid.after(st2); }
+  // a notice on the first screen that leads to a safety item further down
+  if (v === 'notice' || d === 'notice-dead') { grid.insertAdjacentHTML('beforebegin', '<div class="banner banner--warning"><span class="banner__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><div data-lp-notice="Allergy"><strong>' + (v ? '<a href="#far">2 allergies recorded</a>' : '2 allergies recorded') + '</strong></div></div>');
+    var far = card('panel span-12', '<h2 class="t">Allergies</h2><span class="status-tag status-tag--ok" role="img" aria-label="ok">OK</span><p id="far" data-lp-safety="Allergy">Penicillin, anaphylaxis</p>'); far.style.marginTop = '900px'; }
+  // nine allergies in one card: the row limit of LAY-6 does not apply to safety content
+  if (v === 'safety-rows') { var rows = '<dl data-lp-safety="Allergy">'; for (var r9 = 1; r9 <= 9; r9++) rows += '<dt>Allergy ' + r9 + '</dt><dd>Reaction</dd>'; document.querySelector('#main .insets').outerHTML = rows + '</dl>'; document.querySelector('#main .ladder').remove(); }
+  // safety items in a list that scrolls in its card
+  var listSafety = function (first, count) { var ul = document.querySelector('#side .card-scroll'), li = '';
+    for (var n2 = 0; n2 < 14; n2++) li += '<li class="item-row"' + ((first ? n2 < 12 : n2 > 1) ? ' data-lp-safety="Overdue"' : '') + '><span class="kind-tile" role="img" aria-label="Task"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><span class="item-row__title">Task ' + n2 + '</span></li>';
+    ul.innerHTML = li; document.querySelector('#side .card-more').innerHTML = count; };
+  if (v === 'list-counted') listSafety(true, '14 items · 9 more below, <a href="#side" data-lp-notice="Overdue">8 overdue</a>');
+  if (d === 'list-uncounted') listSafety(true, '14 items · 9 more below');
+  if (d === 'list-unsorted') listSafety(false, '14 items · 9 more below, <a href="#side" data-lp-notice="Overdue">9 overdue</a>');
+  if (v === 'narrative-whole') { var nw = document.querySelector('#main .panel__note'); nw.setAttribute('data-narrative', ''); }
+  if (d === 'narrative-cut') { var nc = document.querySelector('#main .panel__note'); nc.setAttribute('data-narrative', ''); nc.textContent = 'Handover: pain score rising since 14:00, second dose given at 15:10, the team was told and asked to review before the evening round.'; nc.title = nc.textContent; nc.style.cssText = 'max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'; }
+  var who = '<div data-identity class="inset"><span class="inset__label">Patient</span><div><b data-identifier>Example patient E</b> <span data-identifier>MRN 0000-0012</span></div></div>';
+  if (v === 'task-identity' || d === 'identity-side' || d === 'identity-under' || d === 'identity-one') { var mc = document.getElementById('main'); mc.querySelector('.ladder').remove();
+    if (d === 'identity-one') who = who.replace(' <span data-identifier>MRN 0000-0012</span>', '');
+    if (d === 'identity-side') document.getElementById('side').insertAdjacentHTML('afterbegin', who); else if (d === 'identity-under') mc.insertAdjacentHTML('beforeend', who); else mc.querySelector('.insets').insertAdjacentHTML('beforebegin', who); }
+  if (d === 'gap-16') grid.style.gap = '16px';
+  if (d === 'clamp') { var c = document.getElementById('title'); c.textContent = 'An item with a long title that a line clamp would cut, Bed 12, before its end'; c.style.cssText = 'display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;'; }
+  if (d === 'letter-span') { var k = document.querySelector('.kind-tile'); k.innerHTML = '<span>A</span>'; k.removeAttribute('role'); }
+  if (d === 'below-fold-wall') { var bw = document.createElement('section'); bw.className = 'panel span-12'; var dl = '<h2 class="t">Details</h2><span class="status-tag status-tag--ok">OK</span><dl>'; for (var q = 1; q <= 9; q++) dl += '<dt>Label ' + q + '</dt><dd>Value</dd>'; bw.innerHTML = dl + '</dl>'; grid.appendChild(bw); }
+  // tabs: a second view that holds cards. "hidden-tab" has a card with no visual in it; "safety-tab-only" shows the safety
+  // element in the first view and nothing of it in the second; "safety-tab-notice" has a notice of it in the second (LAY-14 (c))
+  var withTabs = function (second) { var tl = document.createElement('div'); tl.className = 'tabs'; tl.setAttribute('role', 'tablist'); tl.innerHTML = '<button type="button" class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Active</button><button type="button" class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">History</button>';
+    var p1 = document.createElement('div'); p1.id = 'p1'; p1.setAttribute('role', 'tabpanel'); grid.parentNode.insertBefore(tl, grid); grid.parentNode.insertBefore(p1, grid); p1.appendChild(grid);
+    var p2 = document.createElement('div'); p2.id = 'p2'; p2.setAttribute('role', 'tabpanel'); p2.hidden = true; p2.innerHTML = '<div class="page-grid"><section class="panel span-12"><h2 class="t">History</h2>' + second + '</section></div>'; p1.after(p2);
+    tl.querySelectorAll('[role="tab"]').forEach(function (b) { b.onclick = function () { tl.querySelectorAll('[role="tab"]').forEach(function (x) { x.setAttribute('aria-selected', x === b); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b; }); }; }); };
+  if (d === 'hidden-tab') withTabs('<p>Closed items are listed here as text.</p>');
+  if (v === 'safety-tab-notice' || d === 'safety-tab-only') { document.querySelector('#main .insets').insertAdjacentHTML('beforebegin', '<p id="tab-allergy" data-lp-safety="Allergy">Allergy: penicillin, anaphylaxis</p>');
+    withTabs('<span class="status-tag status-tag--ok" role="img" aria-label="ok">OK</span>' + (v ? ' <a href="#tab-allergy" data-lp-notice="Allergy">1 allergy recorded</a>' : ' <span>Closed items</span>')); }
+  if (d === 'outside-text') { var o = document.createElement('p'); o.textContent = 'A paragraph of page content that sits straight on the page background, outside any card.'; grid.after(o); }
+  if (d === 'figure-icon-only') { var f4 = document.querySelectorAll('.stat-card')[3]; f4.querySelector('.spark').remove(); f4.querySelector('.stat-card__top').insertAdjacentHTML('beforeend', '<span class="kind-tile" role="img" aria-label="Kind"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span>'); }
+  if (d === 'fake-dense') { var fd = document.getElementById('side'); fd.className = 'panel span-4'; fd.style.overflow = 'hidden'; var words = ''; for (var z = 0; z < 60; z++) words += '<span>Packed line of words ' + z + '</span> '; fd.innerHTML = '<h2 class="t">Packed</h2><span class="status-tag status-tag--ok">OK</span><div data-dense style="font-size: var(--text-sm); line-height: 1.2">' + words + '</div>'; }
+  if (d === 'unlabelled-chart') document.querySelectorAll('.spark-chart__what, .spark-chart__axis').forEach(function (e) { e.remove(); });
+  if (d === 'empty-box') document.querySelector('#main .insets').insertAdjacentHTML('beforebegin', '<div style="width: 120px; height: 48px; background: var(--surface); border: 1px solid var(--border)"></div>');
+  if (d === 'task-button-low') document.querySelector('#main .button-row').insertAdjacentHTML('beforebegin', '<div class="inset" style="min-height: 900px"><span class="inset__label">A long form</span></div>');
+  if (d === 'empty-patch') { var e = card('panel span-12', '<h2 class="t">A wide card</h2><span class="status-tag status-tag--ok">OK</span>'); e.style.minHeight = '360px'; grid.insertBefore(e, grid.children[4]); }
+})();
+</script>
+</body>
+</html>

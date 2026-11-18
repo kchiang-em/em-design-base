@@ -1,8 +1,8 @@
 # UI-7 User experience: tasks, navigation and flow
 
-Draft key: UI-7 · Clause prefix: `UX` · Version 2 (draft, 14 Nov 2026) · Policy owner: the role EE-1 GOV-18 names
+Draft key: UI-7 · Clause prefix: `UX` · Version 4 (draft, 17 Nov 2026) · Policy owner: the role EE-1 GOV-18 names
 
-Version 1 is the text of 12 Nov 2026. Version 2 gives every clause tested in a browser its pass mark (UX-2 to UX-11), sharpens UX-12, and adds UX-14 (independent usability review) and UX-15 (measured after release). Version 2 was approved by the policy owner on 14 Nov 2026 (SCP-11, EE-1 GOV-18).
+Version 1 is the text of 12 Nov 2026. Version 2 gives every clause tested in a browser its pass mark (UX-2 to UX-11), sharpens UX-12, and adds UX-14 (independent usability review) and UX-15 (measured after release). Version 2 was approved by the policy owner on 14 Nov 2026 (SCP-11, EE-1 GOV-18). Version 3, of 17 Nov 2026, after the test of a patient-facing screen: UX-13 sets a larger text size for what a patient reads and keeps the contact details visible on phones; UX-16 (acting for another person) is new. Requested by the policy owner on 17 Nov 2026; approved by the policy owner on 17 Nov 2026 (SCP-11, EE-1 GOV-18). Version 4, of 17 Nov 2026, after the patient-safety review of the 17 Nov changes, makes the band of UX-16 show a second identifier when the person acted for is a patient (UX-4), says what the band shows when that identifier is not recorded or is masked, and gives the change its acceptance examples. Drafted by an AI agent at the policy owner's request; approved by the policy owner on 17 Nov 2026 (SCP-11, EE-1 GOV-18).
 
 Open items: (1) no policy sets target times for a product's key tasks (UX-2); default: the product's specification, else the product owner; (2) a product's specification declares the level of each safety check these policies require of it (for example opening a second patient), and says it adopts these policies; default: state both at the specification's next change; decided by the policy owner; (3) whether the independent reviewer of UX-14 may be an AI agent, which follows the open item in EE-1 GOV-17 on human or AI approval; default: a person who did not author the work, who may use AI assistance under their own name; decided by the policy owner.
 
@@ -132,8 +132,10 @@ No published standard sets a maximum number of clicks. The "three-click rule" is
 - Written for a lay reader: plain words, no internal codes or clinical shorthand, one task per screen.
 - Available in the languages the product's market requires, named in its specification (CNT-5).
 - Built for phones first (FND-16), usable with large text (WCAG 1.4.4), and never dependent on a mouse.
-- A patient can always see who to contact and how, in the same place on every screen (ACC-11).
-- *Test:* an automated browser test passes when every patient-facing screen meets the measured browser check (SCP-12) at phone width with text enlarged to 200% (WCAG 1.4.4), and the contact details are present, in the same place, on every screen. Plain wording and one task per screen are checked with lay users (UX-12).
+- A patient can always see who to contact and how, in the same place on every screen, phones included (ACC-11).
+- Text a patient reads is at least 16, and labels at least 14 (FND-7 sets the floor for staff products). Dates keep their ISO form (CNT-1), at that larger size.
+- The navigation shows its words, as every product's does (CMP-11).
+- *Test:* an automated browser test passes when every patient-facing screen meets the measured browser check (SCP-12) at phone width with text enlarged to 200% (WCAG 1.4.4), and the contact details are visible, in the same place, on every screen, at phone width too. Plain wording and one task per screen are checked with lay users (UX-12).
 
 **UX-14 Independent usability review.** [Evidence: record] *Must* before a release that adds or changes a key task (UX-2).
 - A reviewer who did not author the screens reviews them. A session or role the author started does not count as independent (EE-1 GOV-16). Who may act as the reviewer is an open item of this policy.
@@ -148,3 +150,21 @@ No published standard sets a maximum number of clicks. The "three-click rule" is
 - Overrides of safety checks are measured as EE-61 R6 sets out and are not restated here; each module's dashboard shows them (EE-49).
 - The measures are counts and times, never the content of what was entered, and they identify no patient.
 - A key task whose 90th-percentile time exceeds its target for two months running, or a rising retract-and-reorder rate, is recorded as a defect (SCP-13), and the task's row in the register says so. Measures of clinical tasks go to the clinical safety officer role where the product has one.
+
+
+**UX-16 Acting for another person.** [Evidence: test] *Must* wherever a user can act for someone else: a proxy for a patient, a parent for a child, a member of staff for a colleague or a team.
+- While the user acts for another person, a band under the top bar names that person, on every screen, for as long as it lasts ("You are managing Example patient F's appointments"). Where the person is a patient, the band shows a second identifier with the name (UX-4), so two people of one family or one name are told apart: the date of birth where the user is a patient or a proxy, who may not know a record number, and the identifier the product's specification names where the user is staff. The same one is used on every screen. Where that identifier is not recorded for the person, the band says so in words ("date of birth not recorded") and never shows the name alone as if it were complete. On a screen other people may see, the second identifier is masked as CMP-31 says and revealed by the same control as other identifiers; the name stays, since the band exists to name the person. The band has its own tint, which is no status colour (FND-3), and an icon, so it is told apart without colour (ACC-7).
+- Every action that changes something names the person it is for, on the control or in its confirmation ("Cancel Example patient F's visit").
+- Switching to another person is a deliberate step with the person's name; it never happens as a side effect of a filter or a search.
+- *Test:* an automated browser test switches to another person and passes when the band with that person's name, and for a patient a second identifier, is visible on every screen it opens, and every control that changes something carries the name in its label or its confirmation.
+- This clause sets what is shown and stops no user: whether switching person asks for a confirmation is a rule of the product's specification, at the level it declares there (EE-61 R3, R8).
+- *Acceptance examples for version 4* (EE-13 BC-5), which the product's own browser cases prove:
+
+| ID | Kind | Given | When | Then |
+|---|---|---|---|---|
+| UX-16-AC-01 | success | A proxy who acts for a patient | Any screen opens | The band shows the patient's name and date of birth |
+| UX-16-AC-02 | success | A member of staff who acts for a patient | Any screen opens | The band shows the patient's name and the identifier the specification names, the same one on every screen |
+| UX-16-AC-03 | missing | A patient with no date of birth recorded | The band shows to a proxy | It shows the name and says in words that the date of birth is not recorded |
+| UX-16-AC-04 | boundary | Two patients of one name whom one proxy acts for | The proxy switches from one to the other | The band's second identifier differs between them |
+| UX-16-AC-05 | boundary | A screen other people may see, with masking on | The band shows | The name shows and the second identifier is masked, with the reveal control of CMP-31 |
+| UX-16-AC-06 | failure | A band that shows a patient's name with nothing after it | The product's browser test runs | It fails |

@@ -16,6 +16,12 @@
   --bg-aurora-1: #020f1a;
   --bg-aurora-2: #0e3049;
   --bg-aurora-3: #123c48;
+  --bg-aurora-patch-1: #020f1a;   /* the dark theme keeps its straight gradient (UI-2 version 8 changes the light theme only): */
+  --bg-aurora-patch-2: #123c48;   /* the patches equal the end stops and the gradient below is the dark one of version 5 */
+  --bg-gradient: linear-gradient(135deg, var(--bg-aurora-1) 0%, var(--bg-aurora-2) 55%, var(--bg-aurora-3) 100%);
+  --glass-saturate: 100%;
+  --glass-shadow: var(--shadow-md);
+  --card-glass-shadow: none;
   --surface-glass: rgb(1 28 52 / 50%);
   --glass-border: rgb(255 255 255 / 20%);
   --surface: #0f2a44;

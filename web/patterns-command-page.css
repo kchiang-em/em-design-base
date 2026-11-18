@@ -69,11 +69,6 @@
 .step__meta { font-size: var(--text-sm); color: var(--ink-500); }
 .step__meta strong { color: var(--danger-700); }
 .step__now { display: inline-block; margin-left: var(--space-xs); border-radius: var(--radius-pill); background: var(--brand-50); padding: 0 var(--space-sm); font-size: var(--text-xs); color: var(--brand-600); }
-/* filter chips: the counts that filter the rows; a count opens its items (UX-5) */
-.filter-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-.filter-chip { display: inline-flex; min-height: var(--control-h-md); align-items: center; gap: var(--space-xs); border: 1px solid var(--border-control); border-radius: var(--radius-pill); padding: 0 var(--space-md); font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--ink-700); text-decoration: none; }
-.filter-chip svg { width: var(--icon-sm); height: var(--icon-sm); }
-.filter-chip[aria-pressed="true"], .filter-chip[aria-current="true"] { border-color: var(--action-navy); background: var(--action-navy); color: var(--on-solid); }
 /* unit rows (CMP-39): one row per unit, worst first; the row opens the unit. The product sets the columns with --data-cols. */
 .data-rows { display: flex; flex-direction: column; gap: var(--space-xs); font-variant-numeric: tabular-nums; }
 .data-row { display: grid; grid-template-columns: var(--data-cols); align-items: center; gap: var(--space-md); min-height: var(--control-h-2xl); border-left: 4px solid transparent; border-radius: var(--radius-md); background: var(--surface-subtle); padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); color: var(--ink-700); text-decoration: none; }
@@ -146,5 +141,5 @@ a.data-row--action:hover { background: var(--danger-50); }
   .now-card__actions, .now-card__actions > * { flex: 1 1 100%; }
 }
 @media (any-pointer: coarse) {
-  .summary-chip, .jump-btn, .filter-chip { min-height: var(--control-h-xl); }
+  .summary-chip, .jump-btn { min-height: var(--control-h-xl); }
 }
