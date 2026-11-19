@@ -1,8 +1,9 @@
 // flow-kit self-test: a checker is only trusted if it is shown to fail on the defect it claims to find.
 // Each check runs on the correct fixture (it must pass) and on a fixture with one defect switched on (it must fail).
-// Run: npm run selftest (from flow-kit/, after npm install).
+// Run: npm run selftest (from flow-kit/, after npm install). It runs the four part files (part-1-of-4.test.mjs ...) at
+// the same time, each in its own process with its own browser and server; `npm run selftest:serial` runs this file alone.
 
-import { test, before, after } from 'node:test';
+import { test as nodeTest, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,13 +12,19 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { serve } from './server.mjs';
 import { journeys, perWidth, flows } from '../examples/allergy.flow.mjs';
-import { Journey, parseSteps, parseTarget, checkBudget, WIDTHS, measure, composition, popupsOnTop } from '../kit/index.mjs';
+import { Journey, parseSteps, parseTarget, checkBudget, WIDTHS, measure, composition, popupsOnTop, layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, keptInView, withheld, screenUse, REFERENCE_SCREEN } from '../kit/index.mjs';
 
 const register = fileURLToPath(new URL('./ui-tasks.md', import.meta.url));
 const IGNORE = [{ pattern: /\/web\/fonts\//, reason: 'baseline font files, not shipped with the package' }];
 const PHONE = WIDTHS.filter((w) => w.label === 'phone 390');
 let browser;
 let server;
+
+// A part file sets FLOWKIT_PART to [part, parts] before it loads this file: the tests are dealt round, in the order they
+// are written, so the parts between them run every test once and each test exactly as it runs alone.
+const [PART, PARTS] = globalThis.FLOWKIT_PART || [1, 1];
+let dealt = 0;
+const test = (...a) => (dealt++ % PARTS === PART - 1 ? nodeTest(...a) : undefined);
 
 before(async () => { browser = await chromium.launch(); server = await serve(); });
 after(async () => { await browser?.close(); await server?.close(); });
@@ -43,6 +50,8 @@ const CASES = [
   ['small-target', 'ACC-9', /phone 390, patient/, 'width'],
   ['overflow', 'FND-18', /patient/, 'width'],
   ['tiny-text', 'FND-7', /patient/, 'width'],
+  ['px-text', 'FND-7', /text follows the user's text size at 200% text, phone 390, patient/, 'width'],
+  ['fixed-control', 'ACC-11', /nothing cut off at 200% text, phone 390, patient/, 'width'],
   ['icon-off-centre', 'FND-12', /icons centred.*phone 390, patient/, 'width'],
   ['name-only', 'UX-4', /entry dialog/, 'flows'],
   ['name-only', 'UX-4', /look-alike/, 'flows'],
@@ -162,6 +171,283 @@ for (const [name, html, expectOverlap] of [
   });
 }
 
+// FND-21 and UX-17: the layout plan check passes on a screen that keeps its plan and fails on each defect.
+// The page is a toolbar that stays, a list that scrolls, a side part and a short paragraph, at the reference screen.
+const LONG = 'A line of running text that goes on and on across the whole width of a very wide screen. '.repeat(4);
+const planPage = ({ mark = 'always', safety = 'always', rule = 'R-1', inList = false, sideTop = 0, gap = 8, text = 'A short line.', cover = false, marked = true, zone = true, sideSafety = false } = {}) => `
+<body style="margin:0;font:14px sans-serif"><main style="display:flex;height:100vh;flex-direction:column">
+  <div ${marked ? `data-lp="${mark}" data-lp-name="Toolbar"` : ''} style="height:48px">Toolbar
+    <span ${marked ? `data-lp="${safety}" data-lp-safety="${rule}" data-lp-name="Allergy flag"` : ''}>Allergy</span></div>
+  <div aria-label="the list" ${zone ? 'data-lp-zone="main"' : ''} style="min-height:0;flex:1;overflow:auto">
+    ${inList ? '<div data-lp="always" data-lp-name="Row in the list" style="height:40px">Row</div>' : ''}
+    <div style="height:2000px">Rows</div></div>
+  <aside ${marked ? `data-lp="first" data-lp-name="Side part"${sideSafety ? ' data-lp-safety="R-2"' : ''}` : ''} style="height:60px;margin-top:${sideTop}px">
+    <label for="f" style="display:inline-block;width:80px">Name</label><span style="display:inline-block;width:${gap}px"></span><input id="f"></aside>
+  <p style="width:1300px;margin:0">${text}</p>
+  ${cover ? '<div style="position:fixed;top:0;left:0;width:100%;height:48px;background:white">Banner</div>' : ''}
+</main></body>`;
+const planRun = async (options, plan = {}) => {
+  const context = await browser.newContext({ viewport: { width: REFERENCE_SCREEN.width, height: REFERENCE_SCREEN.height } });
+  const page = await context.newPage();
+  await page.setContent(planPage(options));
+  const r = await layoutPlan(page, { root: 'main', ...plan });
+  const use = await screenUse(page, { root: 'main' });
+  await context.close();
+  return { r, use };
+};
+
+test('layout plan: a screen that keeps its plan passes, and the share of the screen in use is a number, not a result', async () => {
+  const { r, use } = await planRun({});
+  assert.deepEqual(r.filter((x) => x.pass !== true).map((x) => `${x.clause} ${x.name}: ${x.detail}`), []);
+  assert.equal(r.length, 8);
+  assert.match(r.find((x) => /still there/.test(x.name)).detail, /1 scrolling part\(s\) scrolled/, 'the list was really scrolled');
+  assert.ok(use.fill > 0 && use.fill < 100 && use.targets === 1 && !('pass' in use), JSON.stringify(use));
+});
+
+for (const [name, options, clause, re] of [
+  ['an element that is always in view scrolls away with the list', { inList: true }, 'FND-21', /still there/],
+  ['an element that is always in view is covered', { cover: true }, 'FND-21', /always in view/],   // at opening and after scrolling
+  ['a first-screen element begins below the first screen', { sideTop: 900 }, 'FND-21', /first screen: on the first screen/],
+  ['a safety element is one tap away', { safety: 'tap' }, 'UX-17', /safety elements are/],
+  ['a safety element names no rule', { rule: ' ' }, 'UX-17', /safety elements are/],
+  ['a safety element sits after the main zone', { sideSafety: true }, 'UX-17', /above or beside the main zone/],
+  ['a mark has a class the plan does not know', { mark: 'sometimes' }, 'UX-17', /layout plan marks/],
+  ['a label is 600 from its field', { gap: 600 }, 'FND-21', /label and its value/],
+  ['a line of running text is far longer than 90 characters', { text: LONG }, 'FND-21', /lines of running text/],
+]) {
+  test(`layout plan catches: ${name}`, async () => {
+    const { r } = await planRun(options);
+    const hit = r.filter((x) => x.clause === clause && re.test(x.name));
+    assert.ok(hit.length >= 1);
+    for (const h of hit) assert.equal(h.pass, false, `${h.name}: ${h.detail}`);
+    assert.deepEqual(r.filter((x) => x.pass === false && !hit.includes(x)).map((x) => `${x.name}: ${x.detail}`), [], 'only the defect switched on is reported');
+  });
+}
+
+test('layout plan: where no main zone is marked, "above or beside the main zone" is skipped, never passed', async () => {
+  const { r } = await planRun({ zone: false, sideSafety: true });
+  const z = r.find((x) => /above or beside the main zone/.test(x.name));
+  assert.equal(z.pass, null, z.detail);
+  assert.equal(r.filter((x) => x.pass === false).length, 0);
+});
+
+test('layout plan: a screen with no marks is skipped, never passed', async () => {
+  const { r } = await planRun({ marked: false });
+  const marks = r.find((x) => /layout plan marks/.test(x.name));
+  assert.equal(marks.pass, null);
+  assert.equal(r.filter((x) => x.pass === false).length, 0);
+});
+
+test('layout plan: a screen that must have a plan and has no marks fails', async () => {
+  const { r } = await planRun({ marked: false }, { required: true });
+  const marks = r.find((x) => /layout plan marks/.test(x.name));
+  assert.equal(marks.pass, false, marks.detail);
+});
+
+// FND-21 and UX-17 at every size: a safety element is on the first screen when the screen opens, or a notice of it is in
+// view and leads to it. The page is a phone: a tall part, then the safety element, with a notice and a tab bar as options.
+const safetyPage = ({ above = 0, notice = '', bar = false, safety = true, rules = 'R-1', focusable = true, deep = false } = {}) => `
+<body style="margin:0;font:14px sans-serif"><main>
+  ${{ '': '', link: '<a href="#s" data-lp-notice="R-1" style="display:block;height:44px">Further down: 1 uncovered session</a>',
+      text: '<p data-lp-notice="R-1" style="margin:0;height:44px">Further down: 1 uncovered session</p>',
+      other: '<a href="#s" data-lp-notice="R-2" style="display:block;height:44px">Further down: 1 other thing</a>',
+      low: '<div style="height:600px"></div><a href="#s" data-lp-notice="R-1" style="display:block;height:44px">Further down</a>',
+      third: '<a href="#s" data-lp-notice="R-3" style="display:block;height:44px">Further down: 2 overdue</a>',
+      part: '<a href="#part" data-lp-notice="R-1" style="display:block;height:44px">Further down: 1 uncovered session</a>',
+      wrong: '<a href="#else" data-lp-notice="R-1" style="display:block;height:44px">Further down: 1 uncovered session</a>' }[notice]}
+  <div id="else" style="height:${above}px">Other parts</div>
+  <div id="part" tabindex="-1">${deep ? '<div style="height:900px">A long part</div>' : ''}
+  <div id="s" ${focusable ? 'tabindex="-1"' : ''} ${safety ? `data-lp="first" data-lp-safety="${rules}" data-lp-name="Uncovered session"` : ''} style="height:60px">Uncovered session</div></div>
+  <div style="height:900px">What follows</div>
+  ${bar ? '<nav style="position:fixed;left:0;bottom:0;width:100%;height:56px;background:white">Tabs</nav>' : ''}
+</main></body>`;
+for (const [name, options, pass, re] of [
+  ['a safety element in view passes', { above: 100 }, true, /1 element\(s\)$/],
+  ['a safety element below the first screen fails', { above: 900 }, false, /Uncovered session \(R-1\): not on the first screen .* no notice of it is on the screen/],
+  ['a safety element below the first screen with a notice in view that links to it passes', { above: 900, notice: 'link' }, true, /1 by a notice in view/],
+  ['a notice that is not a link to the element fails', { above: 900, notice: 'text' }, false, /does not lead to it/],
+  ['a notice of another rule fails', { above: 900, notice: 'other' }, false, /no notice of it is on the screen/],
+  ['an element with two rules is stood in for by a notice of either', { above: 900, notice: 'third', rules: 'R-1 R-3' }, true, /1 by a notice in view/],
+  ['a notice that is itself below the first screen fails', { above: 900, notice: 'low' }, false, /the notice of it is not wholly in view/],
+  ['a safety element whose part in view is under a bar held over the page fails', { above: 520, bar: true }, false, /covered by another element/],
+  ['a screen with no safety element is skipped, never passed', { safety: false }, null, /skipped/],
+]) {
+  test(`safety on the first screen: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
+    const page = await context.newPage();
+    await page.setContent(safetyPage(options));
+    const r = await safetyOnFirstScreen(page, { root: 'main', label: 'phone 320' });
+    await context.close();
+    assert.equal(r.pass, pass, r.detail);
+    assert.match(r.detail, re);
+    assert.equal(r.clause, 'UX-17');
+    assert.match(r.name, /phone 320, 320×568/);
+  });
+}
+
+// FND-21 short screens: under 568 high nothing is held and the page scrolls as one part.
+const shortPage = ({ shell = false, bar = false, own = false, stick = false, first = 'safety' } = {}) => `
+<body style="margin:0;font:14px sans-serif">
+<div style="${shell ? 'display:flex;flex-direction:column;height:100vh' : ''}">
+  <header style="height:150px;flex:none">Page header</header>
+  <div id="scroll" style="${shell ? 'flex:1;min-height:0;overflow:auto' : ''}">
+    <main>
+      ${stick ? '<div style="position:sticky;top:0;height:40px;background:white">Held toolbar</div>' : ''}
+      ${first === 'toolbar' ? '<div style="height:60px">Toolbar</div>' : ''}
+      <div style="height:60px"><p data-lp="first" data-lp-safety="R-1" data-lp-name="Overdue" style="margin:0">1 overdue</p></div>
+      <div style="height:${own ? 120 : 900}px;${own ? 'overflow:auto' : ''}" aria-label="The list"><div style="height:900px">Rows</div></div>
+    </main>
+  </div>
+  ${bar ? '<nav class="sidebar" style="height:56px;flex:none">Tabs</nav>' : ''}
+</div></body>`;
+for (const [name, options, size, pass, re] of [
+  ['a page that scrolls as a whole and opens with its safety element passes', {}, [568, 320], true, /320 of 320 high; the screen opens with a safety element/],
+  ['a header held above the part that scrolls fails', { shell: true }, [568, 320], false, /150 of 320 is held outside the part that scrolls/],
+  ['a tab bar across the width is the navigation and is allowed, but the header above it still fails', { shell: true, bar: true }, [568, 320], false, /150 of 320 is held/],
+  ['a part of the screen that scrolls on its own fails', { own: true }, [568, 320], false, /scrolls on its own: The list/],
+  ['a part that sticks to the top of the page fails', { stick: true }, [568, 320], false, /held over the page/],
+  ['a screen that opens with a part holding no safety element fails', { first: 'toolbar' }, [568, 320], false, /holds no safety element and no notice/],
+  ['a page 568 high or more is skipped, never passed', { shell: true }, [320, 568], null, /skipped/],
+]) {
+  test(`short screen: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: size[0], height: size[1] } });
+    const page = await context.newPage();
+    await page.setContent(shortPage(options));
+    const r = await shortScreen(page, { screen: 'main', label: 'short' });
+    await context.close();
+    assert.equal(r.pass, pass, r.detail);
+    assert.match(r.detail, re);
+    assert.equal(r.clause, 'FND-21');
+  });
+}
+
+// UX-17 "leads to the element in one step": a notice in view is used, and the element must then be on the screen with the focus.
+for (const [name, options, pass, re] of [
+  ['a notice that brings its element onto the screen and moves the focus to it passes', { above: 900, notice: 'link' }, true, /^1 notice\(s\)$/],
+  ['a notice whose element cannot take the focus fails', { above: 900, notice: 'link', focusable: false }, false, /the keyboard focus does not move to the element/],
+  ['a notice that links to a part whose start does not show the element fails', { above: 900, notice: 'part', deep: true }, false, /after the step the element is not on the first screen/],
+  ['a notice that links somewhere else fails', { above: 900, notice: 'wrong' }, false, /is not a link to an element that carries its rule/],
+  ['a screen with no notice in view is skipped, never passed', { above: 100 }, null, /skipped/],
+]) {
+  test(`a notice leads to its element: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
+    const page = await context.newPage();
+    await page.setContent(safetyPage(options));
+    const r = await noticeLeads(page, { root: 'main', label: 'phone 320' });
+    const top = await page.evaluate(() => document.scrollingElement.scrollTop);
+    await context.close();
+    assert.equal(r.pass, pass, r.detail);
+    assert.match(r.detail, re);
+    assert.equal(r.clause, 'UX-17');
+    assert.equal(top, 0, 'the screen is put back as it was');
+  });
+}
+
+// UX-6: the main action is the element the plan marks, in the place that is shown at this size.
+test('main action: the marked element that is shown is found, a selector is tried after the mark, and none is null', async () => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
+  const page = await context.newPage();
+  await page.setContent('<main><button data-lp-main style="display:none">Add (toolbar)</button><div class="notes"><button data-lp-main>Add (notes)</button></div><button data-lp-main id="foot">Add (foot)</button></main>');
+  assert.equal(await (await mainActionOf(page, { ignore: ['.notes'] })).getAttribute('id'), 'foot');
+  await page.setContent('<main><button class="close">Close</button></main>');
+  assert.equal(await mainActionOf(page), null);
+  assert.equal(await (await mainActionOf(page, { also: ['.close'] })).textContent(), 'Close');
+  await context.close();
+});
+
+// ACC-11 (WCAG 2.4.11): a control that takes the focus is not wholly hidden behind a part held at the foot of the screen.
+// The page is a phone: twelve fields in a part that scrolls, and a bar held at its foot.
+const heldPage = ({ clear = false, bar = true, fields = 12, rail = false } = {}) => `
+<body style="margin:0;font:14px sans-serif">${rail ? '<style>#rail{position:fixed;z-index:5;left:0;top:0;width:40px;height:100%;background:#ddd;transition:width .4s}#rail:focus-within{width:300px}</style><nav id="rail"><button>Menu</button></nav>' : ''}
+<main style="height:100vh;overflow:auto${rail ? ';margin-left:50px' : ''}">
+  ${Array.from({ length: fields }, (_, i) => `<p style="margin:0;height:60px"><input aria-label="Field ${i + 1}" style="height:40px${clear ? ';scroll-margin-bottom:120px' : ''}"></p>`).join('')}
+  ${bar ? '<div style="position:sticky;bottom:0;height:100px;background:white"><button>Close</button></div>' : ''}
+</main></body>`;
+for (const [name, options, pass, re] of [
+  ['a field that takes the focus under the held bar fails', {}, false, /wholly hidden when focused: input "Field/],
+  ['fields that scroll clear of the held bar pass', { clear: true }, true, /13 stop\(s\)/],
+  ['a page with no held bar passes', { bar: false }, true, /12 stop\(s\)/],
+  ['a rail that opens over the fields while it has the focus, and closes with a transition, passes once it has closed', { bar: false, rail: true }, true, /^12 stop\(s\)$/],
+  ['a screen with nothing that takes the focus is skipped, never passed', { bar: false, fields: 0 }, null, /skipped/],
+]) {
+  test(`focus behind a held part: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
+    const page = await context.newPage();
+    await page.setContent(heldPage(options));
+    const r = await focusNotHidden(page, { screen: 'main', label: 'phone 320' });
+    await context.close();
+    assert.equal(r.pass, pass, r.detail);
+    assert.match(r.detail, re);
+    assert.equal(r.clause, 'ACC-11');
+  });
+}
+
+// FND-21 and CMP-50: what is always in view stays when the user filters, searches, sorts or collapses a part.
+// The page is a pinned strip of three items above a list, with buttons that stand for the product's filters.
+const keptPage = `
+<body style="margin:0;font:14px sans-serif"><main>
+  <div id="strip" data-lp="always" data-lp-name="Pinned strip" style="height:60px"><ul style="margin:0">
+    <li class="pin">Overdue A</li><li class="pin">Overdue B</li><li class="pin">Overdue C</li></ul></div>
+  <div id="rows"><p>Row 1</p><p>Row 2</p></div>
+  <button id="good" onclick="document.querySelector('#rows p').hidden = true">narrows the list only</button>
+  <button id="hide" onclick="document.getElementById('strip').style.display = 'none'">hides the strip</button>
+  <button id="gone" onclick="document.getElementById('strip').remove()">removes the strip</button>
+  <button id="drop" onclick="document.querySelector('.pin').hidden = true">hides one pinned item</button>
+  <button id="push" onclick="document.querySelector('main').insertAdjacentHTML('afterbegin', '<div style=&quot;height:900px&quot;>Banner</div>')">pushes the strip off the screen</button>
+  <button id="redraw" onclick="var o = document.getElementById('strip'); o.replaceWith(o.cloneNode(true))">draws the strip again</button>
+</main></body>`;
+const keptRun = async (id, options = { items: ['.pin'] }) => {
+  const context = await browser.newContext({ viewport: { width: REFERENCE_SCREEN.width, height: REFERENCE_SCREEN.height } });
+  const page = await context.newPage();
+  await page.setContent(keptPage);
+  const r = await keptInView(page, [{ name: `"${id}"`, run: (p) => p.evaluate((x) => document.getElementById(x).click(), id) }], { root: 'main', ...options });
+  await context.close();
+  return r[0];
+};
+for (const [id, pass, re] of [
+  ['good', true, /1 element\(s\), 3 item\(s\) still shown/],
+  ['redraw', true, /1 element/],
+  ['hide', false, /Pinned strip: not shown/],
+  ['gone', false, /Pinned strip: no longer on the screen/],
+  ['drop', false, /fewer items shown \(\.pin: 3 before, 2 after\)/],
+  ['push', false, /Pinned strip: outside the screen/],
+]) {
+  const what = { good: 'narrows the list only', redraw: 'draws the strip again', hide: 'hides the strip', gone: 'removes the strip', drop: 'hides one pinned item', push: 'pushes the strip off the screen' }[id];
+  test(`kept in view: a step that ${what} ${pass ? 'passes' : 'fails'}`, async () => {
+    const r = await keptRun(id);
+    assert.equal(r.pass, pass, r.detail);
+    assert.match(r.detail, re);
+    assert.equal(r.clause, 'FND-21');
+  });
+}
+test('kept in view: a screen with nothing marked always in view and no items named is skipped, never passed', async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.setContent('<main><p>Nothing marked</p></main>');
+  const r = await keptInView(page, [{ name: 'nothing', run: async () => {} }], { root: 'main' });
+  await context.close();
+  assert.equal(r[0].pass, null);
+});
+
+// UX-17 "never before" and CMP-51: a withheld figure is nowhere in the page before the user commits their own.
+const blindPage = (where) => `
+<body><main><h1>Count the cash</h1><label for="c">Cash counted</label><input id="c">
+  ${{ none: '', text: '<p>Expected RM 1,250.00</p>', attribute: '<p data-expected="1250.00">Expected after you count</p>',
+      hidden: '<input type="hidden" id="e">', script: '<script>window.state = { expected: 1250.00 + 0, shown: "1250.00" };</' + 'script>',
+      notes: '<div class="notes">After the close the screen shows RM 1,250.00</div>' }[where]}
+</main></body>`;
+for (const [where, pass] of [['none', true], ['text', false], ['attribute', false], ['hidden', false], ['script', false], ['notes', true]]) {
+  test(`withheld figure: ${where === 'none' ? 'a page without it passes' : where === 'notes' ? 'a figure only in a part that is not the screen passes' : `a figure in the page's ${where === 'hidden' ? 'hidden field' : where} fails`}`, async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.setContent(blindPage(where));
+    if (where === 'hidden') await page.evaluate(() => { document.getElementById('e').value = '1250.00'; });
+    const r = await withheld(page, ['1,250.00'], { ignore: ['.notes'] });
+    await context.close();
+    assert.equal(r.pass, pass, r.detail);
+    assert.equal(r.clause, 'CMP-51');
+  });
+}
 // UI-8 page composition: the plain test page passes every clause at 1440 x 900, and each defect fails the clause it breaks.
 const compose = async (defect, variant, opts = {}, viewport = { width: 1440, height: 900 }) => {
   const context = await browser.newContext({ viewport });
@@ -285,6 +571,39 @@ for (const [name, style, off] of [
     await page.setContent(`<span class="kind-tile" role="img" aria-label="Kind" style="${style}"><svg width="22" height="22" viewBox="0 0 24 24" style="display:block"><circle cx="12" cy="12" r="8"/></svg></span>`);
     const r = (await measure(page, { touch: false, label: 'tile' })).find((x) => x.clause === 'FND-12');
     assert.equal(r.pass, !off, r.detail);
+    await context.close();
+  });
+}
+
+// FND-7 line height: text at the default 'normal' and running text tighter than 1.5 are reported
+for (const [name, style, ok] of [
+  ['a set line height passes', 'body{line-height:1.5} h2{line-height:1.25}', true],
+  ['the default line height is reported', 'body{line-height:normal}', false],
+  ['a paragraph tighter than 1.5 is reported', 'body{line-height:1.5} p{line-height:1.2}', false],
+  ['a heading at the running text\'s 1.5 is reported', 'body{line-height:1.5}', false],
+]) {
+  test(`FND-7 line height: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    await page.setContent(`<style>${style}</style><h2>Heading</h2><p>A paragraph of running text.</p>`);
+    const r = (await measure(page, { touch: false, label: 'leading' })).find((x) => x.name.startsWith('line height'));
+    assert.equal(r.pass, ok, r.detail);
+    await context.close();
+  });
+}
+
+// FND-8 grouping: a label is at most half as far from its own field as from the field above it
+for (const [name, labelGap, fieldGap, ok] of [
+  ['a label close to its field passes', 8, 20, true],
+  ['a label as far from its field as from the one above is reported', 16, 16, false],
+]) {
+  test(`FND-8 grouping: ${name}`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    await page.setContent(`<style>body{line-height:1.5} form{display:grid;gap:${fieldGap}px;width:320px} label{display:block;margin-bottom:${labelGap}px} input{display:block;height:40px}</style>
+      <form><div><label for="a">First</label><input id="a"></div><div><label for="b">Second</label><input id="b"></div></form>`);
+    const r = (await measure(page, { touch: false, label: 'grouping' })).find((x) => x.clause === 'FND-8');
+    assert.equal(r.pass, ok, r.detail);
     await context.close();
   });
 }

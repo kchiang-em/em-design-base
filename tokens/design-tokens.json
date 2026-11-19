@@ -515,64 +515,102 @@
       "$description": "codes and identifiers only (FND-5)"
     },
     "text-xs": {
-      "$value": "13px",
+      "$value": "0.8125rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "FND-7: rem, so text follows the user's text size; 13px at the default 16"
     },
     "text-sm": {
-      "$value": "14px",
+      "$value": "0.875rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "14px at the default"
     },
     "text-base": {
-      "$value": "15px",
+      "$value": "0.9375rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "15px at the default"
     },
     "text-md": {
-      "$value": "16px",
+      "$value": "1rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "16px at the default"
     },
     "text-lg": {
-      "$value": "18px",
+      "$value": "1.125rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "18px at the default"
     },
     "text-xl": {
-      "$value": "20px",
+      "$value": "1.25rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "20px at the default"
     },
     "text-2xl": {
-      "$value": "26px",
+      "$value": "1.625rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "26px at the default"
     },
     "text-3xl": {
-      "$value": "36px",
+      "$value": "2.25rem",
       "$type": "dimension",
-      "$group": "type"
+      "$group": "type",
+      "$description": "36px at the default"
+    },
+    "leading-tight": {
+      "$value": "1.15",
+      "$type": "number",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
+      "$description": "large numerals, 20 and larger"
+    },
+    "leading-heading": {
+      "$value": "1.25",
+      "$type": "number",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
+      "$description": "headings"
+    },
+    "leading-ui": {
+      "$value": "1.3",
+      "$type": "number",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
+      "$description": "labels, buttons, tags, the title of a list row or calendar entry"
+    },
+    "leading-body": {
+      "$value": "1.5",
+      "$type": "number",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
+      "$description": "running text: anything that may wrap; never tighter"
+    },
+    "leading-read": {
+      "$value": "1.6",
+      "$type": "number",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
+      "$description": "long reading: a document view, clinical narrative"
     },
     "weight-medium": {
       "$value": "400",
       "$type": "fontWeight",
-      "$group": "type"
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'"
     },
     "weight-semibold": {
       "$value": "700",
       "$type": "fontWeight",
-      "$group": "type"
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'"
     },
     "weight-bold": {
       "$value": "700",
       "$type": "fontWeight",
-      "$group": "type"
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'"
     },
     "weight-display": {
       "$value": "600",
       "$type": "fontWeight",
-      "$group": "type",
+      "$group": "line height (FND-7): a ratio of the text size, never the default 'normal'",
       "$description": "the display face only (FND-5)"
     },
     "space-2xs": {
@@ -624,6 +662,34 @@
       "$value": "64px",
       "$type": "dimension",
       "$group": "spacing (4px grid)"
+    },
+    "label-gap": {
+      "$value": "{space-sm}",
+      "$type": "dimension",
+      "$group": "grouping (FND-8): each level of grouping at least one step larger than the level inside it",
+      "$resolved": "8px",
+      "$description": "a label to its own field: at most half of --field-gap"
+    },
+    "icon-text-gap": {
+      "$value": "{space-sm}",
+      "$type": "dimension",
+      "$group": "grouping (FND-8): each level of grouping at least one step larger than the level inside it",
+      "$resolved": "8px",
+      "$description": "an icon to its text"
+    },
+    "field-gap": {
+      "$value": "{space-xl}",
+      "$type": "dimension",
+      "$group": "grouping (FND-8): each level of grouping at least one step larger than the level inside it",
+      "$resolved": "20px",
+      "$description": "one field to the next in a form"
+    },
+    "form-section-gap": {
+      "$value": "{space-3xl}",
+      "$type": "dimension",
+      "$group": "grouping (FND-8): each level of grouping at least one step larger than the level inside it",
+      "$resolved": "32px",
+      "$description": "one section of a long form to the next"
     },
     "radius-sm": {
       "$value": "4px",
@@ -685,29 +751,34 @@
   },
   "component": {
     "control-h-sm": {
-      "$value": "32px",
+      "$value": "2rem",
       "$type": "dimension",
-      "$group": "control size scale: every button, field and trigger takes one of these heights"
+      "$group": "control size scale: every button, field and trigger takes one of these heights",
+      "$description": "FND-9: rem, so a control grows with its text; 32px at the default 16"
     },
     "control-h-md": {
-      "$value": "36px",
+      "$value": "2.25rem",
       "$type": "dimension",
-      "$group": "control size scale: every button, field and trigger takes one of these heights"
+      "$group": "control size scale: every button, field and trigger takes one of these heights",
+      "$description": "36px at the default"
     },
     "control-h-lg": {
-      "$value": "40px",
+      "$value": "2.5rem",
       "$type": "dimension",
-      "$group": "control size scale: every button, field and trigger takes one of these heights"
+      "$group": "control size scale: every button, field and trigger takes one of these heights",
+      "$description": "40px at the default"
     },
     "control-h-xl": {
-      "$value": "44px",
+      "$value": "2.75rem",
       "$type": "dimension",
-      "$group": "control size scale: every button, field and trigger takes one of these heights"
+      "$group": "control size scale: every button, field and trigger takes one of these heights",
+      "$description": "44px at the default"
     },
     "control-h-2xl": {
-      "$value": "48px",
+      "$value": "3rem",
       "$type": "dimension",
-      "$group": "control size scale: every button, field and trigger takes one of these heights"
+      "$group": "control size scale: every button, field and trigger takes one of these heights",
+      "$description": "48px at the default"
     },
     "control-radius": {
       "$value": "{radius-md}",
@@ -773,13 +844,13 @@
       "$value": "{control-h-2xl}",
       "$type": "dimension",
       "$group": "text field",
-      "$resolved": "48px"
+      "$resolved": "3rem"
     },
     "field-h-compact": {
       "$value": "{control-h-xl}",
       "$type": "dimension",
       "$group": "text field",
-      "$resolved": "44px"
+      "$resolved": "2.75rem"
     },
     "field-padding-x": {
       "$value": "{space-lg}",
@@ -857,7 +928,7 @@
       "$value": "{control-h-2xl}",
       "$type": "dimension",
       "$group": "button: primary (solid navy)",
-      "$resolved": "48px"
+      "$resolved": "3rem"
     },
     "btn-primary-padding-x": {
       "$value": "{space-xl}",
@@ -916,7 +987,7 @@
       "$value": "{control-h-lg}",
       "$type": "dimension",
       "$group": "button: secondary (white, tinted border)",
-      "$resolved": "40px"
+      "$resolved": "2.5rem"
     },
     "btn-secondary-padding-x": {
       "$value": "{space-lg}",
@@ -976,7 +1047,7 @@
       "$value": "{control-h-sm}",
       "$type": "dimension",
       "$group": "button: outline (compact, for rows and cards)",
-      "$resolved": "32px"
+      "$resolved": "2rem"
     },
     "btn-outline-fg": {
       "$value": "{ink-500}",
@@ -1042,7 +1113,7 @@
       "$value": "{control-h-xl}",
       "$type": "dimension",
       "$group": "button: danger solid (clear all filters)",
-      "$resolved": "44px"
+      "$resolved": "2.75rem"
     },
     "btn-danger-padding-x": {
       "$value": "{space-lg}",
@@ -1097,7 +1168,7 @@
       "$value": "{text-sm}",
       "$type": "dimension",
       "$group": "button: danger solid (clear all filters)",
-      "$resolved": "14px"
+      "$resolved": "0.875rem"
     },
     "btn-danger-font-weight": {
       "$value": "{weight-bold}",
@@ -1114,14 +1185,14 @@
       "$value": "{btn-danger-h}",
       "$type": "dimension",
       "$group": "button: danger solid (clear all filters)",
-      "$resolved": "44px",
+      "$resolved": "2.75rem",
       "$description": "icon-only: a square the same size as the button height"
     },
     "btn-icon-size": {
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "button: icon only (square, outlined)",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "btn-icon-fg": {
       "$value": "{ink-400}",
@@ -1169,7 +1240,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "button: tinted arrow (resident row action)",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "btn-tint-bg": {
       "$value": "{brand-50}",
@@ -1199,7 +1270,7 @@
       "$value": "{control-h-xl}",
       "$type": "dimension",
       "$group": "button: inverse (white, on a dark brand card)",
-      "$resolved": "44px"
+      "$resolved": "2.75rem"
     },
     "btn-inverse-bg": {
       "$value": "{white}",
@@ -1303,7 +1374,7 @@
       "$value": "{control-h-sm}",
       "$type": "dimension",
       "$group": "pagination",
-      "$resolved": "32px"
+      "$resolved": "2rem"
     },
     "pager-btn-padding-x": {
       "$value": "{space-sm}",
@@ -1412,7 +1483,7 @@
       "$resolved": "4px"
     },
     "pager-compact-breakpoint": {
-      "$value": "1100px",
+      "$value": "68.75em",
       "$type": "dimension",
       "$group": "pagination: text variant (labelled First / Previous / Next / Last; icon-only below the compact breakpoint)",
       "$description": "documentation token: CSS media queries cannot read custom properties, so components.css repeats this value (the token export checks they match)"
@@ -1421,7 +1492,7 @@
       "$value": "{control-h-sm}",
       "$type": "dimension",
       "$group": "dropdown (single select) and multi-select",
-      "$resolved": "32px"
+      "$resolved": "2rem"
     },
     "dd-trigger-bg": {
       "$value": "{surface}",
@@ -1593,7 +1664,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "dropdown (single select) and multi-select",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "ms-empty-fg": {
       "$value": "{ink-400}",
@@ -1661,7 +1732,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "dd-option-icon-size": {
       "$value": "14px",
@@ -1689,7 +1760,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "dd-sm-font-weight": {
       "$value": "{weight-semibold}",
@@ -1706,7 +1777,7 @@
       "$value": "{field-h-compact}",
       "$type": "dimension",
       "$group": "dropdown: field variant (sits in the filter bar, same height and look as a text field)",
-      "$resolved": "44px"
+      "$resolved": "2.75rem"
     },
     "dd-field-padding-left": {
       "$value": "{space-md}",
@@ -1724,7 +1795,7 @@
       "$value": "{text-sm}",
       "$type": "dimension",
       "$group": "dropdown: field variant (sits in the filter bar, same height and look as a text field)",
-      "$resolved": "14px"
+      "$resolved": "0.875rem"
     },
     "dd-field-chevron-right": {
       "$value": "13px",
@@ -1759,7 +1830,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "dropdown: field variant (sits in the filter bar, same height and look as a text field)",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "ms-chevron-right": {
       "$value": "13px",
@@ -1797,7 +1868,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "dropdown: field variant (sits in the filter bar, same height and look as a text field)",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "ms-search-icon-right": {
       "$value": "20px",
@@ -1824,7 +1895,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "dropdown: field variant (sits in the filter bar, same height and look as a text field)",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "checkbox-size": {
       "$value": "18px",
@@ -1963,7 +2034,7 @@
       "$value": "{control-h-xl}",
       "$type": "dimension",
       "$group": "the navy of the filled navy controls (primary button, selected chip, current step, current page, checked box): the navigation's own tone, the glass navy as it shows over the aurora, so the controls and the navigation read as one navy; the dark theme uses the light brand blue (tokens-dark.css)",
-      "$resolved": "44px"
+      "$resolved": "2.75rem"
     },
     "nav-fg": {
       "$value": "{white-80}",
@@ -2069,13 +2140,13 @@
       "$group": "sidebar: collapsed rail, expanded panel, toggle button"
     },
     "content-compact-breakpoint": {
-      "$value": "720px",
+      "$value": "45rem",
       "$type": "dimension",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
       "$description": "documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match"
     },
     "phone-breakpoint": {
-      "$value": "767px",
+      "$value": "47.9375em",
       "$type": "dimension",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
       "$description": "documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css"
@@ -2096,7 +2167,7 @@
       "$value": "{text-xs}",
       "$type": "dimension",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "13px"
+      "$resolved": "0.8125rem"
     },
     "nav-tab-avatar-size": {
       "$value": "28px",
@@ -2126,7 +2197,7 @@
       "$value": "calc(({nav-item-h} - {nav-icon-size}) / 2)",
       "$type": "other",
       "$group": "sidebar: collapsed rail, expanded panel, toggle button",
-      "$resolved": "calc((44px - 24px) / 2)",
+      "$resolved": "calc((2.75rem - 24px) / 2)",
       "$description": "centres the icon in the item's square (44 - 24) / 2 = 10, whatever the sizes (CMP-11)"
     },
     "nav-logo-inset": {
@@ -2292,7 +2363,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "password eye (show/hide) button, inside the field",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "pw-eye-icon-size": {
       "$value": "20px",
@@ -2346,7 +2417,7 @@
       "$value": "calc({pw-eye-size} + {pw-eye-inset} + {space-xs})",
       "$type": "other",
       "$group": "password eye (show/hide) button, inside the field",
-      "$resolved": "calc(36px + 8px + 4px)"
+      "$resolved": "calc(2.25rem + 8px + 4px)"
     },
     "remember-gap": {
       "$value": "{space-md}",
@@ -2358,7 +2429,7 @@
       "$value": "{text-base}",
       "$type": "dimension",
       "$group": "\"Remember this device\" row (the box uses --checkbox-*)",
-      "$resolved": "15px"
+      "$resolved": "0.9375rem"
     },
     "remember-weight": {
       "$value": "{weight-medium}",
@@ -2393,7 +2464,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "App top bar (CMP-22): the page title, the current context and the account, across the top of the main area",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "context-chip-bg": {
       "$value": "{surface-subtle}",
@@ -2417,7 +2488,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "App top bar (CMP-22): the page title, the current context and the account, across the top of the main area",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "account-avatar-bg": {
       "$value": "{brand-100}",
@@ -2456,7 +2527,7 @@
       "$value": "{control-h-md}",
       "$type": "dimension",
       "$group": "List-detail layout (CMP-23)",
-      "$resolved": "36px"
+      "$resolved": "2.25rem"
     },
     "ld-item-bg-hover": {
       "$value": "{surface-subtle}",
@@ -2510,7 +2581,7 @@
       "$value": "{control-h-2xl}",
       "$type": "dimension",
       "$group": "Tabs (CMP-24)",
-      "$resolved": "48px"
+      "$resolved": "3rem"
     },
     "tab-icon-size": {
       "$value": "16px",
@@ -2568,7 +2639,7 @@
       "$value": "{control-h-sm}",
       "$type": "dimension",
       "$group": "Chips (CMP-25)",
-      "$resolved": "32px"
+      "$resolved": "2rem"
     },
     "chip-bg": {
       "$value": "{surface-subtle}",
@@ -2620,7 +2691,7 @@
       "$value": "{control-h-2xl}",
       "$type": "dimension",
       "$group": "Stat card (CMP-26)",
-      "$resolved": "48px"
+      "$resolved": "3rem"
     },
     "stat-icon-bg": {
       "$value": "{brand-50}",
@@ -2638,7 +2709,7 @@
       "$value": "{text-2xl}",
       "$type": "dimension",
       "$group": "Stat card (CMP-26)",
-      "$resolved": "26px"
+      "$resolved": "1.625rem"
     },
     "check-grid-min-w": {
       "$value": "180px",
@@ -2966,23 +3037,23 @@
       "$description": "events in time"
     },
     "patient-text-xs": {
-      "$value": "14px",
+      "$value": "0.875rem",
       "$type": "dimension",
       "$group": "page composition (UI-8): the grid of cards and the visual parts every card carries (LAY-1 to LAY-6)",
-      "$description": "a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14"
+      "$description": "a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14 (px at the default text size; rem, FND-7)"
     },
     "patient-text-sm": {
-      "$value": "16px",
+      "$value": "1rem",
       "$type": "dimension",
       "$group": "page composition (UI-8): the grid of cards and the visual parts every card carries (LAY-1 to LAY-6)"
     },
     "patient-text-base": {
-      "$value": "17px",
+      "$value": "1.0625rem",
       "$type": "dimension",
       "$group": "page composition (UI-8): the grid of cards and the visual parts every card carries (LAY-1 to LAY-6)"
     },
     "patient-text-md": {
-      "$value": "18px",
+      "$value": "1.125rem",
       "$type": "dimension",
       "$group": "page composition (UI-8): the grid of cards and the visual parts every card carries (LAY-1 to LAY-6)"
     },

@@ -17,7 +17,7 @@
 //   ACC-11 axe-core WCAG 2.2 AA scan (skipped, not passed, when axe-core is not installed)
 
 import {
-  Journey, checkBudget, WIDTHS, contextFor, a11y, measure, themeParity, watchErrors, errorsResult,
+  Journey, checkBudget, WIDTHS, contextFor, a11y, measure, themeParity, largeText, watchErrors, errorsResult,
   inFirstViewport, onEveryTab, identifiers, toldApart, distinctWithoutColour, backRestores,
   countOpensItems, draftSurvives, updatesInPlace,
 } from '../kit/index.mjs';
@@ -96,6 +96,7 @@ export async function perWidth({ browser, base, defects = [], widths = WIDTHS, a
     out.push(await identifiers(page.locator('body'), IDS.map((s) => `#patient-banner ${s}`), { name: `banner identifiers at ${w.label}` }));
     out.push(...(await measure(page, { touch: w.touch, label: `${w.label}, patient` })));
     if (!w.touch || w.label === 'phone 390') out.push(await themeParity(page, { label: `${w.label}, patient` }));
+    if (!w.touch || w.label === 'phone 390') out.push(...(await largeText(page, { touch: w.touch, label: `${w.label}, patient` })));   // FND-7, ACC-11: the user's text size at 200%
     await page.goto(`${base}ward.html`);
     out.push(...(await measure(page, { touch: w.touch, label: `${w.label}, ward list` })));
     out.push(errorsResult(errors, w.label));

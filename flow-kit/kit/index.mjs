@@ -8,6 +8,8 @@ export { OPERATORS, seconds as klmSeconds } from './klm.mjs';
 export { findRegister, readRegister, checkBudget, parseSteps, parseTarget } from './budget.mjs';
 export { inFirstViewport, onEveryTab, identifiers, toldApart, distinctWithoutColour, backRestores, countOpensItems, draftSurvives, updatesInPlace, snapshot, settle } from './invariants.mjs';
 export { measure, themeParity, watchErrors, errorsResult } from './measured.mjs';
+export { layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, neutralPointer, keptInView, withheld, screenUse, REFERENCE_SCREEN, BETWEEN_SIZES, SHORT_SIZES, MAIN_ZONE } from './layout.mjs';
+export { largeText, setTextSize } from './large-text.mjs';
 export { composition, safetyContent, taskIdentity, CARDS, FURNITURE } from './composition.mjs';
 export { popupsOnTop } from './popups.mjs';
 

@@ -26,7 +26,7 @@
 .now-card__text { min-width: 0; margin-right: auto; }
 .now-card h2 { font-size: var(--text-xl); letter-spacing: -.02em; color: var(--ink-900); }
 .now-card__text p { font-size: var(--text-sm); color: var(--ink-600); }
-.now-card__clock { display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--now-fg); }
+.now-card__clock { display: flex; flex-direction: column; align-items: center; line-height: var(--leading-tight); color: var(--now-fg); }
 .now-card__clock strong { font-size: var(--text-3xl); font-variant-numeric: tabular-nums; }
 .now-card__clock span { font-size: var(--text-xs); font-weight: var(--weight-bold); }
 .now-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -125,10 +125,10 @@ a.data-row--action:hover { background: var(--danger-50); }
 .gap-bars__val { text-align: right; font-variant-numeric: tabular-nums; }
 .gap-bars__val strong { color: var(--danger-700); }
 /* in a narrower content area (FND-18), and on phones (FND-16) */
-@container content (max-width: 1180px) {
+@container content (max-width: 73.75rem) {
   .summary-cards, .command-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@container content (max-width: 860px) {
+@container content (max-width: 53.75rem) {
   .data-row--head { display: none; }
   .data-row { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); padding: var(--space-md); }
   .data-row__key, .data-row__status, .data-row__bar { grid-column: 1 / -1; }

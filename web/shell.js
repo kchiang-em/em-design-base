@@ -1,7 +1,9 @@
 /* shell.js: the behaviour every screen's app shell shares (the only script the baseline ships).
    Load it at the end of <body>:  <script src="shell.js"></script>  (from the same folder as the web styles).
    - Navigation (CMP-11): with a mouse, the icon rail opens over the page on hover or keyboard focus and closes when the
-     pointer leaves or on Escape. On any touch screen it is the fixed labelled rail and nothing opens.
+     pointer leaves or on Escape. It opens on hover only where (hover: hover) and (pointer: fine) match, the same on a touch
+     screen that has a mouse; it never opens or stays open while a control in the main area has the keyboard focus (ACC-11,
+     WCAG 2.4.11). Touch alone: the fixed labelled rail and nothing opens.
    - Account menus (ACC-10) and the theme switch (FND-15), which sits in the account menu as a menu item with
      data-theme-toggle and role="menuitemcheckbox". The older form, a button with id="theme" holding an svg, it shows the mode it
      will switch to (a moon in light, a sun in dark; PrimeIcons) and remembers the choice for the session.
@@ -9,17 +11,22 @@
    Taken from the behaviour the baseline's test pages had carried since 16 Nov 2026 (tools/fixtures/). */
 (function () {
   // Navigation (CMP-11), mouse only: the icon rail opens over the page about 150 ms after the pointer or keyboard focus enters it,
-  // and closes about 300 ms after it leaves, or on Escape. On any touch screen it is the fixed labelled rail, on phones the tab
-  // bar, and nothing opens.
+  // and closes about 300 ms after it leaves, or on Escape. It opens on hover only where (hover: hover) and (pointer: fine) match,
+  // the same on a touch screen that has a mouse. It never opens while a control in the main area has the keyboard focus, and it
+  // closes as soon as such a control takes the focus, so it never covers the focused control (ACC-11, WCAG 2.4.11; 18 Nov 2026).
+  // Touch alone: the fixed labelled rail, on phones the tab bar, and nothing opens.
   (function () {
     var shell = document.querySelector('.app-shell'), side = shell && shell.querySelector('.sidebar');
     if (!side) return;
-    var mouse = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse))'), timer;
-    function later(on, ms) { clearTimeout(timer); timer = setTimeout(function () { shell.classList.toggle('nav-expanded', on && mouse.matches); }, ms); }
+    var mouse = window.matchMedia('(min-width: 48em) and (hover: hover) and (pointer: fine)'), timer,
+        main = shell.querySelector('.main') || document.querySelector('main');
+    function busy() { var a = document.activeElement; return !!(main && a && main.contains(a) && a.matches(':focus-visible')); }
+    function later(on, ms) { clearTimeout(timer); timer = setTimeout(function () { shell.classList.toggle('nav-expanded', on && mouse.matches && !busy()); }, ms); }
     side.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') later(true, 150); });
     side.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') later(false, 300); });
     side.addEventListener('focusin', function (e) { if (mouse.matches && e.target.matches(':focus-visible')) later(true, 0); });   // keyboard focus only
     side.addEventListener('focusout', function (e) { if (!side.contains(e.relatedTarget)) later(false, 0); });
+    if (main) main.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { clearTimeout(timer); shell.classList.remove('nav-expanded'); } });   // gives way to the focused control
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { clearTimeout(timer); shell.classList.remove('nav-expanded'); } });
     mouse.addEventListener('change', function () { if (!mouse.matches) shell.classList.remove('nav-expanded'); });
   })();

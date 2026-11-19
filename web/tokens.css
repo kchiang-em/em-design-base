@@ -118,14 +118,20 @@
   --font-sans: "Public Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;   /* FND-5 default: open licence; the files are downloaded into fonts/ (see components.css) */
   --font-display: "Manrope", "Public Sans", Arial, sans-serif;   /* headings (18 and larger) and large numerals ONLY (FND-5): Manrope's capital I and lower-case l are almost identical, so it never sets body text, labels, controls, data or identifiers */
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* codes and identifiers only (FND-5) */
-  --text-xs: 13px;
-  --text-sm: 14px;
-  --text-base: 15px;
-  --text-md: 16px;
-  --text-lg: 18px;
-  --text-xl: 20px;
-  --text-2xl: 26px;
-  --text-3xl: 36px;
+  --text-xs: 0.8125rem;   /* FND-7: rem, so text follows the user's text size; 13px at the default 16 */
+  --text-sm: 0.875rem;   /* 14px at the default */
+  --text-base: 0.9375rem;   /* 15px at the default */
+  --text-md: 1rem;   /* 16px at the default */
+  --text-lg: 1.125rem;   /* 18px at the default */
+  --text-xl: 1.25rem;   /* 20px at the default */
+  --text-2xl: 1.625rem;   /* 26px at the default */
+  --text-3xl: 2.25rem;   /* 36px at the default */
+  /* line height (FND-7): a ratio of the text size, never the default 'normal' */
+  --leading-tight: 1.15;     /* large numerals, 20 and larger */
+  --leading-heading: 1.25;   /* headings */
+  --leading-ui: 1.3;         /* labels, buttons, tags, the title of a list row or calendar entry */
+  --leading-body: 1.5;       /* running text: anything that may wrap; never tighter */
+  --leading-read: 1.6;       /* long reading: a document view, clinical narrative */
   --weight-medium: 400;
   --weight-semibold: 700;
   --weight-bold: 700;
@@ -141,6 +147,11 @@
   --space-3xl: 32px;
   --space-4xl: 48px;
   --space-5xl: 64px;
+  /* grouping (FND-8): each level of grouping at least one step larger than the level inside it */
+  --label-gap: var(--space-sm);          /* a label to its own field: at most half of --field-gap */
+  --icon-text-gap: var(--space-sm);      /* an icon to its text */
+  --field-gap: var(--space-xl);          /* one field to the next in a form */
+  --form-section-gap: var(--space-3xl);  /* one section of a long form to the next */
   /* radius */
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -164,11 +175,11 @@
    =================================================================== */
 :root {
   /* ----- control size scale: every button, field and trigger takes one of these heights ----- */
-  --control-h-sm: 32px;
-  --control-h-md: 36px;
-  --control-h-lg: 40px;
-  --control-h-xl: 44px;
-  --control-h-2xl: 48px;
+  --control-h-sm: 2rem;   /* FND-9: rem, so a control grows with its text; 32px at the default 16 */
+  --control-h-md: 2.25rem;   /* 36px at the default */
+  --control-h-lg: 2.5rem;   /* 40px at the default */
+  --control-h-xl: 2.75rem;   /* 44px at the default */
+  --control-h-2xl: 3rem;   /* 48px at the default */
   --control-radius: var(--radius-md);
   --control-transition: 150ms;
   --toast-duration: 6000ms;   /* how long a toast stays (CMP-17); it pauses while the pointer is over it */
@@ -317,7 +328,7 @@
   --pager-nav-padding-x: var(--space-md);
   --pager-nav-padding-x-compact: var(--space-sm);
   --pager-nav-gap: var(--space-xs);
-  --pager-compact-breakpoint: 1100px; /* documentation token: CSS media queries cannot read custom properties, so components.css repeats this value (the token export checks they match) */
+  --pager-compact-breakpoint: 68.75em; /* documentation token: CSS media queries cannot read custom properties, so components.css repeats this value (the token export checks they match) */
 
   /* ----- dropdown (single select) and multi-select ----- */
   --dd-trigger-h-sm: var(--control-h-sm);
@@ -446,8 +457,8 @@
   --nav-hover-open-delay: 150ms;    /* mouse: how long the pointer rests on the rail before it opens (CMP-11) */
   --nav-hover-close-delay: 300ms;   /* mouse: how long after the pointer leaves before it closes */
   --nav-duration: 200ms;
-  --content-compact-breakpoint: 720px;   /* documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match */
-  --phone-breakpoint: 767px;   /* documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css */
+  --content-compact-breakpoint: 45rem;   /* documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match */
+  --phone-breakpoint: 47.9375em;   /* documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css */
   --nav-rail-item-h: 60px;     /* the labelled rail: icon, gap, one line of label */
   --nav-tab-h: 56px;           /* phones: height of the bottom tab bar (FND-16) */
   --nav-tab-label-size: var(--text-xs);
@@ -626,10 +637,10 @@
   --kind-icon: 24px;                /* the icon inside a kind tile, as large as the avatars' and the navigation's (CMP-11) */
   --avatar-icon: 24px;              /* the person icon inside an avatar, as large as the navigation's icons (CMP-11) */
   --timeline-dot: 12px;             /* events in time */
-  --patient-text-xs: 14px;          /* a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14 */
-  --patient-text-sm: 16px;
-  --patient-text-base: 17px;
-  --patient-text-md: 18px;
+  --patient-text-xs: 0.875rem;          /* a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14 (px at the default text size; rem, FND-7) */
+  --patient-text-sm: 1rem;
+  --patient-text-base: 1.0625rem;
+  --patient-text-md: 1.125rem;
   --acting-for-bg: var(--accent-50);   /* acting for another person (UX-16): a tint that is no status colour */
   --acting-for-border: var(--accent-300);
   --acting-for-fg: var(--ink-900);

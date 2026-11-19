@@ -1,4 +1,4 @@
-// The measured part of the browser check (SCP-12), automated: content inside the screen (FND-18), text size (FND-7),
+// The measured part of the browser check (SCP-12), automated: content inside the screen (FND-18), text size and line height (FND-7), label grouping (FND-8),
 // target size (ACC-9), and script or loading errors. Run it at every width in widths.mjs.
 //
 // Limits, stated so a pass is not over-read:
@@ -137,6 +137,39 @@ export async function measure(page, { touch, label = '' } = {}) {
     }).map((l) => l.textContent.trim());
     const help = document.querySelector('.help-chip');
     out.helpHidden = !!help && !shown(help);
+    // line height (FND-7): no text at the default 'normal', a paragraph or list item at 1.5 or more, and a heading, label or
+    // button no looser than its step (1.25, 1.3)
+    out.leadingNormal = []; out.leadingTight = []; out.leadingLoose = [];
+    for (const el of document.body.querySelectorAll('*')) {
+      if (!shown(el) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const cs = getComputedStyle(el);
+      if (cs.lineHeight === 'normal') out.leadingNormal.push(desc(el));
+      else if (el.matches('p, li') && parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) < 1.49) out.leadingTight.push(desc(el));
+      else if (el.matches('h1, h2, h3, h4, label, .label, button') && parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) > 1.31) out.leadingLoose.push(desc(el));   // a heading 1.25, a label or button 1.3
+    }
+    // grouping (FND-8): a label above its field is at most half as far from it as from the field above it
+    out.labelFar = [];
+    const CONTROL = 'input, select, textarea, .field, .dd, .ms, .pw-wrap, [role="combobox"], [role="listbox"]';
+    for (const lab of document.querySelectorAll('label, .label')) {
+      if (!shown(lab)) continue;
+      const next = lab.nextElementSibling;
+      const ctl = lab.control || (lab.htmlFor && document.getElementById(lab.htmlFor)) || (next && next.matches(CONTROL) ? next : null);
+      if (!ctl || !shown(ctl) || lab.contains(ctl)) continue;
+      const lr = lab.getBoundingClientRect(), cr = ctl.getBoundingClientRect();
+      if (cr.top < lr.bottom - 1) continue;   // beside its field, not above it
+      let g = lab, prev = null;   // the element above: the label's previous shown sibling, or its wrapper's
+      while (g && g !== document.body) {
+        prev = g.previousElementSibling;
+        while (prev && !shown(prev)) prev = prev.previousElementSibling;
+        if (prev) break;
+        g = g.parentElement;
+      }
+      if (!prev || !(prev.matches(CONTROL) || prev.querySelector(CONTROL))) continue;   // only a field under another field
+      const pr = prev.getBoundingClientRect();
+      if (pr.bottom > lr.top + 1) continue;   // not above the label
+      const gap = cr.top - lr.bottom, above = lr.top - pr.bottom;
+      if (gap * 2 > above + 0.5) out.labelFar.push(`${desc(lab)} (${Math.round(gap)} to its field, ${Math.round(above)} to the field above)`);
+    }
     return out;
   }, { touch, TARGETS });
   const at = label ? ` at ${label}` : '';
@@ -145,6 +178,10 @@ export async function measure(page, { touch, label = '' } = {}) {
     { clause: 'FND-18', name: `content stays inside the screen${at}`, pass: !m.sideways && !m.outside.length,
       detail: m.sideways || m.outside.length ? `${m.sideways ? 'the screen scrolls sideways; ' : ''}${m.outside.length ? `outside: ${list(m.outside)}` : ''}` : 'no sideways scroll, nothing outside' },
     { clause: 'FND-7', name: `no text under 13${at}`, pass: !m.smallText.length, detail: m.smallText.length ? list(m.smallText) : 'all text 13 or larger' },
+    { clause: 'FND-7', name: `line height set on purpose${at}`, pass: !m.leadingNormal.length && !m.leadingTight.length && !m.leadingLoose.length,
+      detail: m.leadingNormal.length || m.leadingTight.length || m.leadingLoose.length ? `${m.leadingNormal.length ? `at the default: ${list(m.leadingNormal)}; ` : ''}${m.leadingTight.length ? `running text under 1.5: ${list(m.leadingTight)}; ` : ''}${m.leadingLoose.length ? `headings, labels or buttons looser than 1.3: ${list(m.leadingLoose)}` : ''}` : 'every text has a set line height: running text 1.5 or more, headings, labels and buttons 1.3 or less' },
+    { clause: 'FND-8', name: `labels sit closest to their own fields${at}`, pass: !m.labelFar.length,
+      detail: m.labelFar.length ? `too far: ${list(m.labelFar)}` : 'each label is at most half as far from its field as from the field above' },
     { clause: 'ACC-9', name: `target size (${touch ? 'touch 44' : 'mouse 24'})${at}`, pass: !m.smallTargets.length && !m.overlaps.length,
       detail: m.smallTargets.length || m.overlaps.length ? `${m.smallTargets.length ? `too small: ${list(m.smallTargets)}` : ''}${m.overlaps.length ? ` overlapping: ${list(m.overlaps)}` : ''}`.trim() : 'every target large enough, none overlapping' },
     { clause: 'CMP-22', name: `one account control in view${at}`, pass: !m.shell || m.accounts === 1, detail: !m.shell ? 'no app shell on this page' : m.accounts === 1 ? 'one' : `${m.accounts} account controls in view` },

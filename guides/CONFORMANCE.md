@@ -19,7 +19,7 @@ Product: <name> · Platform: <web | iOS | Android | desktop> · Last updated: <Y
 
 ## Pinned versions
 
-Checked against: UI-1 v6, UI-2 v9, UI-3 v3, UI-4 v7, UI-5 v3, UI-6 v2, UI-7 v4, UI-8 v3.
+Checked against: UI-1 v6, UI-2 v12, UI-3 v3, UI-4 v8, UI-5 v3, UI-6 v2, UI-7 v5, UI-8 v3.
 Baseline files: tokens.css and components.css from the design baseline of <YYYY-MM-DD>.
 
 ## Screens
@@ -102,17 +102,19 @@ Each row names a ready-made check, or the manual method, for a clause whose evid
 | UX-3 | `backRestores`: Back and reload keep the address, scroll, selection and filters | — |
 | UX-4 | `identifiers`, `toldApart` with a seeded look-alike pair | Search by every identifier staff have to hand |
 | UX-5 | `countOpensItems` for each summary | — |
-| UX-6 | `inFirstViewport` on the main action | Placement in the same position on every screen of its kind |
+| UX-6 | `inFirstViewport` on the main action, at every width, so also where the zones stack; `focusNotHidden` at every width (UI-7 version 5): no control takes the focus behind a held part (ACC-11) | Placement in the same position on every screen of its kind |
+| FND-21, UX-17 | `layoutPlan` at the reference screen: the marks of the plan are found; what is always in view stays in view when everything is scrolled; what is first screen begins there; a safety element is never one tap away and names its rule; a screen that must have a plan fails without marks (`required`); label and value within 400; lines within 90 characters. `keptInView` with the product's own filters, search, sorts and collapsing parts as steps: what is always in view, and every pinned item (CMP-50), is still there after each. It also fails a safety element that begins after the main zone. `safetyOnFirstScreen` at every width and at the sizes between: a safety element is on the first screen when the screen opens, or a notice of it is in view and links to it; `noticeLeads`: a notice in view, used once, brings its element onto the screen with the focus on it. `withheld`: a figure classed "never before" is nowhere in the page (CMP-51). `shortScreen` at the sizes in `SHORT_SIZES`: under 568 high nothing is held but the navigation and the page scrolls as one part. `screenUse` reports the share of the first screen in use | Whether every element has a source and a class, the reason a safety rule has no element holds (the safety trace itself is checked by the product's own script where its specification can be read), the words and count of a notice, and a withheld figure cannot be worked out (the reviewer of UX-14); a real phone on its side and a real zoomed window; more pinned items than fit are counted and opened (CMP-50) and an empty field is not a zero (CMP-51): a browser case of the product with its own data; whether the width left over went to the right part (SCP-15) |
 | UX-7 | the draft, through `draftSurvives` (UX-10) | Prefill, field order and faster input: design walkthrough and test with users (UX-12) |
 | UX-8 | not yet automated: focus on the safe choice, Undo, values kept after a refusal, timeout warning | Each of those by hand; the wording of a review screen in the walkthrough |
 | UX-9 | `updatesInPlace`: no reload, result in place, time recorded | — |
 | UX-10 | `draftSurvives`, reopening the item from scratch | Opening a second patient, as the product supports it |
 | UX-11 | `inFirstViewport` with `onEveryTab` on identity and alert status; `distinctWithoutColour` on the alert states | — |
-| UX-13 | `measure` at phone width; text enlarged to 200% and the contact details are not yet automated | Plain wording and one task per screen, with lay users (UX-12) |
+| UX-13 | `measure` at phone width; `largeText` at 200%; the contact details are not yet automated | Plain wording and one task per screen, with lay users (UX-12) |
 | ACC-7 | `distinctWithoutColour` | — |
 | FND-15 | `themeParity`: the same structure in both themes | A colour or contrast problem that is the same structure in both themes: the guard and the rendered audit cover contrast |
 | FND-7, FND-12, FND-18, ACC-9 | `measure` at every width in `WIDTHS` | A tappable area extended beyond the element's box, confirmed by hand |
 | ACC-11 | `a11y` (axe-core) | Keyboard-only pass and screen-reader pass: axe finds only part of WCAG |
+| FND-7, ACC-11 (text at 200%) | `largeText`: the browser's own text size set to 200%; text follows it, nothing is cut off, and `measure` holds at that size | Other browsers than Chromium; a phone's own text size setting, checked by hand on the device |
 | SCP-12 | `watchErrors`, `errorsResult` | — |
 | ACC-10 (menus above the page) | `popupsOnTop` at every width: each menu or list opened, every item on top | A menu opened by hover or long press |
 | CMP-22, FND-16, UX-13 (the shell) | `measure` at every width: one account control in view, every tab label within its tab on one line, a help contact the page carries in view | Whether the shell is copied as it is (LAY-12): the visual review |

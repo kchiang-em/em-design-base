@@ -39,7 +39,7 @@ in the "ballpark": it reports differences and likely mistakes and only fails on 
     4. The component tier of tokens.css contains no raw colours (component tokens alias semantic tokens).
        app-tokens.css MAY define the project's own colours (chart colours, project accents): they are listed in a note.
     5. Stylesheets load in this order in every .html file: tokens, app-tokens, components, the optional pattern files
-       (patterns-command-page.css, patterns-place-board.css, patterns-wall-display.css), app. A page that uses a class from a pattern file loads that file.
+       (patterns-command-page.css, patterns-place-board.css, patterns-wall-display.css, patterns-work-screen.css), app. A page that uses a class from a pattern file loads that file.
     6. Text and background token pairs meet 4.5:1 contrast (WCAG AA), in the light theme and, when tokens-dark.css
        is in the project, in the dark theme (FND-15). Pages load tokens-dark.css right after tokens.css (warning).
        Where --surface-glass and the --bg-aurora-* stops are defined, the pairs that sit on --surface are checked again on
@@ -85,7 +85,7 @@ if "--platform" in sys.argv:   # drop the value that follows --platform from the
 PROJECT = Path(_pos[0]).resolve() if _pos else Path.cwd()
 SHARED = ("tokens.css", "components.css")
 # Optional pattern files: a product loads only the ones it uses, after components.css. They are checked like components.css when present.
-PATTERNS = ("patterns-command-page.css", "patterns-place-board.css", "patterns-wall-display.css")
+PATTERNS = ("patterns-command-page.css", "patterns-place-board.css", "patterns-wall-display.css", "patterns-work-screen.css")
 APP_CSS, APP_JSON = "app-tokens.css", "app-tokens.json"
 LEGACY = {"theme.css": APP_CSS, "theme.json": APP_JSON}   # older packages kept client colours in a separate theme file
 # Status colours are universal: a project may not change them (red, orange, green, information blue). FND-3, THM-3.
@@ -304,6 +304,10 @@ def check_css(defs):
             px = re.findall(r"(\d+(?:\.\d+)?)px", val)
             if px and "var(" not in val and max(float(x) for x in px) > 2 and own(m.start(1)):   # 1-2px hairlines and visually-hidden text are fine
                 warn(f"[FND-9] {n}:{line_of(css, m.start(1))}: raw pixel {m.group(1)} ({val}): use the control size scale or a token")
+        for m in re.finditer(r"(?:^|[;{\s])line-height\s*:\s*([^;}]*)", css):
+            val = m.group(1).strip()
+            if not re.fullmatch(r"var\(--(leading-[\w-]+|nav-badge-h)\)", val) and own(m.start()):   # a badge's line height equals its height
+                warn(f"[FND-7] {n}:{line_of(css, m.start())}: line height '{val}': use a --leading-* token")
         for m in re.finditer(r"!important", css):
             before = css[:m.start()]
             if "prefers-reduced-motion" not in before[before.rfind("@media"):] and own(m.start()):
@@ -603,7 +607,10 @@ def check_generated():
 SOURCE_EXT = {".swift", ".m", ".h", ".kt", ".java", ".xml", ".dart", ".cs", ".xaml", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte",
               ".html", ".css", ".scss", ".less", ".json5", ".qml", ".rs", ".py", ".gd"}
 SKIP_DIRS = {".git", "node_modules", "build", "dist", "Pods", "DerivedData", ".gradle", ".idea", ".dart_tool", "__pycache__", "venv", ".venv", "Carthage"}
-HEX = re.compile(r"(?<![\w&])(?:#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w])|0[xX]([0-9a-fA-F]{8}|[0-9a-fA-F]{6})(?![\w]))")
+# a link to a place in a page (href="#def", xlink:href="#abc", src="#...", url(#fade)) is not a colour, even when its name is
+# made of hex letters (F48, 18 Nov 2026): the lookbehinds skip a # that opens such a reference
+FRAGMENT_REF = r"(?<!href=\")(?<!href=')(?<!src=\")(?<!src=')(?<!action=\")(?<!url\()(?<!url\(\")(?<!url\(')"
+HEX = re.compile(r"(?<![\w&])" + FRAGMENT_REF + r"(?:#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w])|0[xX]([0-9a-fA-F]{8}|[0-9a-fA-F]{6})(?![\w]))")
 
 
 def palette():

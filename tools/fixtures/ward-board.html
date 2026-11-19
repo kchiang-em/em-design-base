@@ -454,7 +454,7 @@
         label = tog.querySelector('.nav-label'), pinned = false, timer, pkey = 'example.nav';
     try { pinned = sessionStorage.getItem(pkey) === 'pinned'; } catch (e) {}
     function show(on) { shell.classList.toggle('nav-expanded', on); }
-    var wide = window.matchMedia('(min-width: 768px)');   // on a phone the navigation is the bottom bar and never opens as a panel
+    var wide = window.matchMedia('(min-width: 48em)');   // on a phone the navigation is the bottom bar and never opens as a panel
     function later(on, ms) { clearTimeout(timer); timer = setTimeout(function () { if (!pinned && wide.matches) show(on); }, ms); }
     function apply() {
       clearTimeout(timer);   // a pending hover or focus open must not undo a click on the toggle

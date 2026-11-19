@@ -104,7 +104,9 @@
       panel.innerHTML = (bad('banner-summary-only') && i === 0 ? banner() : '') +
         `<h2>${tabs[i]}</h2><p>Test content for the ${tabs[i].toLowerCase()} tab.</p>` +
         (bad('tiny-text') ? '<p class="fx-tiny">Last updated by the test runner.</p>' : '') +
-        (bad('overflow') && i === 0 ? '<div class="fx-wide"></div>' : '');
+        (bad('overflow') && i === 0 ? '<div class="fx-wide"></div>' : '') +
+        (bad('px-text') && i === 0 ? '<p class="fx-px-text">Ward note set in a fixed pixel size.</p>' : '') +
+        (bad('fixed-control') && i === 0 ? '<button type="button" class="secondary-btn fx-fixed-btn">Record observation</button>' : '');
       wireBanner();
     };
     tabs.forEach((_, i) => $(`#tab-${i}`).addEventListener('click', () => showTab(i)));

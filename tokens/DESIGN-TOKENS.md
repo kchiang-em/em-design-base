@@ -164,14 +164,24 @@
 | `--font-sans` | `"Public Sans", Arial, "Helvetica Neue", Helvetica, sans-serif` <br><sub>FND-5 default: open licence; the files are downloaded into fonts/ (see components.css)</sub> |  |
 | `--font-display` | `"Manrope", "Public Sans", Arial, sans-serif` <br><sub>headings (18 and larger) and large numerals ONLY (FND-5): Manrope's capital I and lower-case l are almost identical, so it never sets body text, labels, controls, data or identifiers</sub> |  |
 | `--font-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` <br><sub>codes and identifiers only (FND-5)</sub> |  |
-| `--text-xs` | `13px` |  |
-| `--text-sm` | `14px` |  |
-| `--text-base` | `15px` |  |
-| `--text-md` | `16px` |  |
-| `--text-lg` | `18px` |  |
-| `--text-xl` | `20px` |  |
-| `--text-2xl` | `26px` |  |
-| `--text-3xl` | `36px` |  |
+| `--text-xs` | `0.8125rem` <br><sub>FND-7: rem, so text follows the user's text size; 13px at the default 16</sub> |  |
+| `--text-sm` | `0.875rem` <br><sub>14px at the default</sub> |  |
+| `--text-base` | `0.9375rem` <br><sub>15px at the default</sub> |  |
+| `--text-md` | `1rem` <br><sub>16px at the default</sub> |  |
+| `--text-lg` | `1.125rem` <br><sub>18px at the default</sub> |  |
+| `--text-xl` | `1.25rem` <br><sub>20px at the default</sub> |  |
+| `--text-2xl` | `1.625rem` <br><sub>26px at the default</sub> |  |
+| `--text-3xl` | `2.25rem` <br><sub>36px at the default</sub> |  |
+
+### line height (FND-7): a ratio of the text size, never the default 'normal'
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--leading-tight` | `1.15` <br><sub>large numerals, 20 and larger</sub> |  |
+| `--leading-heading` | `1.25` <br><sub>headings</sub> |  |
+| `--leading-ui` | `1.3` <br><sub>labels, buttons, tags, the title of a list row or calendar entry</sub> |  |
+| `--leading-body` | `1.5` <br><sub>running text: anything that may wrap; never tighter</sub> |  |
+| `--leading-read` | `1.6` <br><sub>long reading: a document view, clinical narrative</sub> |  |
 | `--weight-medium` | `400` |  |
 | `--weight-semibold` | `700` |  |
 | `--weight-bold` | `700` |  |
@@ -191,6 +201,15 @@
 | `--space-3xl` | `32px` |  |
 | `--space-4xl` | `48px` |  |
 | `--space-5xl` | `64px` |  |
+
+### grouping (FND-8): each level of grouping at least one step larger than the level inside it
+
+| Token | Value | Resolves to |
+|---|---|---|
+| `--label-gap` | `var(--space-sm)` <br><sub>a label to its own field: at most half of --field-gap</sub> | `8px` |
+| `--icon-text-gap` | `var(--space-sm)` <br><sub>an icon to its text</sub> | `8px` |
+| `--field-gap` | `var(--space-xl)` <br><sub>one field to the next in a form</sub> | `20px` |
+| `--form-section-gap` | `var(--space-3xl)` <br><sub>one section of a long form to the next</sub> | `32px` |
 
 ### Radius
 
@@ -219,11 +238,11 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--control-h-sm` | `32px` |  |
-| `--control-h-md` | `36px` |  |
-| `--control-h-lg` | `40px` |  |
-| `--control-h-xl` | `44px` |  |
-| `--control-h-2xl` | `48px` |  |
+| `--control-h-sm` | `2rem` <br><sub>FND-9: rem, so a control grows with its text; 32px at the default 16</sub> |  |
+| `--control-h-md` | `2.25rem` <br><sub>36px at the default</sub> |  |
+| `--control-h-lg` | `2.5rem` <br><sub>40px at the default</sub> |  |
+| `--control-h-xl` | `2.75rem` <br><sub>44px at the default</sub> |  |
+| `--control-h-2xl` | `3rem` <br><sub>48px at the default</sub> |  |
 | `--control-radius` | `var(--radius-md)` | `8px` |
 | `--control-transition` | `150ms` |  |
 | `--toast-duration` | `6000ms` <br><sub>how long a toast stays (CMP-17); it pauses while the pointer is over it</sub> |  |
@@ -249,8 +268,8 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--field-h` | `var(--control-h-2xl)` | `48px` |
-| `--field-h-compact` | `var(--control-h-xl)` | `44px` |
+| `--field-h` | `var(--control-h-2xl)` | `3rem` |
+| `--field-h-compact` | `var(--control-h-xl)` | `2.75rem` |
 | `--field-padding-x` | `var(--space-lg)` | `16px` |
 | `--field-bg` | `var(--surface)` | `#ffffff` |
 | `--field-fg` | `var(--ink-700)` | `#3a3a3c` |
@@ -268,7 +287,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-primary-h` | `var(--control-h-2xl)` | `48px` |
+| `--btn-primary-h` | `var(--control-h-2xl)` | `3rem` |
 | `--btn-primary-padding-x` | `var(--space-xl)` | `20px` |
 | `--btn-primary-bg` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--btn-primary-fg` | `var(--on-solid)` | `#ffffff` |
@@ -283,7 +302,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-secondary-h` | `var(--control-h-lg)` | `40px` |
+| `--btn-secondary-h` | `var(--control-h-lg)` | `2.5rem` |
 | `--btn-secondary-padding-x` | `var(--space-lg)` | `16px` |
 | `--btn-secondary-bg` | `var(--surface)` | `#ffffff` |
 | `--btn-secondary-fg` | `var(--ink-600)` | `#4c6173` |
@@ -298,7 +317,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-outline-h` | `var(--control-h-sm)` | `32px` |
+| `--btn-outline-h` | `var(--control-h-sm)` | `2rem` |
 | `--btn-outline-fg` | `var(--ink-500)` | `#5a6c7d` |
 | `--btn-outline-border` | `var(--border)` | `#dcdfe3` |
 | `--btn-outline-border-hover` | `var(--ink-300)` | `#b4bdc6` |
@@ -319,7 +338,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-danger-h` | `var(--control-h-xl)` | `44px` |
+| `--btn-danger-h` | `var(--control-h-xl)` | `2.75rem` |
 | `--btn-danger-padding-x` | `var(--space-lg)` | `16px` |
 | `--btn-danger-bg` | `var(--danger-600)` | `#dc2626` |
 | `--btn-danger-fg` | `var(--on-solid)` | `#ffffff` |
@@ -328,16 +347,16 @@
 | `--btn-danger-bg-disabled` | `var(--surface-muted)` | `#edeef0` |
 | `--btn-danger-fg-disabled` | `var(--ink-300)` | `#b4bdc6` |
 | `--btn-danger-gap` | `var(--space-sm)` | `8px` |
-| `--btn-danger-font-size` | `var(--text-sm)` | `14px` |
+| `--btn-danger-font-size` | `var(--text-sm)` | `0.875rem` |
 | `--btn-danger-font-weight` | `var(--weight-bold)` | `700` |
 | `--btn-danger-icon-size` | `18px` |  |
-| `--btn-danger-compact-w` | `var(--btn-danger-h)` <br><sub>icon-only: a square the same size as the button height</sub> | `44px` |
+| `--btn-danger-compact-w` | `var(--btn-danger-h)` <br><sub>icon-only: a square the same size as the button height</sub> | `2.75rem` |
 
 ### Button: icon only (square, outlined)
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-icon-size` | `var(--control-h-md)` | `36px` |
+| `--btn-icon-size` | `var(--control-h-md)` | `2.25rem` |
 | `--btn-icon-fg` | `var(--ink-400)` | `#5d6a76` |
 | `--btn-icon-border` | `var(--border)` | `#dcdfe3` |
 | `--btn-icon-border-hover` | `var(--ink-300)` | `#b4bdc6` |
@@ -350,7 +369,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-tint-size` | `var(--control-h-md)` | `36px` |
+| `--btn-tint-size` | `var(--control-h-md)` | `2.25rem` |
 | `--btn-tint-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--btn-tint-fg` | `var(--brand-600)` | `#023c6e` |
 | `--btn-tint-bg-hover` | `var(--action-navy)` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
@@ -360,7 +379,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--btn-inverse-size` | `var(--control-h-xl)` | `44px` |
+| `--btn-inverse-size` | `var(--control-h-xl)` | `2.75rem` |
 | `--btn-inverse-bg` | `var(--white)` | `#ffffff` |
 | `--btn-inverse-fg` | `var(--brand-700)` | `#01305a` |
 | `--btn-inverse-bg-hover` | `var(--brand-50)` | `#eef4fb` |
@@ -393,7 +412,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--pager-btn-size` | `var(--control-h-sm)` | `32px` |
+| `--pager-btn-size` | `var(--control-h-sm)` | `2rem` |
 | `--pager-btn-padding-x` | `var(--space-sm)` | `8px` |
 | `--pager-icon-size` | `16px` |  |
 | `--pager-gap` | `var(--space-xs)` | `4px` |
@@ -417,13 +436,13 @@
 | `--pager-nav-padding-x` | `var(--space-md)` | `12px` |
 | `--pager-nav-padding-x-compact` | `var(--space-sm)` | `8px` |
 | `--pager-nav-gap` | `var(--space-xs)` | `4px` |
-| `--pager-compact-breakpoint` | `1100px` <br><sub>documentation token: CSS media queries cannot read custom properties, so components.css repeats this value (the token export checks they match)</sub> |  |
+| `--pager-compact-breakpoint` | `68.75em` <br><sub>documentation token: CSS media queries cannot read custom properties, so components.css repeats this value (the token export checks they match)</sub> |  |
 
 ### Dropdown (single select) and multi-select
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--dd-trigger-h-sm` | `var(--control-h-sm)` | `32px` |
+| `--dd-trigger-h-sm` | `var(--control-h-sm)` | `2rem` |
 | `--dd-trigger-bg` | `var(--surface)` | `#ffffff` |
 | `--dd-trigger-fg` | `var(--ink-700)` | `#3a3a3c` |
 | `--dd-trigger-border` | `var(--border-control)` | `#7a8693` |
@@ -452,7 +471,7 @@
 | `--ms-trigger-padding-right` | `38px` |  |
 | `--ms-trigger-padding-right-active` | `62px` |  |
 | `--ms-placeholder-fg` | `var(--ink-500)` | `#5a6c7d` |
-| `--ms-search-h` | `var(--control-h-md)` | `36px` |
+| `--ms-search-h` | `var(--control-h-md)` | `2.25rem` |
 | `--ms-empty-fg` | `var(--ink-400)` | `#5d6a76` |
 
 ### Dropdown and multi-select: layout and variants (small = rows per page, dark = sidebar zone)
@@ -469,12 +488,12 @@
 | `--dd-option-padding-y` | `var(--space-sm)` | `8px` |
 | `--dd-option-padding-x` | `var(--space-md)` | `12px` |
 | `--dd-option-radius` | `var(--radius-sm)` | `4px` |
-| `--dd-option-font-size` | `var(--text-xs)` | `13px` |
+| `--dd-option-font-size` | `var(--text-xs)` | `0.8125rem` |
 | `--dd-option-icon-size` | `14px` |  |
 | `--dd-sm-min-w` | `68px` |  |
 | `--dd-sm-padding-left` | `var(--space-md)` | `12px` |
 | `--dd-sm-padding-right` | `var(--space-3xl)` | `32px` |
-| `--dd-sm-font-size` | `var(--text-xs)` | `13px` |
+| `--dd-sm-font-size` | `var(--text-xs)` | `0.8125rem` |
 | `--dd-sm-font-weight` | `var(--weight-semibold)` | `700` |
 | `--dd-sm-chevron-right` | `12px` |  |
 
@@ -482,28 +501,28 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--dd-field-h` | `var(--field-h-compact)` | `44px` |
+| `--dd-field-h` | `var(--field-h-compact)` | `2.75rem` |
 | `--dd-field-padding-left` | `var(--space-md)` | `12px` |
 | `--dd-field-padding-right` | `var(--space-3xl)` | `32px` |
-| `--dd-field-font-size` | `var(--text-sm)` | `14px` |
+| `--dd-field-font-size` | `var(--text-sm)` | `0.875rem` |
 | `--dd-field-chevron-right` | `13px` |  |
 | `--dd-prefix-fg` | `var(--ink-500)` | `#5a6c7d` |
 | `--dd-prefix-gap` | `var(--space-xs)` | `4px` |
 | `--dd-footer-padding` | `var(--space-sm) var(--space-md)` | `8px 12px` |
 | `--dd-footer-fg` | `var(--ink-500)` | `#5a6c7d` |
-| `--dd-footer-font-size` | `var(--text-xs)` | `13px` |
+| `--dd-footer-font-size` | `var(--text-xs)` | `0.8125rem` |
 | `--ms-chevron-right` | `13px` |  |
 | `--ms-chevron-size` | `16px` |  |
 | `--ms-clear-right` | `36px` |  |
 | `--ms-search-padding` | `var(--space-sm) var(--space-sm) var(--space-xs)` | `8px 8px 4px` |
 | `--ms-search-input-padding-left` | `var(--space-md)` | `12px` |
 | `--ms-search-input-padding-right` | `36px` |  |
-| `--ms-search-input-font-size` | `var(--text-xs)` | `13px` |
+| `--ms-search-input-font-size` | `var(--text-xs)` | `0.8125rem` |
 | `--ms-search-icon-right` | `20px` |  |
 | `--ms-search-icon-size` | `16px` |  |
 | `--ms-check-icon-size` | `12px` |  |
 | `--ms-empty-padding` | `var(--space-md)` | `12px` |
-| `--ms-empty-font-size` | `var(--text-xs)` | `13px` |
+| `--ms-empty-font-size` | `var(--text-xs)` | `0.8125rem` |
 
 ### Checkbox (multi-select option, "remember this device")
 
@@ -552,7 +571,7 @@
 |---|---|---|
 | `--action-navy` | `color-mix(in srgb, var(--nav-glass-from) var(--nav-glass-alpha), var(--bg-aurora-1))` | `color-mix(in srgb, #012646 92%, #c2daf3)` |
 | `--action-navy-hover` | `color-mix(in srgb, var(--action-navy) 78%, var(--brand-950))` | `color-mix(in srgb, color-mix(in srgb, #012646 92%, #c2daf3) 78%, #01121f)` |
-| `--nav-item-h` | `var(--control-h-xl)` | `44px` |
+| `--nav-item-h` | `var(--control-h-xl)` | `2.75rem` |
 | `--nav-fg` | `var(--white-80)` | `rgb(255 255 255 / 80%)` |
 | `--nav-fg-hover` | `var(--white)` | `#ffffff` |
 | `--nav-bg-hover` | `var(--white-10)` | `rgb(255 255 255 / 10%)` |
@@ -575,16 +594,16 @@
 | `--nav-hover-open-delay` | `150ms` <br><sub>mouse: how long the pointer rests on the rail before it opens (CMP-11)</sub> |  |
 | `--nav-hover-close-delay` | `300ms` <br><sub>mouse: how long after the pointer leaves before it closes</sub> |  |
 | `--nav-duration` | `200ms` |  |
-| `--content-compact-breakpoint` | `720px` <br><sub>documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match</sub> |  |
-| `--phone-breakpoint` | `767px` <br><sub>documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css</sub> |  |
+| `--content-compact-breakpoint` | `45rem` <br><sub>documentation token: below this width of content (not screen), list-detail panes stack and the top bar wraps (FND-18); container queries cannot read custom properties, so components.css repeats it and the token export checks they match</sub> |  |
+| `--phone-breakpoint` | `47.9375em` <br><sub>documentation token: phones are narrower than 768px (FND-16); the token export checks it matches the @media query in components.css</sub> |  |
 | `--nav-rail-item-h` | `60px` <br><sub>the labelled rail: icon, gap, one line of label</sub> |  |
 | `--nav-tab-h` | `56px` <br><sub>phones: height of the bottom tab bar (FND-16)</sub> |  |
-| `--nav-tab-label-size` | `var(--text-xs)` | `13px` |
+| `--nav-tab-label-size` | `var(--text-xs)` | `0.8125rem` |
 | `--nav-tab-avatar-size` | `28px` <br><sub>phones: the account tab's avatar; initials stay at the 13px minimum (FND-7)</sub> |  |
 | `--nav-icon-size` | `24px` <br><sub>navigation icons, larger than the 20 default (CMP-11, FND-12): PrimeIcons' own grid, so they stay sharp */                  /* every sidebar icon uses this slot, so icons stay pinned when collapsing</sub> |  |
 | `--nav-rail-inset` | `14px` <br><sub>mouse rail 72 - 2 x 14 = 44: the items are squares</sub> |  |
 | `--nav-rail-labelled-inset` | `8px` <br><sub>touch rail 88 - 2 x 8 = 72: each item is as wide as a phone tab</sub> |  |
-| `--nav-icon-inset` | `calc((var(--nav-item-h) - var(--nav-icon-size)) / 2)` <br><sub>centres the icon in the item's square (44 - 24) / 2 = 10, whatever the sizes (CMP-11)</sub> | `calc((44px - 24px) / 2)` |
+| `--nav-icon-inset` | `calc((var(--nav-item-h) - var(--nav-icon-size)) / 2)` <br><sub>centres the icon in the item's square (44 - 24) / 2 = 10, whatever the sizes (CMP-11)</sub> | `calc((2.75rem - 24px) / 2)` |
 | `--nav-logo-inset` | `16px` |  |
 | `--nav-profile-inset` | `5px` |  |
 | `--nav-logo-h` | `48px` <br><sub>the logo row is always this tall, collapsed or expanded, so nothing below it moves</sub> |  |
@@ -628,7 +647,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--pw-eye-size` | `var(--control-h-md)` | `36px` |
+| `--pw-eye-size` | `var(--control-h-md)` | `2.25rem` |
 | `--pw-eye-icon-size` | `20px` |  |
 | `--pw-eye-inset` | `var(--space-sm)` <br><sub>gap from the field's right edge</sub> | `8px` |
 | `--pw-eye-radius` | `var(--control-radius)` | `8px` |
@@ -637,14 +656,14 @@
 | `--pw-eye-bg-hover` | `var(--bg)` | `#f2f2f2` |
 | `--pw-eye-fg-pressed` | `var(--pressed-fg)` | `#0b7258` |
 | `--pw-eye-fg-disabled` | `var(--ink-300)` | `#b4bdc6` |
-| `--pw-field-padding-right` | `calc(var(--pw-eye-size) + var(--pw-eye-inset) + var(--space-xs))` | `calc(36px + 8px + 4px)` |
+| `--pw-field-padding-right` | `calc(var(--pw-eye-size) + var(--pw-eye-inset) + var(--space-xs))` | `calc(2.25rem + 8px + 4px)` |
 
 ### "Remember this device" row (the box uses --checkbox-*)
 
 | Token | Value | Resolves to |
 |---|---|---|
 | `--remember-gap` | `var(--space-md)` | `12px` |
-| `--remember-size` | `var(--text-base)` | `15px` |
+| `--remember-size` | `var(--text-base)` | `0.9375rem` |
 | `--remember-weight` | `var(--weight-medium)` | `400` |
 | `--remember-fg` | `var(--ink-500)` | `#5a6c7d` |
 
@@ -655,11 +674,11 @@
 | `--top-bar-min-h` | `86px` |  |
 | `--top-bar-bg` | `var(--surface)` | `#ffffff` |
 | `--top-bar-border` | `var(--border)` | `#dcdfe3` |
-| `--context-chip-h` | `var(--control-h-md)` | `36px` |
+| `--context-chip-h` | `var(--control-h-md)` | `2.25rem` |
 | `--context-chip-bg` | `var(--surface-subtle)` | `#f8f8f8` |
 | `--context-chip-border` | `var(--border)` | `#dcdfe3` |
 | `--context-chip-fg` | `var(--ink-600)` | `#4c6173` |
-| `--account-avatar-size` | `var(--control-h-md)` | `36px` |
+| `--account-avatar-size` | `var(--control-h-md)` | `2.25rem` |
 | `--account-avatar-bg` | `var(--brand-100)` | `#d6e5f5` |
 | `--account-avatar-fg` | `var(--brand-600)` | `#023c6e` |
 
@@ -671,7 +690,7 @@
 | `--ld-list-w-compact` | `260px` |  |
 | `--ld-gap` | `var(--space-xl)` | `20px` |
 | `--ld-item-h` | `56px` |  |
-| `--ld-avatar-size` | `var(--control-h-md)` | `36px` |
+| `--ld-avatar-size` | `var(--control-h-md)` | `2.25rem` |
 | `--ld-item-bg-hover` | `var(--surface-subtle)` | `#f8f8f8` |
 | `--ld-item-bg-selected` | `var(--brand-50)` | `#eef4fb` |
 | `--ld-item-border-selected` | `var(--brand-400)` | `#3f7ab5` |
@@ -685,7 +704,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--tab-h` | `var(--control-h-2xl)` | `48px` |
+| `--tab-h` | `var(--control-h-2xl)` | `3rem` |
 | `--tab-icon-size` | `16px` |  |
 | `--tab-fg` | `var(--ink-500)` | `#5a6c7d` |
 | `--tab-fg-hover` | `var(--ink-700)` | `#3a3a3c` |
@@ -700,7 +719,7 @@
 
 | Token | Value | Resolves to |
 |---|---|---|
-| `--chip-h` | `var(--control-h-sm)` | `32px` |
+| `--chip-h` | `var(--control-h-sm)` | `2rem` |
 | `--chip-bg` | `var(--surface-subtle)` | `#f8f8f8` |
 | `--chip-border` | `var(--border)` | `#dcdfe3` |
 | `--chip-fg` | `var(--ink-700)` | `#3a3a3c` |
@@ -714,10 +733,10 @@
 | Token | Value | Resolves to |
 |---|---|---|
 | `--stat-card-min-w` | `220px` |  |
-| `--stat-icon-size` | `var(--control-h-2xl)` | `48px` |
+| `--stat-icon-size` | `var(--control-h-2xl)` | `3rem` |
 | `--stat-icon-bg` | `var(--brand-50)` | `#eef4fb` |
 | `--stat-icon-fg` | `var(--brand-600)` | `#023c6e` |
-| `--stat-value-size` | `var(--text-2xl)` | `26px` |
+| `--stat-value-size` | `var(--text-2xl)` | `1.625rem` |
 
 ### Check grid: a set of checkboxes laid out in columns (CMP-5)
 
@@ -799,10 +818,10 @@
 | `--kind-icon` | `24px` <br><sub>the icon inside a kind tile, as large as the avatars' and the navigation's (CMP-11)</sub> |  |
 | `--avatar-icon` | `24px` <br><sub>the person icon inside an avatar, as large as the navigation's icons (CMP-11)</sub> |  |
 | `--timeline-dot` | `12px` <br><sub>events in time</sub> |  |
-| `--patient-text-xs` | `14px` <br><sub>a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14</sub> |  |
-| `--patient-text-sm` | `16px` |  |
-| `--patient-text-base` | `17px` |  |
-| `--patient-text-md` | `18px` |  |
+| `--patient-text-xs` | `0.875rem` <br><sub>a patient-facing product's text (UX-13): no text a patient reads under 16, labels 14 (px at the default text size; rem, FND-7)</sub> |  |
+| `--patient-text-sm` | `1rem` |  |
+| `--patient-text-base` | `1.0625rem` |  |
+| `--patient-text-md` | `1.125rem` |  |
 | `--acting-for-bg` | `var(--accent-50)` <br><sub>acting for another person (UX-16): a tint that is no status colour</sub> | `#e8f7f2` |
 | `--acting-for-border` | `var(--accent-300)` | `#9cd9bc` |
 | `--acting-for-fg` | `var(--ink-900)` | `#0e4473` |

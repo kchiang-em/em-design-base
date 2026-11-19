@@ -14,7 +14,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: var(--text-base); co
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .fx-banner .fx-name { font-size: var(--text-lg); font-weight: 700; color: var(--ink-900); }
 .fx-allergy { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-h-xl); padding: 0 var(--space-sm);
-  border-radius: var(--radius-md); border: 1px solid var(--border); font: inherit; font-weight: 600; cursor: pointer; }
+  border-radius: var(--radius-md); border: 1px solid var(--border); font: inherit; font-weight: 600; line-height: var(--leading-ui); cursor: pointer; }
 .fx-allergy svg { width: 18px; height: 18px; flex: none; }
 .fx-icon-btn { display: grid; place-items: center; width: var(--control-h-xl); height: var(--control-h-xl); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); color: var(--ink-700); cursor: pointer; }
 .fx-icon-btn svg { width: 20px; height: 20px; }
@@ -32,6 +32,8 @@ body { margin: 0; font-family: var(--font-sans); font-size: var(--text-base); co
 .fx-options { display: flex; flex-direction: column; gap: var(--space-2xs); }
 .fx-small-btn { height: 20px; min-height: 0; padding: 0 var(--space-2xs); font-size: var(--text-xs); }
 .fx-tiny { font-size: 11px; }
+.fx-px-text { font-size: 15px; }   /* defect: text in px does not follow the user's text size (FND-7) */
+.fx-fixed-btn { height: 32px; min-height: 0; overflow: hidden; }   /* defect: a control of fixed pixel height cuts its text at a large text size (FND-9, ACC-11) */
 .fx-wide { width: 1600px; height: var(--control-h-md); background: var(--surface-muted); }
 .fx-panel { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-md); }
 .fx-dialog { max-height: 100vh; overflow-y: auto; }

@@ -4,8 +4,10 @@
   "type": "module",
   "description": "Browser checks for the layout and flow clauses of the UI policies (UI-7 and the measured part of SCP-12). Product-neutral.",
   "scripts": {
-    "selftest": "node --test --test-concurrency=1 selftest/kit.test.mjs",
-    "example": "node examples/run-allergy.mjs"
+    "selftest": "node --test --test-concurrency=4 selftest/part-1-of-4.test.mjs selftest/part-2-of-4.test.mjs selftest/part-3-of-4.test.mjs selftest/part-4-of-4.test.mjs",
+    "selftest:serial": "node --test --test-concurrency=1 selftest/kit.test.mjs",
+    "example": "node examples/run-allergy.mjs",
+    "layout": "node examples/run-layout.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.2",

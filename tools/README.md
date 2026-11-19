@@ -57,7 +57,7 @@ It prints `PASS` or `FAIL` and exits with code 1 on any error. **Every message s
 | SCP-15 | screenshot files left in the project | any | warning |
 | FND-3 | status colours are not re-themed (same check as THM-3) | any | error |
 | FND-5 | a local file a stylesheet needs is missing, such as the default font in `fonts/` (download it, implementation guide section 4) | web | warning |
-| SCP-3 | a page that uses a class from an optional pattern file (`patterns-command-page.css`, `patterns-place-board.css`, `patterns-wall-display.css`) loads that file; the pattern files are checked like `components.css` (tokens only, no raw colours) | web | error |
+| SCP-3 | a page that uses a class from an optional pattern file (`patterns-command-page.css`, `patterns-place-board.css`, `patterns-wall-display.css`, `patterns-work-screen.css`) loads that file; the pattern files are checked like `components.css` (tokens only, no raw colours) | web | error |
 | [web] | stylesheet load order; `!important`, `@import` and external URLs on the developer's lines; stale `design-tokens.json` when `export_tokens.py` (shipped in this folder; copy it next to `tokens.css` to use it) is in the project | web | error or warning |
 
 ### What it cannot check

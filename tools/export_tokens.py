@@ -100,8 +100,9 @@ def alias(value):
 
 
 def media_blocks(css):
-    """Yield (max-width px, block body) for every @media or @container (max-width: Npx) block, using brace matching."""
-    for m in re.finditer(r"@(?:media|container \w+) \(max-width: (\d+)px\)\s*\{", css):
+    """Yield (max-width with its unit, block body) for every @media or @container (max-width: N) block, using brace matching.
+    Breakpoints are in em (media) or rem (container) so they follow the user's text size (FND-14)."""
+    for m in re.finditer(r"@(?:media|container \w+) \(max-width: ([\d.]+(?:px|em|rem))\)\s*\{", css):
         depth, k = 1, m.end()
         while depth and k < len(css):
             depth += {"{": 1, "}": -1}.get(css[k], 0)
@@ -115,10 +116,10 @@ for name, needle in (("pager-compact-breakpoint", ".pager__btn--nav span"), ("ph
                      ("content-compact-breakpoint", ".top-bar__tools { min-width: 0; flex-wrap: wrap; }")):
     if name not in raw:
         continue
-    found = [px for px, body in media_blocks(CSS) if needle in body]
+    found = [w for w, body in media_blocks(CSS) if needle in body]
     tok = raw[name][2]
-    if not found or f"{found[0]}px" != tok:
-        errors.append(f"--{name} ({tok}) does not match its query in components.css ({found[0] + 'px' if found else 'not found'})")
+    if not found or found[0] != tok:
+        errors.append(f"--{name} ({tok}) does not match its query in components.css ({found[0] if found else 'not found'})")
 
 out = {"$description": "EncoreMed design tokens, generated from design-baseline/web/tokens.css by tools/export_tokens.py. Aliases use {token-name}.",
        **{t: {} for t in TIERS}}
