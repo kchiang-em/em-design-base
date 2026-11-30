@@ -2,7 +2,7 @@
 // A product runs its own copy against its own screens: node examples/run-allergy.mjs <base URL> <path to ui-tasks.md>
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
-import { report, evidenceLine } from '../kit/index.mjs';
+import { report, evidenceLine, LAUNCH_OPTIONS } from '../kit/index.mjs';
 import { allergyChecks } from './allergy.flow.mjs';
 import { serve } from '../selftest/server.mjs';
 
@@ -11,7 +11,7 @@ const server = baseArg ? null : await serve();
 const base = baseArg || server.base;
 const register = registerArg || fileURLToPath(new URL('../selftest/ui-tasks.md', import.meta.url));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(LAUNCH_OPTIONS);
 try {
   // The fixture loads the baseline's components.css, whose font files the package does not ship (FND-5,
   // guides/IMPLEMENTATION.md section 4). A product has them; against a product, nothing is ignored.

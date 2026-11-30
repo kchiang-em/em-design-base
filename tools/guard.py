@@ -66,6 +66,7 @@ in the "ballpark": it reports differences and likely mistakes and only fails on 
   NOTES (information, not a problem)
     - the project's tokens.css / components.css differ from the design baseline (what was added or changed)
 """
+import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../tools')); import checker_guard; checker_guard.install()  # EE-14 CB-16 (c): an unreadable input exits 2, not verified
 import difflib
 import json
 import math

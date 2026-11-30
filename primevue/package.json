@@ -1,0 +1,19 @@
+{
+  "name": "em-baseline-primevue-reference",
+  "private": true,
+  "description": "A PrimeVue build of the baseline's colours and scales: a theme and a gallery of every component state. A reference build, not a requirement: the policies are framework-neutral.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@primeuix/themes": "2.0.3",
+    "chart.js": "4.4.7",
+    "primeicons": "7.0.0",
+    "primevue": "4.5.5",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shell test page</title>
+<link rel="stylesheet" href="../web/tokens.css"><link rel="stylesheet" href="../web/tokens-dark.css"><link rel="stylesheet" href="src/fonts.css"><link rel="stylesheet" href="dist/primeicons.css"><link rel="stylesheet" href="src/shell.css"></head>
+<body><div class="app">
+  <nav class="nav" aria-label="Main">
+    <a href="#" aria-current="page"><i class="pi pi-list-check" aria-hidden="true"></i>Worklist</a><a href="#"><i class="pi pi-users" aria-hidden="true"></i>Patients</a><a href="#"><i class="pi pi-chart-line" aria-hidden="true"></i>Reports</a>
+  </nav>
+  <div class="main">
+    <header class="top"><h1>My worklist</h1><div class="top__tools"><button class="ind" data-attention-indicator aria-label="Attention, 4 items, go to the list"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i><span class="n">4</span></button><button class="btn" id="theme"><i class="pi pi-moon" aria-hidden="true"></i>Dark theme</button></div></header>
+    <main class="page" id="page">
+      <section class="astrip" data-attention aria-label="Attention">
+        <button class="astrip__head" data-attention-head type="button" aria-expanded="true" aria-controls="alist"><i class="pi pi-exclamation-circle" aria-hidden="true"></i><span>Attention</span><span class="n" data-attention-count>4</span><i class="pi pi-chevron-up astrip__arrow" aria-hidden="true"></i></button>
+        <div id="alist" data-attention-list><div class="sc" tabindex="0" aria-label="Items that require attention, most urgent first"><table><thead><tr><th>Status</th><th>What to do</th><th>For</th><th>Due</th><th></th></tr></thead><tbody>
+<tr data-safety-item data-urgent="true"><td><span class="tag">Time-critical</span></td><td><strong>IV antibiotic dose</strong></td><td>Example patient A</td><td>13:34</td><td class="act"><button class="btn">Open</button></td></tr>
+<tr data-safety-item data-urgent="true"><td><span class="tag">Time-critical</span></td><td><strong>Blood glucose check</strong></td><td>Example patient C</td><td>13:40</td><td class="act"><button class="btn">Open</button></td></tr>
+<tr data-safety-item data-urgent="true"><td><span class="tag">Overdue</span></td><td><strong>Wound dressing check</strong></td><td>Example patient B</td><td>13:10</td><td class="act"><button class="btn">Open</button></td></tr>
+<tr data-safety-item data-urgent="true"><td><span class="tag">Overdue</span></td><td><strong>Repeat observations</strong></td><td>Example patient E</td><td>13:20</td><td class="act"><button class="btn">Open</button></td></tr></tbody></table></div></div>
+      </section>
+      <div class="bar"><input type="search" aria-label="Search patient, bed or task" placeholder="Search patient, bed or task"><button class="btn" data-filters-button><i class="pi pi-filter" aria-hidden="true"></i>Filters</button></div>
+      <section class="card"><h2>Tasks by priority</h2><p>Open tasks for the ward, most urgent first.</p></section>
+      <section class="card"><h2>Overdue</h2><p>Five tasks are past due. Two are time-critical.</p></section>
+      <section class="card"><h2>Handover</h2><p>Notes for the next shift.</p></section>
+      <section class="card"><h2>Next hour</h2><p>Four tasks are due in the next hour.</p></section>
+      <section class="card"><h2>Waiting for an owner</h2><p>Two of eleven tasks have no owner.</p></section>
+      <section class="card"><h2>Off ward</h2><p>One patient is off the ward, at CT.</p></section>
+    </main>
+  </div>
+</div>
+<script>
+var head = document.querySelector('[data-attention-head]'), list = document.getElementById('alist'), arrow = head.querySelector('.astrip__arrow');
+function setOpen(o) { head.setAttribute('aria-expanded', String(o)); list.hidden = !o; arrow.className = 'pi astrip__arrow ' + (o ? 'pi-chevron-up' : 'pi-chevron-down'); }
+setOpen(window.innerWidth >= 768 && window.innerHeight >= 700);   // open from 768 wide and 700 high, closed below that
+head.addEventListener('click', function () { setOpen(head.getAttribute('aria-expanded') !== 'true'); });
+document.querySelector('[data-attention-indicator]').addEventListener('click', function () { head.scrollIntoView({ block: 'center' }); head.focus({ preventScroll: true }); });
+document.getElementById('theme').addEventListener('click', function () { document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; });
+</script></body></html>

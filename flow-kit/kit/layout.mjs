@@ -455,7 +455,16 @@ export async function focusNotHidden(page, { screen = 'main', ignore = [], label
       const paint = /^(box-shadow|color|background-color|border-[a-z-]*color|outline[a-z-]*|fill|stroke|text-decoration-color|opacity)$/;
       const moving = () => document.getAnimations().some((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && !paint.test(a.transitionProperty || ''));
       const place = () => { const c = e.getBoundingClientRect(); return `${c.top},${c.left},${c.width},${c.height}`; };
-      for (let still = 0, last = null, end = performance.now() + 2000; still < 2 && performance.now() < end;) {
+      // Fast path (19 Nov 2026): when nothing is moving as the control takes the focus, and the control is in the same place
+      // one frame later, the screen is still: measure now. The full wait below (two still frames) ran on every stop and was
+      // about nine tenths of the layout check's time. A smooth scroll is no animation, so it is caught by the place changing.
+      let still = 0, last = null;
+      if (!moving()) {
+        last = place();
+        await new Promise((f) => requestAnimationFrame(() => f()));
+        if (!moving() && place() === last) still = 2;
+      }
+      for (let end = performance.now() + 2000; still < 2 && performance.now() < end;) {
         await new Promise((f) => requestAnimationFrame(() => f()));
         const now = place();
         still = !moving() && now === last ? still + 1 : 0;
@@ -470,20 +479,23 @@ export async function focusNotHidden(page, { screen = 'main', ignore = [], label
         top = Math.max(top, q.top); bottom = Math.min(bottom, q.bottom); left = Math.max(left, q.left); right = Math.min(right, q.right);
       }
       const what = `${e.tagName.toLowerCase()} "${(e.getAttribute('aria-label') || e.textContent || e.getAttribute('name') || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
-      if (bottom - top < 1 || right - left < 1) return { what, share: 1 };
+      // the scrolling parts round the control, so a failure line says which part did not scroll it into view (20 Nov 2026)
+      const parts = [];
+      for (let p = e.parentElement; p; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue; const q = p.getBoundingClientRect(); parts.push(`${p.tagName.toLowerCase()}${typeof p.className === 'string' && p.className.trim() ? '.' + p.className.trim().split(/\s+/)[0] : ''} ${Math.round(q.left)},${Math.round(q.top)} to ${Math.round(q.right)},${Math.round(q.bottom)} scrolled ${Math.round(p.scrollLeft)},${Math.round(p.scrollTop)} of ${p.scrollWidth - p.clientWidth},${p.scrollHeight - p.clientHeight} ${cs.overflowX}/${cs.overflowY}`); }
+      if (bottom - top < 1 || right - left < 1) return { what, share: 1, by: 'the edge of a scrolling part (clipped away)', box: `scrolling parts: ${parts.join('; ')}; control ${Math.round(c.left)},${Math.round(c.top)} to ${Math.round(c.right)},${Math.round(c.bottom)}; seen part ${Math.round(left)},${Math.round(top)} to ${Math.round(right)},${Math.round(bottom)} in ${innerWidth}x${innerHeight}` };
       const own = e.closest('label') || e;   // a field drawn by its label counts as seen where its label is
-      let n = 0, hid = 0;
+      let n = 0, hid = 0, by = '';
       for (let ix = 0; ix < 5; ix++) for (let iy = 0; iy < 5; iy++) {
         const hit = document.elementFromPoint(left + (right - left) * (ix + 0.5) / 5, top + (bottom - top) * (iy + 0.5) / 5);
         n++;
-        if (!hit || !(own.contains(hit) || hit.contains(e))) hid++;
+        if (!hit || !(own.contains(hit) || hit.contains(e))) { hid++; if (!by) by = hit ? `${hit.tagName.toLowerCase()}${hit.className && typeof hit.className === 'string' ? '.' + hit.className.trim().split(/\s+/).join('.') : ''}` : 'nothing'; }
       }
-      return { what, share: hid / n };
+      return { what, share: hid / n, by, box: `${Math.round(left)},${Math.round(top)} to ${Math.round(right)},${Math.round(bottom)} in ${innerWidth}x${innerHeight}` };
     }, { screen, ignore });
     if (r.end) break;
     if (r.out || !r.what) continue;
     stops++;
-    if (r.share === 1) hidden.push(r.what); else if (r.share > 0) partly++;
+    if (r.share === 1) hidden.push(`${r.what}${r.by ? ` (under ${r.by}, at ${r.box})` : ''}`); else if (r.share > 0) partly++;
   }
   if (!stops) return ok('ACC-11', name, null, 'skipped: no control in the screen takes the focus');
   return ok('ACC-11', name, !hidden.length, hidden.length ? `wholly hidden when focused: ${list(hidden)}` : `${stops} stop(s)${partly ? `, ${partly} partly hidden` : ''}`);

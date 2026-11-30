@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { ensureFonts } from './fonts.mjs';
 
 export { Journey } from './journey.mjs';
 export { OPERATORS, seconds as klmSeconds } from './klm.mjs';
@@ -10,6 +11,7 @@ export { inFirstViewport, onEveryTab, identifiers, toldApart, distinctWithoutCol
 export { measure, themeParity, watchErrors, errorsResult } from './measured.mjs';
 export { layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, neutralPointer, keptInView, withheld, screenUse, REFERENCE_SCREEN, BETWEEN_SIZES, SHORT_SIZES, MAIN_ZONE } from './layout.mjs';
 export { largeText, setTextSize } from './large-text.mjs';
+export { ensureFonts, FONTS, FONT_DIR, TYPEFACE, TYPEFACES, LAUNCH_OPTIONS } from './fonts.mjs';
 export { composition, safetyContent, taskIdentity, CARDS, FURNITURE } from './composition.mjs';
 export { popupsOnTop } from './popups.mjs';
 
@@ -28,6 +30,7 @@ export const WIDTHS = [
 
 /** Open a fresh browser context for one width. */
 export async function contextFor(browser, w, options = {}) {
+  ensureFonts();   // the typefaces from flow-kit's own pinned packages (kit/fonts.mjs)
   return browser.newContext({ viewport: { width: w.width, height: w.height }, hasTouch: w.touch, ...options });
 }
 
@@ -67,6 +70,8 @@ export function report(results, { title = 'flow-kit' } = {}) {
   }
   const clauses = [...new Set(flat.map((r) => r.clause))].sort();
   console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${flat.length - failed.length - warned.length - skipped.length} passed, ${failed.length} failed, ${warned.length} warned, ${skipped.length} skipped. Clauses: ${clauses.join(', ')}`);
+  // the failures again after the summary, so the tail of a long log names them (20 Nov 2026)
+  for (const r of failed) console.log(`FAILED  [${r.clause}] ${r.name}: ${r.detail}`);
   return failed.length;
 }
 

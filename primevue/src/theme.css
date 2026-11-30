@@ -1,0 +1,82 @@
+/* What a PrimeVue theme cannot carry: the card's edge, the label and height of a button, the line heights. Load after tokens.css. Tokens only. */
+.p-card, .p-panel { border: 1px solid var(--glass-border); border-radius: var(--radius-card); }   /* FND-20: solid, no border, the card shadow (from the theme) */
+.p-component.p-button { font-size: var(--text-sm); min-height: var(--btn-primary-h); }
+.p-component.p-button.p-button-sm { min-height: var(--control-h-sm); }
+
+/* FND-7 line heights, five steps, set on purpose. PrimeVue's parts are labels, buttons and tags (1.3); its headings are 1.25; and any text that
+   may wrap, a paragraph, a list item, a caption, a message or a row's details, is running text and never tighter than 1.5. */
+.p-component { line-height: var(--leading-ui); }
+.p-card-title, .p-panel-title, .p-dialog-title, .p-drawer-title { line-height: var(--leading-heading); }
+p, li:not([class*="p-"]), small, .p-card-subtitle, .p-card-content, .p-message-text, .p-dialog-content, .p-drawer-content, .p-toast-detail, .p-tooltip-text, .p-tabpanels, .p-timeline-event-content { line-height: var(--leading-body); }
+.p-tab, .p-breadcrumb-item, .p-menu-item, .p-paginator-page, .p-step { line-height: var(--leading-ui); }   /* a tab, a crumb, a menu item, a page number, a step: labels, 1.3 */
+
+/* A button's height is fixed (48, compact 32) whatever its icon: the icon never makes it taller (FND-9), and an icon-only button is a true circle.
+   Icons are 40% of the height (20 in a 48 button), never below --icon-xs (14 in a compact one). */
+.p-component.p-button { height: var(--btn-primary-h); min-height: 0; padding-block: 0; }
+.p-component.p-button.p-button-sm { height: var(--control-h-sm); min-height: 0; }
+.p-component.p-button .p-button-icon { font-size: calc(var(--btn-primary-h) * 0.4 + 2px); }
+.p-component.p-button .p-button-icon { font-size: max(16px, calc(round(calc(var(--btn-primary-h) * 0.4), 2px) + 2px)); }
+.p-component.p-button.p-button-sm .p-button-icon { font-size: calc(var(--control-h-sm) * 0.4 + 2px); }
+.p-component.p-button.p-button-sm .p-button-icon { font-size: max(16px, calc(round(calc(var(--control-h-sm) * 0.4), 2px) + 2px)); }
+
+/* HTML controls do not inherit a line height: they take the interface's (FND-7: labels, buttons, fields 1.3) */
+button, input, select, textarea, legend { line-height: inherit; }
+/* CMP-1: a secondary or outline button has a white fill and its border; the page does not show through it. (Aura's outlined buttons have no fill token.) */
+.p-component.p-button.p-button-outlined { background: var(--btn-secondary-bg); }
+.p-component.p-button.p-button-outlined:not(:disabled):active { background: var(--btn-secondary-bg-pressed); }
+/* FND-9: control heights are the scale's. A field is --field-h whatever its font; a segmented button is 40; a tab is 48. */
+.p-inputtext, .p-select, .p-multiselect, .p-datepicker-input, .p-inputnumber-input, .p-autocomplete-input, .p-password-input, .p-inputmask { min-height: var(--field-h); }
+.p-inputtext:not(textarea), .p-datepicker-input, .p-inputnumber-input, .p-autocomplete-input, .p-password-input, .p-inputmask { height: var(--field-h); padding-block: 0; font-size: var(--text-base); }
+.p-datepicker-dropdown { height: var(--field-h); } .p-inputnumber-button { min-height: 0; }
+.p-togglebutton { height: var(--control-h-lg); padding-block: 0; }
+.p-tab { height: var(--control-h-2xl); padding-block: 0; }
+
+/* the spinner and an svg chevron in a button take the same icon size as a font icon */
+.p-component.p-button .p-button-loading-icon, .p-component.p-button svg { font-size: inherit; width: max(16px, calc(round(calc(var(--btn-primary-h) * 0.4), 2px) + 2px)); height: max(16px, calc(round(calc(var(--btn-primary-h) * 0.4), 2px) + 2px)); }
+.p-component.p-button.p-button-sm .p-button-loading-icon, .p-component.p-button.p-button-sm svg { width: 16px; height: 16px; }
+.p-component.p-button .p-button-loading-icon { font-size: max(16px, calc(round(calc(var(--btn-primary-h) * 0.4), 2px) + 2px)); }
+
+/* FND-7: the labels in these parts are 14, set at 1.3, and never wrap (a segment, a menu item, a page number, a step) */
+.p-togglebutton, .p-menu-item-link, .p-menu-item-label, .p-paginator-page, .p-paginator-current, .p-step-number, .p-step-title, .p-tab, .p-select-option, .p-multiselect-option { line-height: var(--leading-ui); }
+.p-togglebutton, .p-togglebutton-label { font-size: var(--text-sm); white-space: nowrap; }
+.p-selectbutton { flex: none; }
+.p-menu-item-label, .p-step-title, .p-tab { font-size: var(--text-sm); }
+
+/* the same, with the weight to beat the library's own rules */
+.p-component .p-menu-item-label, .p-component .p-menu-item-link, .p-component .p-step-number, .p-component .p-step-title, .p-component .p-paginator-page, .p-component .p-paginator-current { line-height: var(--leading-ui); }
+.p-component .p-menu-item-label, .p-component .p-paginator-page, .p-component .p-accordionheader, .p-component .p-datepicker-select-month, .p-component .p-datepicker-select-year { font-size: var(--text-sm); }
+.p-component.p-badge, .p-component .p-badge { font-size: var(--text-xs); }
+
+/* CMP-9: column titles are left-aligned with their column's content; a table never scrolls sideways (its columns are made to fit) */
+.p-datatable .p-datatable-column-header-content { justify-content: flex-start; text-align: left; }
+.p-datatable .p-datatable-thead > tr > th { text-align: left; white-space: normal; }
+.p-datatable-table-container { overflow-x: clip; }
+
+/* the segmented control is a pill outside as well as inside */
+.p-component.p-selectbutton { border-radius: var(--radius-pill); padding: var(--space-xs); gap: var(--space-xs); background: var(--surface-muted); }   /* one pill track, the chosen segment a white pill inside it */
+.p-component.p-selectbutton .p-togglebutton { border-radius: var(--radius-pill); border-color: transparent; }
+.p-component.p-selectbutton .p-togglebutton::before { border-radius: var(--radius-pill); }
+
+/* a status tag has a thin outline in its status tone, as a notice does (the same step of the scale) */
+.p-tag { border: 1px solid var(--border); }
+.p-tag.p-tag-danger { border-color: var(--p-red-200); } .p-tag.p-tag-warn { border-color: var(--p-orange-200); }
+.p-tag.p-tag-success { border-color: var(--p-green-200); } .p-tag.p-tag-info { border-color: var(--p-sky-200); }
+
+/* FND-20: a menu, a dialog or a panel that opens over the page stays solid. */
+.p-panel { background: var(--surface-glass); }
+.p-component.p-button.p-button-outlined { background: var(--btn-secondary-bg); }   /* a button's white is solid (CMP-1) */
+.p-menu-overlay, .p-popover, .p-datepicker-panel:not(.p-datepicker-inline), .p-select-overlay, .p-multiselect-overlay, .p-autocomplete-overlay, .p-dialog, .p-drawer, .p-toast-message, .p-tieredmenu-overlay { background: var(--surface); }
+
+/* LAY-2: a region that scrolls shows its scrollbar at all times, drawn by the product (a system scrollbar hides itself): 12 wide, a thumb in the strong border tone on a muted track.
+   Chrome and Safari take the ::-webkit-scrollbar rules; Firefox the standard properties (which in Chrome would switch the drawn bar off, so they are for Firefox only). */
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track { background: var(--surface-muted); border-radius: var(--radius-pill); }
+*::-webkit-scrollbar-thumb { background: var(--ink-400); border-radius: var(--radius-pill); border: 3px solid var(--surface-muted); }
+*::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
+@-moz-document url-prefix() { * { scrollbar-width: auto; scrollbar-color: var(--border-strong) var(--surface-muted); } }
+
+/* density (CMP-1, CMP-27): a toolbar's controls and a row's buttons share the density's height */
+.g-fbar :is(.p-inputtext, .p-component.p-button, .p-select, .p-multiselect, .p-datepicker-input, .p-datepicker-dropdown) { height: var(--density-tool); min-height: var(--density-tool); }
+.g-fbar .p-component.p-button.p-button-icon-only { width: var(--density-tool); }
+.p-datatable-tbody .p-component.p-button { height: var(--density-row); min-height: 0; }
+.p-datatable-tbody .p-component.p-button.p-button-icon-only { width: var(--density-row); }

@@ -12,7 +12,9 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { serve } from './server.mjs';
 import { journeys, perWidth, flows } from '../examples/allergy.flow.mjs';
-import { Journey, parseSteps, parseTarget, checkBudget, WIDTHS, measure, composition, popupsOnTop, layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, keptInView, withheld, screenUse, REFERENCE_SCREEN } from '../kit/index.mjs';
+import { Journey, parseSteps, parseTarget, checkBudget, WIDTHS, measure, composition, popupsOnTop, layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, keptInView, withheld, screenUse, REFERENCE_SCREEN, ensureFonts, LAUNCH_OPTIONS } from '../kit/index.mjs';
+
+ensureFonts();   // the typefaces from flow-kit's own pinned packages, so every runner measures the same text (kit/fonts.mjs)
 
 const register = fileURLToPath(new URL('./ui-tasks.md', import.meta.url));
 const IGNORE = [{ pattern: /\/web\/fonts\//, reason: 'baseline font files, not shipped with the package' }];
@@ -26,7 +28,7 @@ const [PART, PARTS] = globalThis.FLOWKIT_PART || [1, 1];
 let dealt = 0;
 const test = (...a) => (dealt++ % PARTS === PART - 1 ? nodeTest(...a) : undefined);
 
-before(async () => { browser = await chromium.launch(); server = await serve(); });
+before(async () => { browser = await chromium.launch(LAUNCH_OPTIONS); server = await serve(); });
 after(async () => { await browser?.close(); await server?.close(); });
 
 const failures = (results, clause, re) => results.flat().filter((r) => r.clause === clause && r.pass === false && (!re || re.test(r.name)));

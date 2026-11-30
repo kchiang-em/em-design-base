@@ -1,0 +1,146 @@
+/* the gap between cards is 12 (LAY-2 draft); in a product this is --page-gap in tokens.css */
+:root { --page-gap: var(--space-md); }
+/* The gallery's own page furniture only. Tokens only. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-body); color: var(--ink-700); background: var(--bg-gradient), var(--bg); min-height: 100vh; }   /* the aurora spans the whole page, so any part of it can be judged */
+.pi { font-size: var(--icon-sm); }
+.g-wrap { max-width: 78rem; margin: 0 auto; padding: var(--space-2xl); display: grid; gap: var(--page-gap); }
+.g-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+.g-head h1 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-2xl); line-height: var(--leading-heading, 1.25); color: var(--ink-900); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: var(--page-gap); align-items: start; }
+.g-sec h2 { margin: 0 0 var(--space-md); font-size: var(--text-lg); line-height: 1.25; color: var(--ink-900); }
+.g-row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }   /* medium: the elements of one group, 12 */
+.g-col { display: grid; gap: var(--space-md); }
+.g-label { font-size: var(--text-sm); font-weight: 700; color: var(--ink-600); }
+.g-field { display: grid; gap: var(--space-sm); }   /* small: a label to its field, 8 */
+.g-field small { margin-top: calc(var(--space-xs) - var(--space-sm)); }   /* small: an error under its field, 4 */
+.g-field .p-component { width: 100%; }
+.g-swatch { display: flex; gap: var(--space-sm); } .g-swatch i { width: 2rem; height: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: block; }
+.p-card-content { display: grid; gap: var(--space-xl); }   /* medium: one field to the next, 20; a card's padding (20) is not smaller than this, nor larger than the gap between cards (24) */
+
+/* the type-scale sample: sizes and line heights come from tokens (FND-7) */
+.g-text { display: grid; gap: var(--space-xs); }
+.g-step { font-size: var(--text-xs); font-weight: 700; color: var(--ink-600); line-height: var(--leading-ui); }
+.g-t26 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-2xl); line-height: var(--leading-heading); color: var(--ink-900); }
+.g-t20 { font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-heading); color: var(--ink-900); }
+.g-t36 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 2.25rem; line-height: var(--leading-tight); color: var(--ink-900); }
+.g-t36 small { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700; color: var(--ink-600); }
+.g-body { margin: 0; font-size: var(--text-md); } .g-cap { margin: 0; font-size: var(--text-sm); color: var(--ink-600); }
+.g-read { margin: 0; font-size: var(--text-md); line-height: var(--leading-read); }
+
+label, .g-label { line-height: var(--leading-ui); }   /* FND-7: a label is 1.3 */
+
+.g-h { margin: var(--space-sm) 0 0; font-size: var(--text-xl); line-height: var(--leading-heading); color: var(--ink-900); }
+.g-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--page-gap); }
+.g-stat .p-card-content { gap: var(--space-sm); } .g-stat__head { display: flex; align-items: center; justify-content: space-between; }
+.g-tile { display: grid; place-items: center; flex: none; width: var(--control-h-lg); height: var(--control-h-lg); border-radius: var(--radius-md); background: var(--surface-muted); color: var(--brand-700); }
+.g-tile .pi { font-size: var(--icon-md); } .g-tile--sm { width: var(--control-h-sm); height: var(--control-h-sm); } .g-tile--warn { background: var(--warning-50); color: var(--warning-700); }
+.g-knob { justify-self: start; } .g-spark { height: 2.5rem; width: 100%; } .g-chart { height: 15rem; position: relative; }
+.g-top { align-items: flex-start; } .g-listbox { width: 100%; }
+.g-range { position: relative; height: .5rem; border-radius: var(--radius-pill); background: var(--surface-muted); }
+.g-range__band { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-pill); background: var(--chart-3); }
+.g-range__mark { position: absolute; top: -.25rem; width: .25rem; height: 1rem; margin-left: -.125rem; border-radius: var(--radius-pill); background: var(--ink-900); }
+.g-bullets, .g-numbers, .g-icons { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-sm); font-size: var(--text-md); line-height: var(--leading-body); }
+.g-bullets li { display: flex; gap: var(--space-md); align-items: baseline; } .g-bullets li::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: var(--radius-circle); background: var(--brand-600); transform: translateY(-.125rem); }
+.g-numbers { counter-reset: n; } .g-numbers li { counter-increment: n; display: flex; gap: var(--space-md); align-items: center; }
+.g-numbers li::before { content: counter(n); flex: none; display: grid; place-items: center; width: var(--control-h-sm); height: var(--control-h-sm); border-radius: var(--radius-circle); background: var(--btn-primary-bg); color: var(--btn-primary-fg); font-weight: 700; font-size: var(--text-sm); line-height: 1.3; }
+.g-icons li { display: flex; gap: var(--space-md); align-items: center; }
+.g-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-lg); } .g-facts > div { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-md); align-items: center; }
+.g-facts .g-tile { grid-row: span 3; } .g-facts dt { font-size: var(--text-sm); font-weight: 700; color: var(--ink-600); line-height: var(--leading-ui); } .g-facts dd { margin: 0; font-weight: 700; color: var(--ink-900); line-height: var(--leading-ui); } .g-facts small { color: var(--ink-600); }
+.p-chart { position: relative; width: 100%; height: 100%; } .p-chart canvas { max-width: 100%; }
+button, input, select, textarea { font-family: inherit; }   /* every control draws in the page's typeface */
+.g-svg { width: 6rem; height: 2rem; overflow: visible; } .g-svg polyline { fill: none; stroke: var(--chart-1); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .g-svg circle { fill: var(--chart-1); }
+
+/* the filter bar sits on the page background, not in a card (LAY-1) */
+.g-filters.p-toolbar { background: transparent; border: 0; padding: 0; gap: var(--space-lg); }
+.g-filters .p-toolbar-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+.g-w { width: 13rem; } .g-switch { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-ui); }
+
+/* a dropdown is as wide as its longest option, and its list is never narrower than its text: nothing is cut with an ellipsis */
+.g-fit { position: relative; display: inline-block; max-width: 100%; } .g-fit > .p-component { width: 100%; }
+.g-sizer { height: 0; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; white-space: nowrap; font-size: var(--text-base); font-weight: 400; pointer-events: none; }
+.p-select-overlay, .p-multiselect-overlay { width: max-content; max-width: min(100vw - 2rem, 48rem); }
+.p-select-option, .p-multiselect-option { white-space: nowrap; }
+.p-select-label, .p-multiselect-label, .p-chip-label { text-overflow: clip; }
+.p-multiselect-label-container .p-multiselect-label { flex-wrap: wrap; }
+.g-end { display: flex; align-items: center; gap: var(--space-md); white-space: nowrap; }   /* the count and Clear all stay together, always visible; Clear all is disabled while no filter is set */
+.g-filters.p-toolbar { align-items: flex-start; }
+
+/* the filter bar: no limit on its lines; when the dropdowns do not fit on one, they move into one Filters menu */
+.g-fbar, .g-col { min-width: 0; } .g-fbar { position: relative; } .g-narrow { width: 46rem; max-width: 100%; }   /* the container's size never depends on what is inside it */
+.g-fbar__measure { position: absolute; left: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-md); width: max-content; white-space: nowrap; pointer-events: none; }
+.g-filters.p-toolbar { flex-wrap: nowrap; justify-content: space-between; } .g-filters .p-toolbar-start { flex-wrap: nowrap; }
+.g-fmenu__body { display: grid; gap: var(--space-lg); width: max-content; min-width: 22rem; max-width: calc(100vw - 4rem); }   /* the menu is as wide as its widest dropdown */
+.g-fmenu__head { display: flex; align-items: center; justify-content: space-between; } .g-fmenu__head strong { color: var(--ink-900); font-size: var(--text-md); line-height: var(--leading-heading); }
+.g-fmenu__foot { display: flex; gap: var(--space-md); justify-content: flex-end; }
+.g-fmenu .p-select, .g-fmenu .p-multiselect, .g-fmenu .p-datepicker { width: 100%; }
+label { font-size: var(--text-sm); }   /* FND-7: a label is 14 */
+
+/* tables: a word is never cut or broken; only text of two or more words wraps */
+.g-dg { position: relative; min-width: 0; }
+.g-dg__measure { position: absolute; left: 0; top: 0; width: max-content; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.g-cell { overflow-wrap: normal; word-break: normal; hyphens: none; } .g-cell--word { white-space: nowrap; }
+.g-person { display: flex; align-items: center; gap: var(--space-md); } .g-person strong { white-space: nowrap; }
+.g-person > div:last-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-sm); }   /* CMP-9 compact: identity on one line */
+.g-meter { width: 6rem; } .g-ph { display: inline-block; height: 1px; } .g-go { display: flex; justify-content: flex-end; }
+.g-facts--one { grid-template-columns: 1fr; } .g-facts--one > div { grid-template-columns: 1fr; gap: var(--space-xs); } .g-facts--one dd { font-weight: 400; color: var(--ink-700); }
+
+/* the details window: a small dashboard */
+.g-dash { display: grid; gap: var(--space-xl); } .g-dash__head { display: flex; align-items: center; gap: var(--space-md); } .g-dash__head > div:not(.p-avatar) { flex: 1 1 auto; } .g-dash__head .p-avatar { flex: none; }
+.g-dash__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+.g-dash__tile { display: grid; gap: var(--space-sm); align-content: start; justify-items: start; padding: var(--space-lg); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-glass); }
+.g-dash__tile .p-progressbar { width: 100%; }
+.g-dash__panes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); } .g-dash__pane { display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+.g-chart--sm { height: 11rem; } .g-col--tight { gap: var(--space-sm); } .g-grow { flex: 1 1 auto; }
+.g-meterbox { display: grid; gap: var(--space-xs); } .g-meterbox .g-cap { font-size: var(--text-sm); }
+/* issue 1: the "Overdue only" label never wraps */
+.g-switch { white-space: nowrap; flex: none; }
+/* issue 2: the captions over the bars read at the text size of the cards beside them */
+.g-step { font-size: var(--text-sm); color: var(--ink-700); }
+
+/* the safety strip: first on the page, solid, two items high; more items scroll inside it */
+.g-attn__n { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 var(--space-xs); border-radius: 999px; background: var(--btn-danger-fg); color: var(--btn-danger-bg-hover); font-weight: 700; font-size: var(--text-sm); line-height: 1.3; }
+/* the compact summary row: icon, figure and label, and the small visual beside them; no taller than 96 */
+.g-cstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--page-gap); }
+.g-cstat .p-card-body { padding: var(--space-md) var(--space-lg); } .g-cstat__row { display: flex; align-items: center; gap: var(--space-md); min-height: 3.5rem; }
+.g-cstat__txt { display: grid; min-width: 0; } .g-cstat__val { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-2xl); line-height: var(--leading-tight); color: var(--ink-900); } .g-cstat__val small { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700; color: var(--ink-600); }
+.g-cstat__vis { flex: 1 1 auto; display: flex; justify-content: flex-end; min-width: 4rem; } .g-cstat__vis .p-progressbar, .g-cstat__vis .p-metergroup { width: 100%; max-width: 8rem; } .g-cstat__vis .g-spark { width: 6rem; height: 2.5rem; }
+.g-search { position: relative; display: inline-flex; align-items: center; } .g-search .pi { position: absolute; left: var(--space-lg); color: var(--ink-600); } .g-search .p-inputtext { padding-left: calc(var(--space-lg) + 2rem); min-width: 18rem; }
+.g-cstat__vis .p-metergroup-label-list { display: none; }   /* in a compact card the figure and label say it; the small bar shows the parts */
+
+/* the strip is the first thing in the scrolling page: it scrolls away with it */
+.g-app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.g-wrap--top { flex: none; padding-bottom: 0; width: 100%; position: relative; z-index: 5; } 
+.g-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: var(--page-gap); }   /* the gap under the strip is inside the scrolling part, so content scrolls up to the strip's edge, never cut by a row of air */
+
+
+.p-datatable .p-datatable-tbody > tr > td.g-tright, .p-datatable .p-datatable-thead > tr > th.g-tright { text-align: right; }   /* a row's action sits in the last column, right-aligned (CMP-9) */
+
+
+.p-datatable .p-datatable-tbody > tr > td { vertical-align: middle; }   /* each thing in a row is centred vertically (CMP-9, 25 Nov 2026) */
+
+.g-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; } .g-pager__rows { display: inline-flex; align-items: center; gap: var(--space-sm); } .g-pager .p-paginator { padding: 0; background: transparent; border: 0; }
+.g-pager .p-paginator-page { width: 32px; min-width: 32px; height: 32px; border-radius: 999px; padding: 0; } .g-pager .p-paginator-page-selected { background: var(--pager-current-bg); color: var(--pager-current-fg); border-radius: 999px; }   /* the current page: the primary colour with a white number (CMP-10) */
+.g-pager .p-paginator-first, .g-pager .p-paginator-prev, .g-pager .p-paginator-next, .g-pager .p-paginator-last { background: var(--pager-bg); color: var(--pager-fg); border: 1px solid var(--pager-border); border-radius: 999px; } .g-pager .p-paginator-first .pi, .g-pager .p-paginator-prev .pi, .g-pager .p-paginator-next .pi, .g-pager .p-paginator-last .pi { font-size: 16px; }
+.g-pager .p-paginator .p-paginator-page.p-paginator-page-selected { background: var(--pager-current-bg); color: var(--pager-current-fg); border-radius: 999px; }   /* the current page: a blue circle with a white number (CMP-10) */
+.g-fbar .p-selectbutton .p-togglebutton { height: var(--density-tool); min-height: var(--density-tool); }   /* every control in the toolbar is the density's height (CMP-27) */
+.g-search .p-inputtext { border-radius: 999px; }   /* the search field is a pill, like the buttons and chips beside it (CMP-2) */
+/* a timeline is a list: it starts at the left, and its time column is only as wide as the time (CMP-9) */
+.p-timeline .p-timeline-event-opposite { flex: 0 0 auto; text-align: left; font-variant-numeric: tabular-nums; }
+/* the shell frames (CMP-11, CMP-22, FND-16) */
+.g-shell { display: block; width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
+.g-shell--phone { width: 390px; max-width: 100%; margin: 0 auto; }
+
+/* icon tiles are coloured by kind: the same kind has the same data colour everywhere; a warning tile keeps its status tint (FND-3) */
+.g-tile:not(.g-tile--warn):has(.pi-check-circle), .g-tile:not(.g-tile--warn):has(.pi-chart-line), .g-tile:not(.g-tile--warn):has(.pi-chart-bar), .g-tile:not(.g-tile--warn):has(.pi-heart) { background: color-mix(in srgb, var(--chart-3) 18%, var(--surface)); color: var(--chart-3); }
+.g-tile:not(.g-tile--warn):has(.pi-pencil), .g-tile:not(.g-tile--warn):has(.pi-book), .g-tile:not(.g-tile--warn):has(.pi-list), .g-tile:not(.g-tile--warn):has(.pi-phone) { background: color-mix(in srgb, var(--chart-5) 18%, var(--surface)); color: var(--chart-5); }
+.g-tile:not(.g-tile--warn):has(.pi-user), .g-tile:not(.g-tile--warn):has(.pi-eraser), .g-tile:not(.g-tile--warn):has(.pi-building) { background: color-mix(in srgb, var(--chart-4) 18%, var(--surface)); color: color-mix(in srgb, var(--chart-4) 80%, var(--ink-900)); }
+.g-tile:not(.g-tile--warn):has(.pi-sign-in), .g-tile:not(.g-tile--warn):has(.pi-box), .g-tile:not(.g-tile--warn):has(.pi-gauge), .g-tile:not(.g-tile--warn):has(.pi-clock) { background: color-mix(in srgb, var(--chart-2) 14%, var(--surface)); color: var(--chart-2); }
+.g-tile:has(.pi-exclamation-triangle) { background: var(--warning-50); color: var(--warning-700); }   /* an alert or something overdue reports a problem */
+/* a column title carries the icon of its kind beside its words */
+.g-th { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: var(--weight-bold); } .g-th .pi { flex: none; font-size: var(--icon-xs); }
+/* a component's desktop and phone modes side by side: the card breaks out of the column so the desktop frame stays wider than a tablet */
+.g-pair-card { width: min(1760px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+.g-pair { display: flex; flex-wrap: wrap; gap: var(--space-xl); align-items: flex-start; }
+.g-pair__item { display: grid; gap: var(--space-xs); min-width: 0; flex: 0 0 392px; }
+.g-pair__item:first-child { flex: 1 1 820px; }   /* the desktop frame stays wider than a tablet; the phone frames wrap under it when there is no room beside */

@@ -21,7 +21,8 @@
 //                         rule or belongs to a key task): a screen with no marks then fails instead of being skipped
 //
 // Speed (the report is the same whatever is chosen; serial and parallel runs are compared in CI):
-//   --workers=<N|auto>    check N screens at the same time (default 1; auto is one per processor)
+//   --workers=<N|auto>    check N screens at the same time (default 1; auto is one per processor the job may use, at most 4)
+//   --sizes=<N>           open N sizes of one screen at the same time (default 2)
 //   --shard=<I>/<N>       check only screens I, I+N, I+2N ... of the list, for N CI jobs given the same list;
 //   --json=<file>         with --json each shard writes its results, and
 //   --merge <file> ...    joins the shard files into the report of the whole list (a missing or repeated shard fails)
@@ -35,8 +36,8 @@ import { chromium } from 'playwright';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
-import { report, layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, neutralPointer, screenUse, inFirstViewport, contextFor, REFERENCE_SCREEN, WIDTHS, BETWEEN_SIZES, SHORT_SIZES, MAIN_ZONE } from '../kit/index.mjs';
+import { availableParallelism, loadavg } from 'node:os';
+import { report, layoutPlan, safetyOnFirstScreen, noticeLeads, shortScreen, mainActionOf, focusNotHidden, neutralPointer, screenUse, inFirstViewport, contextFor, LAUNCH_OPTIONS, REFERENCE_SCREEN, WIDTHS, BETWEEN_SIZES, SHORT_SIZES, MAIN_ZONE } from '../kit/index.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => args.filter((a) => a.startsWith(`--${name}=`)).map((a) => a.slice(name.length + 3));
@@ -95,7 +96,19 @@ const reference = w && h ? { label: `reference screen ${w} by ${h}`, width: w, h
 // another; "auto" is one per processor). Every screen's results are kept apart and printed in the order of the list, so
 // the report is the same whatever the number.
 const wanted = opt('workers')[0] || '1';
-const workers = wanted === 'auto' ? availableParallelism() : Number(wanted);
+// "auto" (18 Nov 2026): one per processor the job may really use, never more than AUTO_MAX. A container on a shared runner
+// sees every processor of the host (availableParallelism) but may be allowed only a few (its cgroup quota); a check that
+// runs far more screens than it has processors waits past its time limits (the 3 s settle, the 2 s focus wait) and measures
+// a screen part way through a change. Seen on the green runners: 12 at a time on one runner failed checks that pass with fewer.
+const AUTO_MAX = 4;
+function quotaCpus() {
+  try {
+    const [max, period] = readFileSync('/sys/fs/cgroup/cpu.max', 'utf8').trim().split(/\s+/);
+    return max === 'max' ? Infinity : Math.max(1, Math.floor(Number(max) / Number(period)));
+  } catch { return Infinity; }
+}
+const workers = wanted === 'auto' ? Math.min(availableParallelism(), quotaCpus(), AUTO_MAX) : Number(wanted);
+if (wanted === 'auto') console.error(`flow-kit workers: ${workers} (processors seen ${availableParallelism()}, cgroup quota ${quotaCpus()}, at most ${AUTO_MAX}; load ${loadavg().map((l) => l.toFixed(1)).join(' ')})`);
 if (!Number.isInteger(workers) || workers < 1) { console.error(`--workers must be a whole number from 1, or auto: ${wanted}`); process.exit(2); }
 // --shard=I/N: check only every Nth screen of the list, starting at the Ith (1 to N), and write the results to --json
 // for --merge. Every shard is given the same list, so the shards between them check each screen once.
@@ -104,19 +117,60 @@ if (!(Number.isInteger(shardI) && Number.isInteger(shardN) && shardI >= 1 && sha
 const json = opt('json')[0];
 if (shardN > 1 && !json) { console.error('--shard needs --json=<file>, and the shards are joined with --merge'); process.exit(2); }
 const timings = args.includes('--timings');
+// Time budget of one screen (19 Nov 2026, asked by JS): every size and every check of one screen within BUDGET_S seconds,
+// with --workers=auto on a green runner (locally, with drawing off and two sizes at a time, 90% of the 204 screens took
+// 11 s or less and the slowest 18 s; a loaded runner is slower). A screen
+// over it is named with its time as a warning, in the report and (on GitHub) as an annotation; it does not fail the check.
+const BUDGET_S = 15;
+const overBudget = [];
+// --sizes: how many sizes of one screen are open at the same time (default 2). With drawing off (NO_DRAW below) a size spends
+// most of its time waiting for the next frame, not working, so two at a time use the wait of one for the work of the other.
+const sizes = Number(opt('sizes')[0] || '2');
+if (!Number.isInteger(sizes) || sizes < 1) { console.error(`--sizes must be a whole number from 1: ${opt('sizes')[0]}`); process.exit(2); }
+// The browser draws nothing in this check (19 Nov 2026). Every check here reads the layout (boxes, what is at a point, what
+// has the focus) and none reads a pixel, yet each frame was drawn in software, and a frame of a screen with blurred glass
+// (backdrop-filter) took 25 to 70 ms on the one drawing thread all the workers share. With compositing off the page is laid
+// out, hit-tested, scrolled and animated as before, frames still tick, and nothing is painted to a surface. A screenshot
+// cannot be taken in a browser started this way, so this switch is for this runner only, not for LAUNCH_OPTIONS.
+// FLOWKIT_DRAW=1 starts the browser as before, to compare.
+const NO_DRAW = process.env.FLOWKIT_DRAW === '1' ? [] : ['--blink-settings=acceleratedCompositingEnabled=false'];
 
 /**
  * Open a screen, park the pointer, and wait until it has stopped moving: every transition or animation that ends (a style that arrives
  * after the first paint starts transitions of size, padding and width) has ended, then two frames. Measured at "load"
  * alone, a busy machine sees the screen part way through them, so a result could change with the load and the number
  * of workers; a never-ending animation (a spinner) is not waited for. Capped at 3 s.
+ *
+ * The pointer (18 Nov 2026): Chromium sends a new page a mouse move at the last place it knows, which for a new page is
+ * 0,0, on the navigation rail. The rail opens 150 ms after the pointer enters and closes 300 ms after it leaves, by a timer
+ * and not by an animation, so a screen measured in that window was measured with the rail open over it (seen as "covered by
+ * another element" on SC-02 of E36-E38 at 1440, PR 261). So the pointer is parked as soon as the page exists, before it has
+ * loaded; and when the page was still sent a pointer event anywhere but the parked place, the check waits until nothing in
+ * the page has changed for QUIET ms (longer than any delay on hover in the design baseline), then for the animations.
  */
+const QUIET = 500;
 async function open(page, url) {
-  await page.goto(url);
-  await neutralPointer(page);   // the pointer off the rail before each check (a headless pointer starts at 0,0); a rail it closes is waited for below
-  await page.evaluate(() => Promise.race([
+  await page.addInitScript(() => {
+    window.__fkStray = 0;
+    addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && (e.clientX !== innerWidth - 1 || e.clientY !== innerHeight - 1)) window.__fkStray++; }, true);
+  });
+  await page.goto(url, { waitUntil: 'commit' });
+  await neutralPointer(page);   // the pointer off the rail as soon as the page exists (a headless pointer starts at 0,0)
+  await page.waitForLoadState('load');
+  await neutralPointer(page);
+  await page.evaluate((quiet) => Promise.race([
     new Promise((done) => setTimeout(done, 3000)),
     (async () => {
+      await document.fonts.ready;   // the baseline's typefaces (kit/fonts.mjs) are in use before anything is measured
+      if (window.__fkStray) {
+        // something was hovered before the pointer was parked: wait until a rail or a hint it opened has closed again
+        await new Promise((done) => {
+          let timer = setTimeout(stop, quiet);
+          const watch = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(stop, quiet); });
+          function stop() { watch.disconnect(); done(); }
+          watch.observe(document.documentElement, { attributes: true, childList: true, subtree: true });
+        });
+      }
       for (let round = 0; round < 5; round++) {
         const ending = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity);
         if (!ending.length) break;
@@ -124,7 +178,7 @@ async function open(page, url) {
       }
       await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)));
     })(),
-  ]));
+  ]), QUIET);
 }
 
 /** Every check of one screen. Returns the lines it prints and its results, in the order a serial run makes them. */
@@ -133,43 +187,59 @@ async function checkOne(browser, t) {
   const results = [];
   const url = /^https?:/.test(t) ? t : pathToFileURL(resolve(t)).href;
   const name = url.split('/').pop();
-  const context = await contextFor(browser, reference);
-  const page = await context.newPage();
-  await open(page, url);
-  results.push(await layoutPlan(page, { root, screen, ignore, label: name, required, zone }));
-  const use = await screenUse(page, { root, ignore });
-  lines.push(`${name}: ${use.fill}% of the first ${use.width}×${use.height} screen in use, ${use.targets} controls in view (a measure, not a pass mark)`);
-  await context.close();
+  // Each size is its own job in its own fresh context, so the sizes do not depend on one another: `sizes` of them run at the
+  // same time, and their results are joined in the order a run of one at a time makes them.
+  const jobs = [async () => {
+    const out = [];
+    const context = await contextFor(browser, reference);
+    const page = await context.newPage();
+    await open(page, url);
+    out.push(await layoutPlan(page, { root, screen, ignore, label: name, required, zone }));
+    const use = await screenUse(page, { root, ignore });
+    lines.push(`${name}: ${use.fill}% of the first ${use.width}×${use.height} screen in use, ${use.targets} controls in view (a measure, not a pass mark)`);
+    await context.close();
+    return out;
+  }];
   // at every size: the safety elements (UX-17) and the main action (UX-6) are on the first screen
-  for (const width of [reference, ...WIDTHS, ...BETWEEN_SIZES]) {
+  for (const width of [reference, ...WIDTHS, ...BETWEEN_SIZES]) jobs.push(async () => {
+    const out = [];
     const c = await contextFor(browser, width);
     const p = await c.newPage();
     await open(p, url);
-    if (width !== reference) results.push(await safetyOnFirstScreen(p, { root, screen, ignore, label: `${name} at ${width.label}` }));
+    if (width !== reference) out.push(await safetyOnFirstScreen(p, { root, screen, ignore, label: `${name} at ${width.label}` }));
     const action = await mainActionOf(p, { ignore, also: mains });
-    if (action) results.push(await inFirstViewport(p, action, { clause: 'UX-6', name: `main action, ${name} at ${width.label}` }));
-    else if (required) results.push({ clause: 'UX-6', name: `main action, ${name} at ${width.label}`, pass: false, detail: `no element that is shown is marked data-lp-main${mains.length ? ` or matches ${mains.join(' or ')}` : ''}` });
-    results.push(await noticeLeads(p, { root, screen, ignore, label: `${name} at ${width.label}` }));
-    results.push(await focusNotHidden(p, { screen: screen || root, ignore, label: `${name} at ${width.label}` }));
+    if (action) out.push(await inFirstViewport(p, action, { clause: 'UX-6', name: `main action, ${name} at ${width.label}` }));
+    else if (required) out.push({ clause: 'UX-6', name: `main action, ${name} at ${width.label}`, pass: false, detail: `no element that is shown is marked data-lp-main${mains.length ? ` or matches ${mains.join(' or ')}` : ''}` });
+    out.push(await noticeLeads(p, { root, screen, ignore, label: `${name} at ${width.label}` }));
+    out.push(await focusNotHidden(p, { screen: screen || root, ignore, label: `${name} at ${width.label}` }));
     await c.close();
-  }
+    return out;
+  });
   // under 568 high (FND-21 short screens): nothing is held, the page scrolls as one part, and no control takes the focus hidden
-  for (const size of SHORT_SIZES) {
+  for (const size of SHORT_SIZES) jobs.push(async () => {
+    const out = [];
     const c = await contextFor(browser, size);
     const p = await c.newPage();
     await open(p, url);
-    results.push(await shortScreen(p, { screen: screen || root, ignore, label: `${name} at ${size.label}` }));
+    out.push(await shortScreen(p, { screen: screen || root, ignore, label: `${name} at ${size.label}` }));
     const action = await mainActionOf(p, { ignore, also: mains });
-    if (!action && required) results.push({ clause: 'UX-6', name: `main action, ${name} at ${size.label}`, pass: false, detail: 'no element that is shown is marked data-lp-main' });
-    results.push(await focusNotHidden(p, { screen: screen || root, ignore, label: `${name} at ${size.label}` }));
+    if (!action && required) out.push({ clause: 'UX-6', name: `main action, ${name} at ${size.label}`, pass: false, detail: 'no element that is shown is marked data-lp-main' });
+    out.push(await focusNotHidden(p, { screen: screen || root, ignore, label: `${name} at ${size.label}` }));
     await c.close();
-  }
+    return out;
+  });
+  const done = new Array(jobs.length);
+  let nextJob = 0;
+  await Promise.all(Array.from({ length: Math.min(sizes, jobs.length) }, async () => {
+    while (nextJob < jobs.length) { const j = nextJob++; done[j] = await jobs[j](); }
+  }));
+  for (const out of done) results.push(...out);
   return { lines, results };
 }
 
 const mine = targets.map((target, index) => ({ target, index })).filter(({ index }) => index % shardN === shardI - 1);
 const items = new Array(mine.length);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ ...LAUNCH_OPTIONS, args: [...LAUNCH_OPTIONS.args, ...NO_DRAW] });
 try {
   let next = 0;
   // Each worker takes the next screen off the list until none is left; one browser, a fresh context for every size.
@@ -178,11 +248,17 @@ try {
       const k = next++;
       const t0 = performance.now();
       items[k] = { ...mine[k], ...(await checkOne(browser, mine[k].target)) };
-      if (timings) console.error(`flow-kit timing: ${((performance.now() - t0) / 1000).toFixed(1)} s ${mine[k].target}`);
+      const secs = (performance.now() - t0) / 1000;
+      if (secs > BUDGET_S) overBudget.push({ target: mine[k].target, secs });
+      if (timings) console.error(`flow-kit timing: ${secs.toFixed(1)} s ${mine[k].target}`);
     }
   }));
 } finally {
   await browser.close();
+}
+for (const { target, secs } of overBudget) {
+  const msg = `${target.replace(/^(\.\.\/)+/, '')}: ${secs.toFixed(1)} s, budget ${BUDGET_S} s`;
+  console.error(process.env.GITHUB_ACTIONS === 'true' ? `::warning title=Screen over its time budget::${msg}` : `OVER BUDGET: ${msg}`);
 }
 if (json) {
   writeFileSync(json, JSON.stringify({ format: 1, shard: [shardI, shardN], reference, targets, items }));

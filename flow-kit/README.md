@@ -75,7 +75,9 @@ node examples/run-layout.mjs ... --shard=2/6 --json=shard-2.json <screens>   # t
 node examples/run-layout.mjs --merge shard-*.json                           # the report of the whole list; a missing or repeated shard fails
 ```
 
-Give every shard the same sorted list. `--timings` prints each screen's time to stderr. The repository's CI runs six shards and joins them in the `flow-kit` job.
+Give every shard the same sorted list. `--timings` prints each screen's time to stderr. The repository's CI gives the shards only the designs a pull request can have changed (`tools/ci_changes.py`: a design folder that changed, or every design when the design baseline, flow-kit or the workflow changed, and on every push to main), one shard for every 12 designs up to 7 (the green pool's size), and joins them in the `flow-kit` job.
+
+The checks are self-contained (18 Nov 2026): before the first page opens, flow-kit copies typefaces it carries into `web/fonts/` (ignored by git), so every machine measures the same text widths (`kit/fonts.mjs`). The default, `FLOWKIT_TYPEFACE=baseline`, uses the baseline's own Public Sans and Manrope from the pinned `@fontsource` packages (the default since 18 Nov 2026); `FLOWKIT_TYPEFACE=arial-metrics` uses Liberation Sans 2.1.5 from `fonts/` (SIL Open Font License), the Arial substitute every run measured with until then, to compare a result with the earlier ones. Every job runs on the green runners.
 
 Scrolling is the only thing `layoutPlan` does to the screen. What else a user can do to it is the product's own, so the product passes it as steps:
 
