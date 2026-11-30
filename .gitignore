@@ -220,3 +220,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node
+node_modules/
+
+# flow-kit local files and generated output: visual targets, screenshot baselines, results, test cache
+flow-kit/visual/
+flow-kit/selftest/.mutation-cache.json
